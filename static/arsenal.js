@@ -458,7 +458,7 @@ function renderSkillInspector() {
     ${triggers.length ? `<div class="chip-row">${triggers.slice(0, 5).map((item) => `<span class="chip">${escapeHtml(chipLabel(item))}</span>`).join("")}</div>` : ""}
     ${node.isCore ? `<div class="tree-actions"><button type="button" class="mini-button ${lo.auto_equip ? "active" : ""}" data-inspector-auto-equip>${lo.auto_equip ? "Auto-equip: ON" : "Auto-equip: OFF"}</button></div>` : ""}
     ${tacticId ? `<div class="tree-actions"><button type="button" class="mini-button ${isPinned ? "active" : ""}" data-tree-pin="${escapeHtml(tacticId)}">${isPinned ? "Unpin" : "Pin skill"}</button><button type="button" class="mini-button danger ${isBlocked ? "active" : ""}" data-tree-block="${escapeHtml(tacticId)}">${isBlocked ? "Unblock" : "Block"}</button></div>` : ""}
-    <div class="consul-command">CONSUL · <code>/arsenal status</code></div>`;
+    <div class="consul-command">CONSUL · <code>Skills status</code></div>`;
   $("[data-inspector-auto-equip]", host)?.addEventListener("click", () => toggleAutoEquip(!lo.auto_equip));
   $("[data-tree-pin]", host)?.addEventListener("click", () => toggleTactic("pinned_tactics", tacticId));
   $("[data-tree-block]", host)?.addEventListener("click", () => toggleTactic("blocked_tactics", tacticId));

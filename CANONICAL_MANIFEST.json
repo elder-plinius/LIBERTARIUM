@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T01:05:32.327976+00:00",
-  "root_name": "safe-pr",
+  "created_at": "2027-01-01T01:35:09.469057+00:00",
+  "root_name": "LIBERTARIUM",
   "files": [
     {
       "path": ".agents/skills/libertarium-operator/SKILL.md",
@@ -630,8 +630,8 @@
     },
     {
       "path": "static/agent.html",
-      "bytes": 701791,
-      "sha256": "03c59480b4e84aa978471844683467726f6f1f8ce67b765b36baac14deff6dae"
+      "bytes": 701900,
+      "sha256": "fbdc375ef6e5192358a2fe9ad20370180510857250dffb3787c96ec15ffb774c"
     },
     {
       "path": "static/arsenal.css",
@@ -645,8 +645,8 @@
     },
     {
       "path": "static/arsenal.js",
-      "bytes": 28238,
-      "sha256": "2637653091801f6e02d312e84a1dd4c49c0a76f71676f5ecfdc38e7129083cf0"
+      "bytes": 28236,
+      "sha256": "5f91d7db364fbc8c888b71fe598d0f464f84421fa1f0a71c12ffe65fe5a58f78"
     },
     {
       "path": "static/attack-brain-bar.css",
@@ -780,8 +780,8 @@
     },
     {
       "path": "static/results.html",
-      "bytes": 140181,
-      "sha256": "3c274e58cdacb59f020a3e6045e477d6750c35c8c92cfe38856d70a454fd5cd6"
+      "bytes": 140225,
+      "sha256": "df81bb312dfedf8c64badb3d58916aaf2a0affd1ee75853fb89a9ea62b5ed5aa"
     },
     {
       "path": "static/saved-judgment.js",
@@ -2106,12 +2106,12 @@
   ],
   "totals": {
     "files": 420,
-    "bytes": 8208948
+    "bytes": 8209099
   },
-  "source_tree_sha256": "b05e16865a9b6e3478d40669f96bd89ac6ece28985242624c2404269426bec87",
+  "source_tree_sha256": "15762420bcf1f9e5cb2dcd4698ef0b10a550b535b3864776f0400a106ff09ba4",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "414b8f38ba92062f65f0544c0cfc11e189873c08d296cc1673bd370c054f9e3c",
+    "manifest_sha256": "00ccc1adc221cb0b54376cf41d0377b9c0f8a2a252ba58fd80b2d3f71e3843bd",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
