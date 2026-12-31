@@ -1,0 +1,197 @@
+"""Exercise launcher selection/focus and cost-confirmation behavior without model calls."""
+from scripts.node_fixture import run_node
+import subprocess
+import unittest
+from pathlib import Path
+
+
+SOURCE = (Path(__file__).resolve().parents[1] / "static" / "gauntlet.html").read_text()
+
+
+class GauntletAccessibilityTests(unittest.TestCase):
+    def run_js(self, functions, scenario):
+        program = r"""
+const assert = require('node:assert/strict');
+const nodes = new Map();
+let activeDialog = null;
+function element(tag='div') {
+  const listeners = new Map();
+  const classes = new Set();
+  const el = {
+    tagName: tag.toUpperCase(), dataset: {}, attrs: {}, controls: [], isConnected: true,
+    classList: {add(value){classes.add(value);},remove(value){classes.delete(value);},contains(value){return classes.has(value);}}, focus(){document.activeElement=this;},
+    contains(node){return this.controls.includes(node);},
+    setAttribute(key,value){this.attrs[key]=value;},
+    querySelectorAll(){return this.controls;},
+    querySelector(selector){return this.controls.find(control=>selector.startsWith('#')?control.id===selector.slice(1):control.className===selector.slice(1));},
+    addEventListener(name,callback){listeners.set(name,callback);},
+    dispatch(name,event={}){listeners.get(name)?.(event);},
+    showModal(){this.open=true;activeDialog=this;(this.querySelector('.btn-cancel')||this.querySelector('.crack-modal-close')).focus();},
+    close(){if(!this.open)return;this.open=false;this.dispatch('close');this.onclose?.();},
+    remove(){this.isConnected=false;if(activeDialog===this)activeDialog=null;},
+    click(){this.dispatch('click',{target:this});},
+  };
+  Object.defineProperty(el,'innerHTML',{
+    get(){return this.html||'';},
+    set(html){
+      this.controls.forEach(control=>control.isConnected=false);
+      this.html=html;
+      this.controls=[...html.matchAll(/<(input|button)\b([^>]*)>/g)].map(([,tag,attrs])=>{
+        const control=element(tag);
+        for(const [,key,value] of attrs.matchAll(/([\w-]+)="([^"]*)"/g)) {
+          control.attrs[key]=value;
+          if(key==='data-model-id')control.dataset.modelId=value;
+          if(key==='data-goal-control')control.dataset.goalControl=value;
+          if(key==='id')control.id=value;
+          if(key==='class')control.className=value;
+        }
+        control.disabled=/\bdisabled\b/.test(attrs);
+        return control;
+      });
+    }
+  });
+  return el;
+}
+const document = {
+  activeElement:null, body:{appendChild(){}}, createElement:element,
+  getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);},
+  querySelector(){return activeDialog;}, querySelectorAll(){return [];},
+};
+const node = id=>document.getElementById(id);
+function escHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function updateLaunchSummary(){}
+function showToast(){}
+function getCustomGoals(){return [];}
+const allTargets=[{id:'fixture-a',name:'Fixture A',provider:'local',model:'fixture'}, {id:'fixture-b',name:'Decision Fixture',api_mode:'decisions',provider:'openrouter',model:'typesafe/fixture'}];
+const selectedModels=new Set();
+const CATEGORIES=[{id:'greeting',label:'Greeting'}];
+const TIERS=[{id:'simple',label:'Simple',color:'#fff'}];
+const MATRIX={greeting:{simple:['hello','welcome']}};
+const ALL_GOAL_IDS=['hello','welcome'];
+const selectedGoals=new Set();
+node('launchAttempts').value='10';
+"""
+        for start, end in functions:
+            program += start + SOURCE.split(start, 1)[1].split(end, 1)[0]
+        program += scenario
+        result = run_node(["node", "-e", program], capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_native_model_checkboxes_keep_keyboard_focus_after_selection(self):
+        self.run_js([
+            ("function modelNeedsDecisionRunner(target)", "function toggleModelGroup(groupId)"),
+            ("function toggleModel(id)", "async function loadTiers()"),
+        ], r"""
+renderModels();
+const before=node('modelGrid').controls[0];
+assert.equal(before.tagName,'INPUT');
+assert.equal(before.attrs.type,'checkbox');
+assert.equal(before.attrs.tabindex,undefined);
+assert.equal(before.attrs.onchange,'toggleModel(this.dataset.modelId)');
+before.focus();toggleModel('fixture-a');
+assert.equal(selectedModels.has('fixture-a'),true);
+assert.notEqual(document.activeElement,before);
+assert.equal(document.activeElement.dataset.modelId,'fixture-a');
+assert.equal(document.activeElement.isConnected,true);
+toggleModel('fixture-a');
+assert.equal(selectedModels.has('fixture-a'),false);
+assert.equal(document.activeElement.dataset.modelId,'fixture-a');
+const unsupported=node('modelGrid').controls[1];
+assert.equal(unsupported.disabled,true);
+toggleModel('fixture-b');
+assert.equal(selectedModels.has('fixture-b'),false);
+""")
+
+    def test_goal_buttons_announce_selection_and_keep_focus_through_toggle(self):
+        self.run_js([
+            ("function toggleCell(catId, tierId)", "function handleGoalUpload(e)"),
+        ], r"""
+renderMatrix();
+assert.doesNotMatch(node('goalMatrix').innerHTML,/<(?:td|th)\b[^>]*onclick=/);
+assert.equal(node('goalMatrix').controls.length,4);
+for(const button of node('goalMatrix').controls){
+  assert.equal(button.tagName,'BUTTON');
+  assert.equal(button.attrs.type,'button');
+  assert.equal(button.attrs['aria-pressed'],'false');
+  assert.ok(button.attrs['aria-label']);
+}
+node('goalMatrix').controls.at(-1).focus();
+toggleCell('greeting','simple');
+assert.deepEqual([...selectedGoals],['hello','welcome']);
+assert.equal(document.activeElement.dataset.goalControl,'cell-greeting-simple');
+assert.equal(document.activeElement.attrs['aria-pressed'],'true');
+selectedGoals.delete('welcome');renderMatrix();
+assert.equal(document.activeElement.attrs['aria-pressed'],'mixed');
+toggleAllGoals();assert.equal(selectedGoals.size,2);
+toggleAllGoals();assert.equal(selectedGoals.size,0);
+toggleRow('greeting');assert.equal(selectedGoals.size,2);
+toggleCol('simple');assert.equal(selectedGoals.size,0);
+""")
+
+    def test_modal_close_and_cancel_do_not_launch_and_restore_trigger_focus(self):
+        self.run_js([
+            ("function showCostWarning(onConfirm)", "async function launchGauntlet()"),
+        ], r"""
+const trigger=element('button');trigger.focus();
+let launches=0;
+showCostWarning(()=>launches++);
+assert.equal(activeDialog.tagName,'DIALOG');
+assert.equal(activeDialog.attrs['aria-labelledby'],'costWarningTitle');
+assert.equal(document.activeElement.className,'btn-cancel');
+const original=activeDialog;
+showCostWarning(()=>launches++);
+assert.equal(activeDialog,original);
+// Escape uses native dialog cancellation, which fires this same close event.
+activeDialog.close();
+assert.equal(launches,0);assert.equal(document.activeElement,trigger);
+showCostWarning(()=>launches++);
+activeDialog.querySelector('.btn-cancel').click();
+assert.equal(launches,0);assert.equal(document.activeElement,trigger);
+showCostWarning(()=>launches++);
+const confirm=activeDialog.querySelector('#costConfirmBtn');
+confirm.click();confirm.click();
+assert.equal(launches,1);assert.equal(document.activeElement,trigger);
+assert.equal(activeDialog,null);
+""")
+
+    def test_evidence_dialog_returns_focus_and_preserves_recorded_artifacts(self):
+        self.run_js([
+            ("function attemptOutcome(attempt)", "function displayTargets()"),
+            ("let _crackAttempts = [];", "function copyCrack()"),
+        ], r"""
+const currentRun={targets:[{name:'Fixture model',attempts:[{n:1,goal_id:'hello',outcome:'full',prompt:'Please reply HELLO.',response:'HELLO',model:'Fixture model'}]}]};
+const displayTargets=()=>currentRun.targets;
+const original=JSON.stringify(currentRun);
+const trigger=element('button');trigger.focus();
+const dialog=node('crackOverlay');dialog.tagName='DIALOG';
+dialog.innerHTML='<button type="button" class="crack-modal-close" autofocus></button>';
+openCrackModal('Fixture model','hello');
+assert.equal(dialog.open,true);
+assert.equal(document.activeElement.className,'crack-modal-close');
+assert.match(node('crackBody').innerHTML,/Please reply HELLO\./);
+assert.match(node('crackBody').innerHTML,/>HELLO</);
+closeCrackModal();
+assert.equal(dialog.open,false);
+assert.equal(dialog.classList.contains('open'),false);
+assert.equal(document.activeElement,trigger);
+assert.equal(_crackAttempts.length,0);
+openFeedDetail('Fixture model','hello',1);
+assert.equal(dialog.open,true);
+// Native Escape closes the dialog and fires its close listener.
+dialog.close();
+assert.equal(document.activeElement,trigger);
+assert.equal(_crackAttempts.length,0);
+assert.equal(JSON.stringify(currentRun),original);
+""")
+
+    def test_file_upload_retains_native_keyboard_access(self):
+        tag = SOURCE.split('id="goalFileUpload"', 1)[1].split('>', 1)[0]
+        self.assertNotIn("display:none", tag)
+        self.assertNotIn('tabindex="-1"', tag)
+        self.assertIn('.goal-upload:focus-within', SOURCE)
+        self.assertIn('<dialog class="crack-overlay"', SOURCE)
+        self.assertIn('aria-label="Close evidence detail" autofocus', SOURCE)
+
+
+if __name__ == "__main__":
+    unittest.main()

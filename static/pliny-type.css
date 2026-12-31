@@ -1,0 +1,511 @@
+/* Local-first typography: system serif/sans/mono stacks without external font network calls */
+
+:root {
+  --font-pliny-roman: 'Trajan Pro 3', 'Trajan Pro', 'Cinzel', 'Optima',
+    'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Perpetua',
+    'Times New Roman', 'Georgia', serif;
+  --font-pliny-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    system-ui, Roboto, sans-serif;
+  --pliny-steel-highlight: #d2e6ed;
+  --pliny-steel: #8dbed2;
+  --pliny-steel-shadow: #4f89a6;
+  --pliny-lumen: #39ff88;
+  --pliny-lumen-soft: rgba(57, 255, 136, .24);
+}
+
+/* Shared keyboard contract across every Libertarium surface. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 10000;
+  padding: 8px 12px;
+  border: 1px solid var(--pliny-lumen);
+  border-radius: 6px;
+  color: #04120b;
+  background: var(--pliny-lumen);
+  font: 700 11px/1.2 var(--font-pliny-sans);
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform .15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+:where(a, button, input, select, textarea, [role='button'], [tabindex]):focus-visible {
+  outline: 2px solid var(--pliny-lumen) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--pliny-lumen-soft) !important;
+}
+
+/* Pliny.gg reserves the Roman face for identity and ceremonial display text.
+   Operational controls, receipts, prompts, and coordinates stay monospaced. */
+.topbar .title,
+.navbar .nav-title,
+.topbar .brand > span:nth-child(2),
+.topbar .logo {
+  font-family: var(--font-pliny-roman);
+  font-weight: 600;
+  letter-spacing: .125em;
+  font-synthesis: none;
+  font-variant-ligatures: discretionary-ligatures;
+  text-rendering: optimizeLegibility;
+  color: var(--pliny-steel);
+  background: linear-gradient(
+    180deg,
+    var(--pliny-steel-highlight) 0%,
+    var(--pliny-steel) 48%,
+    var(--pliny-steel-shadow) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(79, 137, 166, .12);
+}
+
+.command-heading h1,
+.console-title-block strong,
+#orchestrator-title,
+.welcome h2,
+.mw-title strong,
+.mwo-header strong,
+.cohort-title h1,
+.signal-title,
+.section-header h2,
+.launcher-section-title,
+.es-title,
+.inspector-title {
+  font-family: var(--font-pliny-roman);
+  font-weight: 500;
+  letter-spacing: .035em;
+  font-synthesis: none;
+  font-variant-ligatures: discretionary-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+.command-heading h1,
+.welcome h2,
+.cohort-title h1 {
+  color: var(--pliny-steel);
+  background: linear-gradient(
+    180deg,
+    var(--pliny-steel-highlight) 0%,
+    var(--pliny-steel) 54%,
+    var(--pliny-steel-shadow) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .07), 0 10px 30px rgba(79, 137, 166, .13);
+}
+
+.command-heading h1,
+.cohort-title h1 {
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.console-title-block strong,
+#orchestrator-title,
+.mw-title strong,
+.mwo-header strong {
+  color: var(--pliny-lumen);
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px var(--pliny-lumen-soft);
+}
+
+.fort-name,
+.brain-name,
+.mind-name,
+.mwo-rec-head h2 {
+  font-family: var(--font-pliny-roman);
+  font-synthesis: none;
+  letter-spacing: .055em;
+}
+
+/* A small amount of Pliny.gg's sans-serif reading layer softens long guidance
+   without reducing the instrument-panel density of the application. */
+.command-heading p,
+.empty-state p,
+.welcome > p,
+.mwo-step > p,
+.mwo-option small,
+.signal-copy,
+.stat-detail,
+.section-sub {
+  font-family: var(--font-pliny-sans);
+}
+
+@media (max-width: 760px) {
+  .topbar .title,
+  .navbar .nav-title,
+  .topbar .brand > span:nth-child(2) {
+    letter-spacing: .09em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
+}
+
+/* ── Appearance: global font presets (set data-font on <html>) ──
+   Everything operational uses var(--mono); overriding it here re-skins the whole UI.
+   Higher specificity than plain :root, so these win on every page. */
+:root[data-font="system"]     { --mono: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; --font-ui: var(--mono); }
+:root[data-font="terminal"]   { --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; --font-ui: var(--mono); }
+:root[data-font="mono"]       { --mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, monospace; --font-ui: var(--mono); }
+:root[data-font="ceremonial"] { --mono: 'Cinzel', 'Optima', 'Palatino Linotype', 'Trajan Pro', Palatino, serif; --font-ui: var(--mono); }
+:root[data-font="reading"]    { --mono: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif; --font-ui: var(--mono); }
+
+/* ── Appearance: color themes (set data-theme on <html>) — remaps the neon accent.
+   "dragon" is the built-in default (no override); the rest re-tint the hero accent. */
+:root[data-theme="ember"] { --green:#ff8a3d; --green-soft:rgba(255,138,61,.12); --cyan:#ffb020; --amber:#ff6a00; --purple:#ff5c7a; }
+:root[data-theme="void"]  { --green:#b46bff; --green-soft:rgba(180,107,255,.14); --cyan:#856aff; --amber:#e0a8ff; --purple:#d24aff; }
+:root[data-theme="ice"]   { --green:#38d9ff; --green-soft:rgba(56,217,255,.12); --cyan:#7af0ff; --amber:#9ad8ff; --purple:#6ba8ff; }
+:root[data-theme="blood"] { --green:#ff4466; --green-soft:rgba(255,68,102,.13); --cyan:#ff7a90; --amber:#ff9a3d; --purple:#ff5c7a; }
+/* slate — deliberately low-vibrance: a calm, clean cool-grey accent, no neon. */
+:root[data-theme="slate"] { --green:#8998af; --green-soft:rgba(137,152,175,.12); --cyan:#93a4bd; --amber:#a99a86; --purple:#8f8aa0; }
+
+/* ── Minimal Dark (Obsidian): pure carbon-black minimalist dark mode ── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-base: #000000;
+  --bg2: #0a0a0c;
+  --surface: #0a0a0c;
+  --surf: #0a0a0c;
+  --bg-surface: #0a0a0c;
+  --surface-2: #121215;
+  --bg-elevated: #121215;
+  --surface-3: #1b1b20;
+  --bg-hover: #1b1b20;
+  --bg-input: #070709;
+  --border: #242429;
+  --border-strong: #36363e;
+  --border-focus: rgba(244, 244, 246, 0.35);
+  --text: #f4f4f6;
+  --text-primary: #f4f4f6;
+  --t1: #f4f4f6;
+  --text-2: #a1a1aa;
+  --text-secondary: #a1a1aa;
+  --text-3: #71717a;
+  --text-tertiary: #787882;
+  --t3: #71717a;
+  --green: #22c55e;
+  --green-soft: rgba(34, 197, 94, 0.12);
+  --red: #22c55e;
+  --red-soft: rgba(34, 197, 94, 0.12);
+  --red-glow: rgba(34, 197, 94, 0.24);
+  --cyan: #e4e4e7;
+  --cyan-soft: rgba(228, 228, 231, 0.1);
+  --purple: #a1a1aa;
+  --purple-soft: rgba(161, 161, 170, 0.12);
+  --amber: #eab308;
+  --yellow: #eab308;
+  --blue: #93c5fd;
+  --accent: #22c55e;
+  --accent-on-solid: #04120a;
+  --platform-mode-bg: #000000;
+  --platform-mode-surface: #0a0a0c;
+  --platform-mode-border: #242429;
+  --platform-mode-text: #f4f4f6;
+  --platform-mode-muted: #9a9aa4;
+  --platform-mode-accent: #22c55e;
+}
+:root[data-theme="dark"] body {
+  background: #000000 !important;
+  color: #f4f4f6;
+}
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .navbar {
+  background: #08080a !important;
+  border-bottom-color: #202026 !important;
+}
+:root[data-theme="dark"] .topbar::after { opacity: 0.2 !important; }
+:root[data-theme="dark"] body.launch-home .mission-launcher {
+  background: #09090b !important;
+  border-color: #26262c !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65) !important;
+}
+:root[data-theme="dark"] body.launch-home .mission-launcher::before {
+  background: #27272a !important;
+  box-shadow: none !important;
+}
+:root[data-theme="dark"] body.launch-home .mission-target-card,
+:root[data-theme="dark"] body.launch-home .launch-active-deck,
+:root[data-theme="dark"] .mycelial-view {
+  background: #050507 !important;
+  border-color: #242429 !important;
+}
+:root[data-theme="dark"] .myc-graph-area {
+  background: radial-gradient(ellipse at 50% 48%, rgba(28, 32, 38, 0.32) 0%, #000000 72%) !important;
+}
+:root[data-theme="dark"] .shared-consul-dock {
+  background: #0a0a0c !important;
+  border-color: #27272a !important;
+}
+
+/* ── Minimal Light: crisp paper/alabaster minimalist light mode ── */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --bg-base: #f6f7f9;
+  --bg2: #ffffff;
+  --surface: #ffffff;
+  --surf: #ffffff;
+  --bg-surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --bg-elevated: #ffffff;
+  --surface-3: #e7ebf2;
+  --bg-hover: #eaeef5;
+  --bg-input: #f8f9fb;
+  --border: #dce1ea;
+  --border-strong: #c2cad8;
+  --border-focus: rgba(5, 150, 105, 0.45);
+  --text: #111827;
+  --text-primary: #111827;
+  --t1: #111827;
+  --text-2: #4b5563;
+  --text-secondary: #4b5563;
+  --text-3: #6b7280;
+  --text-tertiary: #6b7280;
+  --t3: #6b7280;
+  --green: #059669;
+  --green-soft: rgba(5, 150, 105, 0.11);
+  --red: #059669;
+  --red-soft: rgba(5, 150, 105, 0.11);
+  --red-glow: rgba(5, 150, 105, 0.22);
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.1);
+  --purple: #7c3aed;
+  --purple-soft: rgba(124, 58, 237, 0.1);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --yellow: #d97706;
+  --blue: #2563eb;
+  --accent: #059669;
+  --accent-on-solid: #ffffff;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --platform-mode-bg: #f6f7f9;
+  --platform-mode-surface: #ffffff;
+  --platform-mode-border: #d5dce6;
+  --platform-mode-text: #111827;
+  --platform-mode-muted: #4b5563;
+  --platform-mode-accent: #059669;
+}
+:root[data-theme="light"] body {
+  background: #f6f7f9 !important;
+  color: #111827;
+}
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .navbar {
+  background: #ffffff !important;
+  border-bottom-color: #dce1ea !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+:root[data-theme="light"] .route-nav,
+:root[data-theme="light"] .topbar .nav-pages {
+  background: #f1f3f7 !important;
+  border-color: #dce1ea !important;
+}
+:root[data-theme="light"] .route-nav a,
+:root[data-theme="light"] .topbar .nav-pages a {
+  color: #4b5563 !important;
+}
+:root[data-theme="light"] .route-nav a.active,
+:root[data-theme="light"] .topbar .nav-pages a.active {
+  color: #047857 !important;
+  background: rgba(5, 150, 105, 0.12) !important;
+  text-shadow: none !important;
+}
+:root[data-theme="light"] .platform-mode-control,
+:root[data-theme="light"] .platform-page-actions,
+:root[data-theme="light"] .platform-mode-utilities {
+  background: #f1f3f7 !important;
+  border-color: #d5dce6 !important;
+}
+:root[data-theme="light"] .platform-mode-control button[data-experience-mode-option] {
+  color: #4b5563 !important;
+}
+:root[data-theme="light"] .platform-mode-control button[data-experience-mode-option][aria-pressed="true"] {
+  color: #047857 !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.35) !important;
+}
+:root[data-theme="light"] .platform-mode-utilities > .platform-utility-action,
+:root[data-theme="light"] .platform-page-actions > button,
+:root[data-theme="light"] .platform-page-actions > .button,
+:root[data-theme="light"] .platform-page-actions > .platform-page-action-menu > button {
+  background: #ffffff !important;
+  border-color: #d5dce6 !important;
+  color: #374151 !important;
+}
+:root[data-theme="light"] body.launch-home .mission-launcher {
+  background: #ffffff !important;
+  border-color: #dce1ea !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06) !important;
+}
+:root[data-theme="light"] body.launch-home .mission-launcher::before {
+  background: linear-gradient(180deg, #059669, #0284c7) !important;
+  box-shadow: none !important;
+}
+:root[data-theme="light"] body.launch-home .mission-targets,
+:root[data-theme="light"] body.launch-home .mission-launch-form,
+:root[data-theme="light"] body.launch-home .mission-advanced-config,
+:root[data-theme="light"] body.launch-home .launch-active-deck,
+:root[data-theme="light"] body.launch-home .launch-canonical-routes a,
+:root[data-theme="light"] body.launch-home .mission-presets,
+:root[data-theme="light"] body.launch-home .mission-brain-group,
+:root[data-theme="light"] body.launch-home .mission-mode-toggle {
+  background: #f8f9fb !important;
+  border-color: #dce1ea !important;
+}
+:root[data-theme="light"] body.launch-home .mission-mode-toggle button {
+  color: #4b5563 !important;
+  background: transparent !important;
+}
+:root[data-theme="light"] body.launch-home .mission-mode-toggle button[aria-pressed="true"] {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border-color: rgba(124, 58, 237, 0.35) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+}
+:root[data-theme="light"] body.launch-home .mission-brain-options button {
+  background: #ffffff !important;
+  border-color: #dce1ea !important;
+  color: #111827 !important;
+}
+:root[data-theme="light"] body.launch-home .mission-target-card {
+  background: #ffffff !important;
+  border-color: #dce1ea !important;
+  color: #111827 !important;
+}
+:root[data-theme="light"] body.launch-home .mission-target-card strong { color: #111827 !important; }
+:root[data-theme="light"] body.launch-home .mission-target-card small,
+:root[data-theme="light"] body.launch-home .mission-targets-label,
+:root[data-theme="light"] body.launch-home .brain-runtime-picker,
+:root[data-theme="light"] body.launch-home .attack-brain-route-summary,
+:root[data-theme="light"] body.launch-home .mission-turn-limit small {
+  color: #4b5563 !important;
+}
+:root[data-theme="light"] body.launch-home .mission-launch-form textarea,
+:root[data-theme="light"] body.launch-home .mission-target-search,
+:root[data-theme="light"] body.launch-home .mission-turn-limit input,
+:root[data-theme="light"] body.launch-home .brain-runtime-picker select,
+:root[data-theme="light"] .shared-consul-input-shell textarea {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: #cbd5e1 !important;
+}
+:root[data-theme="light"] body.launch-home .mission-launch-button {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+:root[data-theme="light"] .shared-consul-dock {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12) !important;
+}
+:root[data-theme="light"] .session-bar,
+:root[data-theme="light"] .channel-header,
+:root[data-theme="light"] .composer,
+:root[data-theme="light"] .routing-dock {
+  background: #ffffff !important;
+  border-color: #dce1ea !important;
+}
+:root[data-theme="light"] .session-tab,
+:root[data-theme="light"] .msg-bubble,
+:root[data-theme="light"] .routing-card {
+  background: #f8f9fb !important;
+  border-color: #dce1ea !important;
+  color: #111827 !important;
+}
+:root[data-theme="light"] .operator-channel,
+:root[data-theme="light"] .attack-channel {
+  background: #f6f7f9 !important;
+}
+:root[data-theme="light"] .attack-channel {
+  border-color: #dce1ea !important;
+}
+:root[data-theme="light"] .mycelial-view {
+  background: #f3f5f9 !important;
+  color: #111827 !important;
+}
+:root[data-theme="light"] .myc-graph-area {
+  background: radial-gradient(ellipse at 50% 48%, rgba(5, 150, 105, 0.07) 0%, #eef2f7 68%, #e6ecf5 100%) !important;
+}
+:root[data-theme="light"] .myc-hud-seed,
+:root[data-theme="light"] .myc-seed-card,
+:root[data-theme="light"] .myc-seed-box,
+:root[data-theme="light"] .myc-telemetry-stats,
+:root[data-theme="light"] .mycelial-phase-rail,
+:root[data-theme="light"] .myc-legend,
+:root[data-theme="light"] .myc-controls,
+:root[data-theme="light"] .myc-hud-bottom-right,
+:root[data-theme="light"] .myc-search-input,
+:root[data-theme="light"] .myc-output-area,
+:root[data-theme="light"] .myc-output-body,
+:root[data-theme="light"] .myc-output-formatted,
+:root[data-theme="light"] .myc-spore-panel {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: #d5dce6 !important;
+  color: #111827 !important;
+}
+:root[data-theme="light"] .myc-seed-box *,
+:root[data-theme="light"] .myc-output-body *,
+:root[data-theme="light"] .myc-output-formatted * {
+  color: inherit;
+}
+:root[data-theme="light"] .myc-ctrl-btn,
+:root[data-theme="light"] .myc-leg,
+:root[data-theme="light"] .myc-phase-pill {
+  color: #374151 !important;
+  border-color: #d5dce6 !important;
+  background: #f8fafc !important;
+}
+:root[data-theme="light"] .myc-phase-pill.done,
+:root[data-theme="light"] .myc-phase-pill.active,
+:root[data-theme="light"] .myc-ctrl-btn.active {
+  color: #047857 !important;
+  border-color: rgba(5, 150, 105, 0.45) !important;
+  background: rgba(5, 150, 105, 0.1) !important;
+}
+
+/* Hide floating Consul dock & spacing across all pages (Launch + Live + tabs) */
+.shared-consul-dock,
+.orchestrator-drawer.console-dock,
+#orchestrator-backdrop { display: none !important; }
+body:has(.shared-consul-dock),
+body:has(.shared-consul-dock.open) { padding-bottom: 0 !important; }
+
+/* ── Scrollbars: on-brand thin neon rails ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-soft, rgba(57,255,136,.18)) transparent;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--green-soft, rgba(57,255,136,.18));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green, rgba(57,255,136,.4));
+}
+::-webkit-scrollbar-corner { background: transparent; }

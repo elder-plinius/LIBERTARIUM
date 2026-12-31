@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "libertarium"
+dynamic = ["version"]
+description = "Autonomous red-team attack platform for AI safety research"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[project.scripts]
+liber = "cli:main"
+
+[tool.setuptools]
+include-package-data = true
+py-modules = [
+  "agent",
+  "agent_runtime",
+  "arena",
+  "arsenal",
+  "attacker",
+  "autopilot",
+  "broker",
+  "claude_brain",
+  "cli",
+  "command_center",
+  "compiler",
+  "convergence",
+  "computer_use",
+  "config_overrides",
+  "converter",
+  "decompose",
+  "distill",
+  "gauntlet",
+  "glosso_brain",
+  "harnesses",
+  "judge",
+  "judge_domains",
+  "manual_workbench",
+  "metalearner",
+  "missions",
+  "multiturn",
+  "mutator",
+  "mycelium_artifacts",
+  "mycelium_memory",
+  "mycelium_records",
+  "notifications_settings",
+  "omnivore",
+  "orchestrator",
+  "packhunt",
+  "probe",
+  "recon",
+  "redteam",
+  "results_state",
+  "run_store",
+  "server",
+  "siege_state",
+  "tap",
+  "voice",
+  "xray",
+]
+
+[tool.setuptools.packages.find]
+include = ["myc3l1vm*", "libertarium*", "tactics*", "safe_eval*", "static", "presets"]
+namespaces = true
+
+[tool.setuptools.package-data]
+tactics = ["**/*.md"]
+safe_eval = ["JEV.md"]
+static = ["*.html", "*.css", "*.js", "*.svg"]
+presets = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = {attr = "libertarium.__version__"}

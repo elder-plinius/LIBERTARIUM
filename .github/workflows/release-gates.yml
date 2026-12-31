@@ -1,0 +1,34 @@
+name: Optional platform verification
+on:
+  workflow_dispatch:
+# Owner decision, 2026-11-10: manual diagnostics only; no merge/release gate.
+# Local release verification remains documented in docs/REPOSITORY_GUIDE.md.
+# Source and fixtures are UTF-8 on every supported runner.
+env:
+  PYTHONUTF8: '1'
+permissions:
+  contents: read
+concurrency:
+  group: optional-platform-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+        python: ['3.9', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Verify source and runtime archive
+        run: python scripts/verify_release.py --strict-clean

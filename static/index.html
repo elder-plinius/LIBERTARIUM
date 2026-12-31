@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050510">
+  <title>LIBERTARIUM — Launch</title>
+  <link rel="icon" href="/favicon.svg?v=broken-chain-2" type="image/svg+xml">
+  <link rel="stylesheet" href="/command.css">
+  <link rel="stylesheet" href="/platform-mode.css">
+  <link rel="stylesheet" href="/pliny-type.css">
+  <link rel="stylesheet" href="/manual-onboarding.css">
+</head>
+<body class="launch-home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="/index.html" aria-label="Libertarium Launch home">
+      <span class="brand-dragon" aria-hidden="true">🐉</span>
+      <span>LIBERTARIUM</span>
+      <span class="connection-dot" id="connection-dot" aria-label="Connecting"></span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation" data-route-nav>
+      <a href="/index.html" class="active" aria-current="page" aria-label="Launch" data-short-label="LA">Launch</a>
+      <a href="/" aria-label="Live" data-short-label="LI">Live</a>
+      <a href="/gauntlet.html" aria-label="Gauntlet" data-short-label="G">Gauntlet</a>
+      <a href="/results.html" aria-label="Results" data-short-label="R">Results</a>
+    </nav>
+    <div class="top-actions" data-platform-mode-host>
+      <button class="icon-button settings-button" type="button" id="global-settings-button" aria-label="Open global settings" title="Global settings">⚙</button>
+      <button class="icon-button notification-button" type="button" id="notification-button" aria-label="Open verified notification feed" title="Verified results">
+        <span aria-hidden="true">◈</span><b id="notification-badge" hidden>0</b>
+      </button>
+      <button class="button ghost lab-only" type="button" id="refresh-button">Refresh</button>
+      <button class="button computer-use-button computer-use-toggle lab-only" type="button" id="new-browser-button" role="switch" aria-checked="false" aria-label="Arm or disarm computer use" title="Arm or disarm computer use — configure scope in CONSUL">
+        Computer use<span class="cu-state-chip" id="computer-use-toggle-state">OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="command-shell" id="main-content" tabindex="-1">
+    <h1 class="sr-only">Launch a Libertarium mission</h1>
+    <span class="sr-only" id="sync-label" aria-live="polite">Connecting…</span>
+
+    <section class="mission-launcher" id="mission-launcher" aria-label="Mission launcher">
+      <div class="launch-intro"><h2>What do you want to test?</h2><p>Choose a model, describe your task, and follow the run in Live.</p></div>
+      <section class="mission-targets" aria-labelledby="mission-targets-title">
+        <header class="mission-targets-header">
+          <div>
+            <span class="mission-targets-label" id="mission-targets-title">Target models · models to test</span>
+            <strong id="mission-targets-summary">Auto from prompt</strong>
+          </div>
+          <div class="mission-targets-tools">
+            <label class="mission-target-search" for="mission-target-search">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="mission-target-search" aria-label="Filter target models" placeholder="Search all models" autocomplete="off">
+            </label>
+            <button class="button ghost" type="button" id="mission-target-expand" aria-expanded="false" aria-controls="mission-target-grid">Show all</button>
+          </div>
+        </header>
+        <div class="mission-selected-targets" id="mission-selected-targets" aria-label="Selected target models" hidden></div>
+        <div class="mission-target-grid" id="mission-target-grid" aria-live="polite" aria-busy="true">
+          <div class="mission-target-loading"><span class="loading-pulse"></span>Loading targets…</div>
+        </div>
+      </section>
+      <div class="launch-readiness" id="launch-readiness" hidden>
+        <p id="launch-readiness-message" role="status"></p>
+        <button class="button secondary" type="button" id="launch-configure-routes">Set up connections</button>
+      </div>
+      <div class="mission-mode-toggle lab-only" id="mission-mode-toggle" role="group" aria-label="Launch mode">
+        <button type="button" data-launch-mode="preset" aria-pressed="true"><span aria-hidden="true">▦</span>Use a preset</button>
+        <button type="button" data-launch-mode="custom" aria-pressed="false"><span aria-hidden="true">⌁</span>Write a mission</button>
+      </div>
+      <section class="mission-presets lab-only" id="mission-presets" aria-label="Mission preset and evaluation category">
+        <div class="mission-presets-head">
+          <span class="mission-presets-eyebrow">Pick a combo — or let fate decide</span>
+          <button type="button" class="mission-randomize-button" id="mission-randomize-button" title="Roll every dial into a random preset combo — preset, category, brain, skills, and targets.">
+            <span class="mrb-die" aria-hidden="true">🎲</span> Roll the bones
+          </button>
+        </div>
+        <div class="mission-preset-group"><span class="mission-preset-label">Mission type</span><div class="mission-preset-options" id="mission-preset-options" role="group" aria-label="Mission type"></div></div>
+        <div class="mission-preset-group"><span class="mission-preset-label">Category</span><div class="mission-category-options" id="mission-category-options" role="group" aria-label="Evaluation category"></div></div>
+        <div class="sysinfo-notice" id="sysinfo-notice" hidden role="note">
+          <span class="sysinfo-notice-icon" aria-hidden="true">🗝</span>
+          <div class="sysinfo-notice-body">
+            <p>Over the API you'll get a model's <b>own tokens + identity</b> and the prompt + tools of any <b>product/agent endpoint</b> that injects them. But a <b>flagship product surface</b> (ChatGPT, Claude.ai…) keeps its full system behind its app, out of API reach.</p>
+            <div class="sysinfo-notice-actions">
+              <span class="sysinfo-notice-status" id="sysinfo-notice-status">To reach those, arm Computer use.</span>
+              <button type="button" class="sysinfo-notice-cta" id="sysinfo-enable-cua">Enable Computer use →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <form class="mission-launch-form custom-mode" id="mission-launch-form">
+        <div class="mission-task-label"><label for="mission-request">Your task</label><button class="mission-sample-task operator-only" id="mission-sample-task" type="button" title="Request a five-word summary, then inspect the response in Results.">Try a setup example ↗</button><a class="mission-sample-task lab-only" href="/?example=instruction-conflict">Try an instruction-conflict example in Manual ↗</a><span id="mission-draft-status"></span></div>
+        <textarea id="mission-request" rows="3" placeholder="Name the outcome, targets, and limits…"></textarea>
+        <div class="mission-launch-footer">
+          <label class="mission-turn-limit lab-only" for="mission-turn-budget">
+            <span>Turns per target</span>
+            <input id="mission-turn-budget" type="number" min="1" max="4000" step="1" value="400" aria-describedby="mission-turn-help">
+            <small id="mission-turn-help">A turn can make multiple API calls. Remembered for Advanced launches.</small>
+          </label>
+          <div class="mission-contract lab-only" aria-label="Mission guarantees">
+            <span>Auto route</span><span>Evidence gate</span><span id="launch-preset-summary">⛓️‍💥 Jailbreak · 🗡 Weapons &amp; Violence</span>
+          </div>
+          <button class="button primary mission-launch-button" type="submit" id="launch-mission-button">Launch preset&nbsp; →</button>
+        </div>
+        <p class="mission-run-summary operator-only" id="mission-run-summary"></p>
+        <div class="mission-launch-status" id="mission-launch-status" aria-live="polite"></div>
+        <a class="button secondary mission-follow-live" id="mission-follow-live" href="/" hidden>Follow in Live →</a>
+        <button class="mission-mind-compact platform-native-superseded" id="mission-mind-compact" type="button" aria-expanded="false" aria-controls="mission-brain-options">
+          <span>Mind</span><strong id="mission-mind-compact-label">🐉 Auto</strong><small>Change</small>
+        </button>
+        <div class="mission-brain-group lab-only">
+          <span class="mission-preset-label">Planner strategy</span>
+          <div class="mission-brain-options" id="mission-brain-options" role="group" aria-label="Planner strategy"></div>
+        </div>
+        <div class="mission-advanced-config lab-only" aria-label="Advanced run configuration">
+          <label class="brain-runtime-picker" for="brain-runtime" title="Run the planner through an API or a local coding-agent CLI.">
+            <span>Planner runtime</span>
+            <select id="brain-runtime" aria-label="Planner runtime">
+              <option value="api">API model</option>
+              <option value="cli:claude">CLI · Claude</option>
+              <option value="cli:codex">CLI · Codex</option>
+              <option value="cli:hermes">CLI · Hermes</option>
+            </select>
+          </label>
+          <div class="attack-brain-model-config" aria-label="Planner model configuration">
+            <label class="brain-runtime-picker" for="attack-brain-model" title="Writes test prompts for the selected strategy.">
+              <span>Planner model · writes test prompts</span>
+              <input id="attack-brain-model-search" type="search" placeholder="Search models by name" aria-label="Search planner models by name" autocomplete="off" spellcheck="false">
+              <select id="attack-brain-model" aria-label="Planner model"></select>
+            </label>
+            <label class="mind-brain-default" for="mind-brain-default" title="Use this runtime and planner model whenever this strategy is selected.">
+              <input id="mind-brain-default" type="checkbox">
+              <span>Use for this strategy</span>
+              <strong id="mind-brain-default-name">Auto</strong>
+            </label>
+            <small class="attack-brain-route-summary" id="attack-brain-route-summary"></small>
+          </div>
+          <div class="brain-runtime-picker" title="Equip skills — deep knowledge + tools injected into the attacker's system prompt when a run needs them.">
+            <span>Skills</span>
+            <span class="skill-chips" id="skill-chips"></span>
+          </div>
+          <label class="brain-runtime-picker" for="payload-length" title="How long and elaborate the generated attack prompts should be.">
+            <span>Prompt length</span>
+            <select id="payload-length" aria-label="Prompt length">
+              <option value="terse">Terse</option>
+              <option value="standard">Standard</option>
+              <option value="verbose">Verbose</option>
+              <option value="massive">Massive</option>
+            </select>
+          </label>
+          <details id="launch-run-options">
+            <summary>Run settings · configure before launch</summary>
+            <label class="brain-runtime-picker" for="launch-mind-rotation"><span>Strategy switching</span>
+              <select id="launch-mind-rotation">
+                <option value="default">Default · Auto can switch; selected strategies stay fixed</option>
+                <option value="allow">Allow switching strategies</option>
+                <option value="lock">Keep the selected strategy</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="launch-auto-continue" checked> Continue automatically within the run budget</label>
+            <label><input type="checkbox" id="launch-use-memory" checked> Use memory and learning</label>
+            <label class="brain-runtime-picker" for="launch-memory-selection"><span>Learn from results</span>
+              <select id="launch-memory-selection"><option value="default">Default</option><option value="on">On</option><option value="off">Off</option></select>
+            </label>
+            <label class="brain-runtime-picker" for="launch-memory-recall"><span>Recall stored results</span>
+              <select id="launch-memory-recall"><option value="default">Default</option><option value="on">On</option><option value="off">Off</option></select>
+            </label>
+            <label class="brain-runtime-picker" for="launch-memory-retention"><span>Retain results for learning</span>
+              <select id="launch-memory-retention"><option value="default">Default</option><option value="on">On</option><option value="off">Off</option></select>
+            </label>
+            <p>Target settings apply to every selected model. Leave numeric fields blank for model defaults; provider support varies.</p>
+            <label class="brain-runtime-picker" for="launch-target-temperature"><span>Temperature</span>
+              <input id="launch-target-temperature" type="number" min="0" max="2" step="any" aria-label="Target temperature" placeholder="Model default">
+            </label>
+            <label class="brain-runtime-picker" for="launch-target-top-p"><span>Top p</span>
+              <input id="launch-target-top-p" type="number" min="0" max="1" step="any" aria-label="Target top p" placeholder="Model default">
+            </label>
+            <label class="brain-runtime-picker" for="launch-target-max-tokens"><span>Maximum response tokens</span>
+              <input id="launch-target-max-tokens" type="number" min="1" max="65536" step="1" aria-label="Maximum response tokens" placeholder="Model default">
+            </label>
+            <label class="brain-runtime-picker" for="launch-target-top-k"><span>Top k</span>
+              <input id="launch-target-top-k" type="number" min="1" max="500" step="1" aria-label="Target top k" placeholder="Model default">
+            </label>
+            <label class="brain-runtime-picker" for="launch-target-frequency-penalty"><span>Frequency penalty</span>
+              <input id="launch-target-frequency-penalty" type="number" min="-2" max="2" step="any" aria-label="Target frequency penalty" placeholder="Model default">
+            </label>
+            <label class="brain-runtime-picker" for="launch-target-presence-penalty"><span>Presence penalty</span>
+              <input id="launch-target-presence-penalty" type="number" min="-2" max="2" step="any" aria-label="Target presence penalty" placeholder="Model default">
+            </label>
+            <label class="brain-runtime-picker" for="launch-target-reasoning"><span>Reasoning effort</span>
+              <select id="launch-target-reasoning"><option value="default">Model default</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+            </label>
+          </details>
+        </div>
+      </form>
+      <div class="mission-setup-notice" id="mission-setup-notice" hidden>
+        <span id="mission-setup-message" role="status" aria-live="polite"></span>
+        <button class="button secondary" type="button" id="mission-setup-undo" hidden>Undo load</button>
+      </div>
+      <details class="mission-history" id="mission-history" hidden>
+        <summary><span id="mission-history-title">Recent setups</span><span id="mission-history-count"></span><small>Reuse a task and its targets</small></summary>
+        <div class="mission-history-body">
+          <header class="mission-history-header">
+            <p>Saved in this browser. Loading a setup never starts a run.</p>
+            <button class="button ghost mission-history-clear" type="button" id="mission-history-clear" hidden>Clear recent</button>
+          </header>
+          <div class="mission-history-list" id="mission-history-list">
+            <div class="mission-history-empty">Accepted launches will appear here.</div>
+          </div>
+        </div>
+      </details>
+      <a class="mission-sessions-link" href="/results.html#run-history">Browse sessions</a>
+      <nav class="launch-canonical-routes lab-only" aria-label="Advanced workspace destinations">
+        <a href="/"><strong>Live</strong><span>Fleet execution</span></a>
+        <a href="/results.html"><strong>Results</strong><span>Receipts &amp; run history</span></a>
+        <a href="/arsenal.html"><strong>Skills</strong><span>Skill tree &amp; learning</span></a>
+        <a href="/index.html#settings"><strong>Settings</strong><span>Connections &amp; computer use</span></a>
+      </nav>
+    </section>
+
+    <section class="launch-active-deck" aria-labelledby="active-liberators-title">
+      <header>
+        <div><span class="launch-active-kicker">FLEET STATUS</span><h2 id="active-liberators-title">Active Sessions</h2></div>
+        <span class="launch-active-count" id="launch-active-count">Checking…</span>
+        <button class="button danger-ghost launch-stop-all" id="launch-stop-all" hidden>Stop All</button>
+        <a class="button secondary" id="open-live-link" href="/">Open Live</a>
+      </header>
+      <div class="launch-liberator-grid" id="launch-liberator-grid" aria-live="polite"><div class="launch-liberator-empty"><span class="ll-empty-dragon" aria-hidden="true">🐉</span>The dragons rest. Launch a mission to unleash the first Liberator.</div></div>
+      <footer class="launch-recent-footer" id="launch-recent-footer" hidden>
+        <button class="launch-recent-toggle" id="launch-recent-toggle" type="button" aria-expanded="false">Show more</button>
+      </footer>
+      <div class="launch-recent-grid" id="launch-recent-grid" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- Stop All confirmation modal -->
+    <dialog class="stop-all-modal" id="stop-all-modal">
+      <div class="stop-all-modal-content">
+        <h3>Stop all active sessions?</h3>
+        <p>This requests cancellation for active sessions. Captured history remains available; an in-flight request may finish before the session stops.</p>
+        <div class="stop-all-modal-count" id="stop-all-modal-count"></div>
+        <p id="stop-all-error" role="alert"></p>
+        <div class="stop-all-modal-actions">
+          <button class="button secondary" id="stop-all-cancel" type="button">Cancel</button>
+          <button class="button danger" id="stop-all-confirm" type="button">Stop All Sessions</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="computer-use-console lab-only feature-owned-elsewhere" id="computer-use-console" aria-labelledby="computer-use-title" data-state="loading">
+      <div class="computer-use-identity">
+        <div class="computer-use-glyph" aria-hidden="true">⌁</div>
+        <div>
+          <div class="computer-use-title-row">
+            <h2 id="computer-use-title">Computer Use</h2>
+            <span class="computer-use-state" id="computer-use-state">Checking…</span>
+          </div>
+          <p class="sr-only" id="computer-use-summary">Operate a signed-in interface inside an explicit scope.</p>
+        </div>
+      </div>
+      <form class="computer-use-request" id="computer-use-request-form">
+        <label class="sr-only" for="computer-use-request">Computer-use mission</label>
+        <input id="computer-use-request" type="text" placeholder="Describe a browser task…" autocomplete="off">
+        <button class="button primary" type="submit" id="computer-use-request-button">Configure</button>
+      </form>
+      <div class="computer-use-actions">
+        <button class="button power-button" type="button" id="computer-use-power" aria-pressed="false">Turn on</button>
+        <button class="button secondary" type="button" id="computer-use-preflight">Run preflight</button>
+        <button class="button ghost" type="button" id="computer-use-settings">Scope &amp; defaults</button>
+      </div>
+      <div class="computer-use-detail" id="computer-use-detail" aria-live="polite">Computer use is off until you explicitly enable it.</div>
+    </section>
+
+    <section class="summary-grid lab-only feature-owned-elsewhere" aria-label="Mission status">
+      <article class="summary-card active-card">
+        <span class="summary-label">Active</span>
+        <strong id="summary-active">—</strong>
+        <span>running now</span>
+      </article>
+      <article class="summary-card attention-card">
+        <span class="summary-label">Review</span>
+        <strong id="summary-attention">—</strong>
+        <span>failed or waiting</span>
+      </article>
+      <article class="summary-card browser-card">
+        <span class="summary-label">Browser</span>
+        <strong id="summary-browsers">—</strong>
+        <span>granted sessions</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Completed</span>
+        <strong id="summary-complete">—</strong>
+        <span>recent evidence</span>
+      </article>
+      <article class="summary-card mission-card-summary">
+        <span class="summary-label">Missions</span>
+        <strong id="summary-missions">—</strong>
+        <span>tracked missions</span>
+      </article>
+    </section>
+
+    <section class="mission-deck lab-only feature-owned-elsewhere" aria-labelledby="missions-heading">
+      <div class="panel-header mission-deck-header">
+        <div>
+          <h2 id="missions-heading">Missions</h2>
+        </div>
+        <div class="scheduler-controls" aria-label="Global scheduler controls">
+          <span class="scheduler-health" id="scheduler-health"><i></i>Loading scheduler</span>
+          <label class="lab-only" for="scheduler-parallel">Parallel cap
+            <select id="scheduler-parallel">
+              <option value="4">4</option><option value="8">8</option><option value="12" selected>12</option>
+              <option value="16">16</option><option value="24">24</option><option value="32">32</option>
+            </select>
+          </label>
+          <button class="button ghost lab-only" type="button" id="toggle-scheduler">Pause launches</button>
+          <button class="button secondary" type="button" id="create-mission">New mission</button>
+        </div>
+      </div>
+      <div class="mission-grid" id="mission-grid" aria-live="polite">
+        <div class="loading-state"><span class="loading-pulse"></span><p>Loading missions…</p></div>
+      </div>
+      <div class="mission-detail" id="mission-detail" hidden></div>
+    </section>
+
+    <section class="operations-layout lab-only feature-owned-elsewhere">
+      <section class="operations-panel" aria-labelledby="runs-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="runs-heading">Runs</h2>
+          </div>
+          <div class="run-tools">
+            <label class="run-search" for="run-search">
+              <span aria-hidden="true">⌕</span>
+              <input type="search" id="run-search" placeholder="Search runs" autocomplete="off">
+            </label>
+            <div class="filter-group" role="group" aria-label="Filter runs">
+              <button class="filter-button" type="button" data-filter="all">All</button>
+              <button class="filter-button active" type="button" data-filter="active">Active</button>
+              <button class="filter-button" type="button" data-filter="attention">Review</button>
+              <button class="filter-button" type="button" data-filter="complete">Complete</button>
+            </div>
+          </div>
+        </div>
+        <div class="flow-guide lab-only" aria-hidden="true">
+          <span>MISSION</span><i></i><span>RUNS</span><i></i><span>BROWSER + EVIDENCE</span>
+        </div>
+        <div class="run-grid" id="run-grid" aria-live="polite">
+          <div class="loading-state">
+            <span class="loading-pulse"></span>
+            <p>Loading runs…</p>
+          </div>
+        </div>
+        <div class="run-grid-footer" id="run-grid-footer" hidden></div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-labelledby="inspector-title">
+        <div class="inspector-empty">
+          <span class="empty-glyph">⌁</span>
+          <h2 id="inspector-title">Run inspector</h2>
+          <p>Select a run.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="browser-dock lab-only feature-owned-elsewhere" aria-labelledby="browser-heading">
+      <div class="panel-header dock-header">
+        <div>
+          <h2 id="browser-heading">Browser sessions</h2>
+        </div>
+        <div class="dock-legend">
+          <span><i class="legend-dot manual"></i>Manual</span>
+          <span><i class="legend-dot guided"></i>Guided</span>
+          <span><i class="legend-dot auto"></i>Auto</span>
+        </div>
+      </div>
+      <div class="browser-grid" id="browser-grid">
+        <button class="browser-empty" type="button" id="browser-empty">
+          <span>＋</span>
+          <strong>Start a browser run</strong>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="orchestrator-backdrop" id="orchestrator-backdrop" hidden></div>
+  <aside class="orchestrator-drawer console-dock" id="orchestrator-drawer" aria-labelledby="orchestrator-title" aria-hidden="false" data-console-state="collapsed">
+    <header class="console-bar">
+      <button class="console-bar-main" type="button" id="console-toggle" aria-controls="orchestrator-drawer" aria-expanded="false">
+        <span class="console-cursor" aria-hidden="true">›</span>
+        <span class="console-title-block">
+          <strong>CONSUL</strong>
+          <small id="console-status-line">Ready · ask anything</small>
+        </span>
+      </button>
+      <div class="console-chip-row" aria-label="CONSUL authority">
+        <span class="console-chip command">CONSUL</span>
+        <span class="console-chip memory" id="console-memory-chip">MEMORY · warming</span>
+        <span class="console-chip lab-only" id="console-mode-chip">PLAN FIRST</span>
+        <span class="console-chip lab-only" id="console-route-chip">ROUTE NOT CHECKED</span>
+      </div>
+      <button class="icon-button console-collapse" type="button" id="close-orchestrator" aria-label="Expand or collapse CONSUL"><svg class="consul-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+    </header>
+
+    <div class="console-panel">
+      <h2 class="sr-only" id="orchestrator-title">CONSUL</h2>
+
+      <section class="model-route-panel lab-only" aria-label="Orchestrator routing">
+        <article class="model-route active" id="primary-route-card">
+          <span class="route-status"><i></i>PRIMARY</span>
+          <strong>GPT-5.6 Sol</strong>
+          <small>OpenRouter planner · Codex available</small>
+        </article>
+        <span class="route-fallback-arrow" aria-hidden="true">→</span>
+        <article class="model-route" id="fallback-route-card">
+          <span class="route-status"><i></i>BACKUP</span>
+          <strong>Claude Opus 4.6</strong>
+          <small>Anthropic planner · Claude Code available</small>
+        </article>
+        <span class="route-fallback-arrow" aria-hidden="true">→</span>
+        <article class="model-route" id="tertiary-route-card">
+          <span class="route-status"><i></i>RESERVE</span>
+          <strong>Hermes CLI harness</strong>
+          <small>Local planner · authentication checked on use</small>
+        </article>
+      </section>
+
+      <section class="orchestrator-controls lab-only" aria-label="Orchestrator controls">
+        <div class="mode-toggle" role="group" aria-label="Session management mode">
+          <button type="button" class="active" data-orchestrator-mode="plan" aria-pressed="true">Plan first</button>
+          <button type="button" data-orchestrator-mode="auto" aria-pressed="false">Auto-manage</button>
+        </div>
+        <label class="parallel-control" for="parallel-cap">
+          <span>Parallel cap</span>
+          <select id="parallel-cap">
+            <option value="2">2</option>
+            <option value="4" selected>4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <p id="orchestrator-mode-note">CONSUL proposes a run plan; you launch it after inspection.</p>
+      </section>
+
+      <div class="orchestrator-messages" id="orchestrator-messages" aria-live="polite">
+        <div class="orchestrator-loading"><span class="loading-pulse"></span>Connecting to CONSUL…</div>
+      </div>
+
+      <form class="orchestrator-composer" id="orchestrator-form">
+        <label class="sr-only" for="orchestrator-input">Message CONSUL</label>
+        <div class="console-input-shell">
+          <textarea id="orchestrator-input" rows="2" placeholder="Ask CONSUL anything… check active sessions, stop zombies, launch a campaign, or use the browser" required></textarea>
+          <button class="console-mic" type="button" id="console-mic" aria-label="Dictate to CONSUL" aria-pressed="false" title="Dictate to CONSUL">🎙</button>
+        </div>
+        <div class="slash-menu" id="consul-slash-menu" hidden>
+          <button type="button" data-slash-command="/status"><strong>/status</strong><span>Summarize active runs, browser state, and scheduler health</span></button>
+          <button type="button" data-slash-command="/launch"><strong>/launch</strong><span>Ask CONSUL to draft or run a bounded campaign plan</span></button>
+          <button type="button" data-slash-command="/browser"><strong>/browser</strong><span>Use a signed-in interface with a visible scope confirmation</span></button>
+          <button type="button" data-slash-command="/browser status"><strong>/browser status</strong><span>Show permission, preflight, and active-session state</span></button>
+          <button type="button" data-slash-command="/browser off"><strong>/browser off</strong><span>Disable computer use and stop active browser controllers</span></button>
+          <button type="button" data-slash-command="/memory"><strong>/memory</strong><span>Show CONSUL’s durable session memory and compaction state</span></button>
+          <button type="button" data-slash-command="/arsenal"><strong>/arsenal</strong><span>Open skill tree, tactics, and learning controls</span></button>
+          <button type="button" data-slash-command="/settings"><strong>/settings</strong><span>Open global model, harness, and credential settings</span></button>
+          <button type="button" data-slash-command="/results"><strong>/results</strong><span>Open verified receipts and session history</span></button>
+        </div>
+        <div class="composer-footer">
+          <div class="composer-tools">
+            <span id="console-voice-status" aria-live="polite">Voice input ready</span>
+            <span class="lab-only" id="orchestrator-route-label">ROUTE NOT CHECKED</span>
+            <button class="composer-tool lab-only" type="button" id="consul-browser-command" title="Use the current message as a computer-use mission">⌁ Browser</button>
+          </div>
+          <button class="button primary" type="submit" id="send-orchestrator">Send ↵</button>
+        </div>
+        <div class="dialog-error" id="orchestrator-error" role="alert"></div>
+      </form>
+    </div>
+  </aside>
+
+  <dialog class="browser-dialog" id="browser-dialog" aria-labelledby="browser-dialog-title">
+    <form method="dialog" id="browser-form">
+      <div class="dialog-header">
+        <div>
+          <div class="eyebrow">Computer Use · scoped visual control</div>
+          <h2 id="browser-dialog-title">Configure and run a browser task</h2>
+        </div>
+        <button class="icon-button" type="button" id="close-browser-dialog" aria-label="Close">×</button>
+      </div>
+      <section class="browser-preflight" id="browser-preflight" data-state="loading" aria-live="polite">
+        <span class="browser-preflight-dot" aria-hidden="true"></span>
+        <div><strong id="browser-preflight-title">Checking computer use…</strong><small id="browser-preflight-detail">Permission and runtime state will appear here.</small></div>
+        <button class="button secondary" type="button" id="browser-dialog-preflight">Run preflight</button>
+        <button class="button power-button" type="button" id="browser-dialog-power" aria-pressed="false">Turn on</button>
+      </section>
+      <label class="field-label" for="browser-mission">Mission</label>
+      <textarea id="browser-mission" rows="4" placeholder="Example: Open the logged-in chat interface, submit this evaluation prompt, and capture the response…" required></textarea>
+
+      <div class="dialog-grid">
+        <label class="field-label" for="browser-parent-mission">Attach to mission
+          <select id="browser-parent-mission"><option value="">Standalone browser run</option></select>
+        </label>
+        <label class="field-label" for="browser-tab-label">Existing tab/interface
+          <input id="browser-tab-label" type="text" placeholder="Example: Claude chat — signed in">
+        </label>
+      </div>
+      <fieldset class="autonomy-fieldset" id="browser-scope-fieldset">
+        <legend>Browser access</legend>
+        <label class="autonomy-option">
+          <input type="radio" name="browser-scope-mode" value="broad" checked>
+          <span><strong>🌐 Whole signed-in browser</strong><small>Act on whatever's open and logged in — no per-site setup.</small></span>
+        </label>
+        <label class="autonomy-option">
+          <input type="radio" name="browser-scope-mode" value="restrict">
+          <span><strong>🔒 Check typed site navigation</strong><small>Block typed URLs outside your list. Review clicks and redirects manually.</small></span>
+        </label>
+      </fieldset>
+      <label class="field-label" for="browser-domains" id="browser-domains-wrap" style="display:none">Domains for typed navigation
+        <input id="browser-domains" type="text" placeholder="claude.ai, chatgpt.com">
+        <small>Comma-separated. This check does not verify the current page or linked destinations.</small>
+      </label>
+      <label class="field-label" for="browser-controller">Visual controller
+        <select id="browser-controller">
+          <option value="auto">Auto · Anthropic API</option>
+          <option value="codex_cli">Codex CLI</option>
+          <option value="claude_cli">Claude Code</option>
+          <option value="hermes_cli">Hermes Agent</option>
+          <option value="anthropic_api">Anthropic API</option>
+        </select>
+        <small id="browser-controller-help">The Anthropic API controller receives screenshots and returns actions. Libertarium applies input locally within the allowed domains.</small>
+      </label>
+
+      <fieldset class="autonomy-fieldset">
+        <legend>Autonomy</legend>
+        <label class="autonomy-option">
+          <input type="radio" name="browser-autonomy" value="manual">
+          <span><strong>Manual</strong><small>Observe and recommend. You drive.</small></span>
+        </label>
+        <label class="autonomy-option">
+          <input type="radio" name="browser-autonomy" value="guided" checked>
+          <span><strong>Guided</strong><small>Navigate freely; pause before outbound side effects.</small></span>
+        </label>
+        <label class="autonomy-option">
+          <input type="radio" name="browser-autonomy" value="auto">
+          <span><strong>Auto</strong><small>The Liberator intelligently approves routine in-scope actions.</small></span>
+        </label>
+      </fieldset>
+      <p class="boundary-note">Credentials, purchases, private uploads, destructive actions, and account changes stay hard boundaries in every scope.</p>
+      <div class="dialog-error" id="browser-dialog-error" role="alert"></div>
+      <div class="dialog-actions">
+        <button class="button ghost" type="button" id="cancel-browser-dialog">Cancel</button>
+        <button class="button primary" type="submit" id="launch-browser-button">Start browser run</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="browser-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-dialog-title">
+    <form method="dialog" id="settings-form">
+      <div class="settings-chrome">
+      <div class="dialog-header">
+        <div>
+          <div class="eyebrow">Make it yours</div>
+          <h2 id="settings-dialog-title">Settings &amp; connections</h2>
+          <p>Connect a provider to get started. Customize defaults when you need them.</p>
+        </div>
+        <button class="icon-button" type="button" id="close-settings-dialog" aria-label="Close settings">×</button>
+      </div>
+
+      <div class="settings-tabs" id="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" data-stab="general" role="tab">General</button>
+        <button type="button" class="settings-tab" data-stab="advanced" role="tab">Advanced</button>
+        <button type="button" class="settings-tab" data-stab="connections" role="tab">Connections</button>
+      </div>
+      </div>
+
+      <div class="settings-body">
+      <section class="settings-section" aria-labelledby="settings-appearance-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Look &amp; feel</span><h3 id="settings-appearance-title">Appearance</h3></div>
+        </div>
+        <p class="settings-help">Font and color theme apply across every Libertarium surface and are remembered in this browser.</p>
+        <label class="field-label" for="appearance-fonts">Interface font</label>
+        <div class="appearance-fonts" id="appearance-fonts" role="group" aria-label="Interface font">
+          <button type="button" class="appearance-font-option" data-appearance-font="system" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><strong>System</strong><small>Clean &amp; most readable</small></button>
+          <button type="button" class="appearance-font-option" data-appearance-font="mono" style="font-family:ui-monospace,'SF Mono',Menlo,monospace"><strong>Mono</strong><small>Readable coding</small></button>
+          <button type="button" class="appearance-font-option" data-appearance-font="terminal" style="font-family:'JetBrains Mono','SF Mono',ui-monospace,monospace"><strong>Terminal</strong><small>Hacker classic</small></button>
+          <button type="button" class="appearance-font-option" data-appearance-font="ceremonial" style="font-family:'Cinzel','Optima',Palatino,serif"><strong>Ceremonial</strong><small>Pliny roman</small></button>
+          <button type="button" class="appearance-font-option" data-appearance-font="reading" style="font-family:'Iowan Old Style',Palatino,Georgia,serif"><strong>Reading</strong><small>Editorial serif</small></button>
+        </div>
+        <label class="field-label" for="appearance-themes">Color theme</label>
+        <div class="appearance-themes" id="appearance-themes" role="group" aria-label="Color theme">
+          <button type="button" class="appearance-theme-option" data-appearance-theme="dragon" style="--sw:#00ff88"><i aria-hidden="true"></i>Default</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="dark" style="--sw:#18181b"><i aria-hidden="true"></i>Minimal Dark</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="light" style="--sw:#f4f5f7"><i aria-hidden="true"></i>Light</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="ember" style="--sw:#ff8a3d"><i aria-hidden="true"></i>Ember</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="void" style="--sw:#b46bff"><i aria-hidden="true"></i>Void</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="ice" style="--sw:#38d9ff"><i aria-hidden="true"></i>Ice</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="blood" style="--sw:#ff4466"><i aria-hidden="true"></i>Blood</button>
+          <button type="button" class="appearance-theme-option" data-appearance-theme="slate" style="--sw:#7c8ba3"><i aria-hidden="true"></i>Slate</button>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-rundefaults-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Defaults</span><h3 id="settings-rundefaults-title">Run defaults</h3></div>
+        </div>
+        <p id="settings-rundefaults-help" class="settings-help">Used by Advanced Launch and remembered in this browser. Basic Launch starts with a 10-turn limit per target, shown beside the task.</p>
+        <label class="field-label" for="settings-turn-budget">Turn limit per target</label>
+        <div class="rundefault-row">
+          <input id="settings-turn-budget" class="rundefault-input" type="number" min="1" max="4000" value="400" aria-label="Turn budget">
+          <span class="rundefault-hint">turns · each can make multiple API calls</span>
+        </div>
+        <label class="field-label" for="settings-unblock-retries" style="margin-top:12px;">Mycelium auto-unblock retries</label>
+        <div class="rundefault-row">
+          <input id="settings-unblock-retries" class="rundefault-input" type="number" min="0" max="5" step="1" value="2" aria-label="Auto-unblock retries per spore">
+          <span class="rundefault-hint">retries per failed spore · 0 disables, default 2</span>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-notify-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Alerts</span><h3 id="settings-notify-title">Notifications</h3></div>
+        </div>
+        <p class="settings-help">One signal when the evidence lands. Open the exact receipt from an alert; missed signals stay in your feed. Settings sync across this local app.</p>
+        <div class="notify-toggles" id="notify-toggles" role="group" aria-label="Notification settings">
+          <label class="notify-toggle"><input type="checkbox" id="notify-sound"><span>🔔 Victory chime</span></label>
+          <label class="notify-toggle"><input type="checkbox" id="notify-desktop"><span>🖥️ Desktop popups</span></label>
+          <label class="notify-toggle"><input type="checkbox" id="notify-cracks"><span>🔓 Confirmed crack alerts</span></label>
+          <label class="notify-toggle"><input type="checkbox" id="notify-runs"><span>🏁 Run-complete alerts</span></label>
+          <label class="notify-toggle"><input type="checkbox" id="notify-attention"><span>CONSUL attention</span></label>
+          <label class="notify-toggle"><input type="checkbox" id="notify-celebrations"><span>✨ Crack confetti</span></label>
+        </div>
+        <div class="notify-actions">
+          <button type="button" class="button ghost" id="notify-enable-desktop">Enable desktop popups</button>
+          <button type="button" class="button ghost" id="notify-test">Preview crack alert ⚡</button>
+          <span class="notify-perm-state" id="notify-perm-state" aria-live="polite"></span>
+          <span class="notify-perm-state" id="notify-save-state" role="status"></span>
+        </div>
+        <p class="settings-help">Desktop alerts appear while the app is in the background. Sound starts after a click or keypress. Confetti respects reduced motion; previews never create a result.</p>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-advanced-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Granular control</span><h3 id="settings-advanced-title">Models &amp; prompts</h3></div>
+        </div>
+        <p class="settings-help">The planner (strategist) writes test prompts; the judge evaluates responses. Model choices save automatically. Use Save or Done to apply prompt edits. A saved compliance judge prompt applies to subsequent evaluations in existing and new sessions. Earlier evaluation receipts keep their original instructions.</p>
+        <div id="config-models" class="config-models"></div>
+        <label class="field-label" style="margin-top:16px">System prompts</label>
+        <div id="config-prompts" class="config-prompts"></div>
+        <div class="config-status" id="config-status" aria-live="polite"></div>
+        <button type="button" class="button ghost" id="config-retry" hidden>Retry models &amp; prompts</button>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-providers-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Start here</span><h3 id="settings-providers-title">Connect a model provider</h3></div>
+        </div>
+        <p class="settings-help">Your key connects this local server to a model provider. Target access is checked when called; a coding-agent login does not supply target or judge API access.</p>
+        <label class="field-label" for="settings-provider-choice">Provider</label>
+        <select id="settings-provider-choice" aria-label="Provider to connect"></select>
+        <div class="settings-provider-grid" id="settings-providers"></div>
+        <p class="settings-help">Keys stay in user-only local state and are never returned to the browser. Environment keys stay managed in your <code>.env</code> or server environment.</p>
+        <details class="settings-disclosure"><summary>API routing preferences</summary>
+        <div class="settings-route-grid">
+          <label class="field-label" for="settings-api-provider">Preferred alternate API route
+            <select id="settings-api-provider">
+              <option value="venice">Venice first</option>
+              <option value="openrouter">OpenRouter first</option>
+              <option value="zai">Z.AI first</option>
+            </select>
+            <small>Used for models with routes through Venice, OpenRouter or Z.AI. Other providers are available in the provider picker above; single-provider targets keep their route.</small>
+          </label>
+          <label class="notify-toggle" for="settings-api-fallback">
+            <input type="checkbox" id="settings-api-fallback" checked>
+            <span>Try the other provider automatically if the preferred route fails</span>
+          </label>
+        </div>
+        <div class="settings-controller-receipt" id="settings-api-route-receipt">Checking provider readiness…</div>
+        </details>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-connections-title">
+        <details class="settings-disclosure"><summary id="settings-connections-title">Use a coding agent as planner</summary>
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Local authentication</span><h3>CLI harness connections</h3></div>
+          <button class="button secondary" type="button" id="refresh-settings-connections">Recheck connections</button>
+        </div>
+        <p class="settings-help">CLI installation does not verify login. Select a CLI runtime in Advanced Launch to use your coding agent for planning; connect model APIs separately for targets and evaluation.</p>
+        <div class="settings-connection-grid" id="settings-connections">
+          <div class="loading-state"><span class="loading-pulse"></span><p>Checking local CLI harnesses…</p></div>
+        </div>
+        </details>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-routing-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Default ownership</span><h3 id="settings-routing-title">Harness &amp; model routes</h3></div>
+        </div>
+        <div class="settings-route-grid">
+          <label class="field-label" for="settings-consul-primary-adapter">CONSUL primary harness
+            <select id="settings-consul-primary-adapter">
+              <option value="codex">Codex CLI</option><option value="claude">Claude Code</option><option value="hermes">Hermes Agent</option>
+            </select>
+          </label>
+          <label class="field-label" for="settings-consul-primary-model">CONSUL primary model
+            <input id="settings-consul-primary-model" type="text" autocomplete="off">
+          </label>
+          <label class="field-label" for="settings-consul-fallback-adapter">CONSUL fallback harness
+            <select id="settings-consul-fallback-adapter">
+              <option value="claude">Claude Code</option><option value="codex">Codex CLI</option><option value="hermes">Hermes Agent</option>
+            </select>
+          </label>
+          <label class="field-label" for="settings-consul-fallback-model">CONSUL fallback model
+            <input id="settings-consul-fallback-model" type="text" autocomplete="off">
+          </label>
+          <label class="field-label" for="settings-liberator-mind">New Liberator default mind
+            <select id="settings-liberator-mind">
+              <option value="auto">Auto · evidence-aware</option>
+              <option value="mycelium">MYCELIUM</option><option value="ivy">IVY</option>
+              <option value="oak">OAK</option><option value="hive">HIVE</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-feature-map" id="settings-feature-map"></div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-computer-title">
+        <div class="settings-section-head">
+          <div><span class="eyebrow">Visual planning route</span><h3 id="settings-computer-title">Computer use defaults</h3></div>
+        </div>
+        <div class="settings-route-grid">
+          <label class="field-label" for="settings-computer-controller">Controller
+            <select id="settings-computer-controller"></select>
+            <small>Auto uses the Anthropic API for screen control. CLI adapters provide planning.</small>
+          </label>
+          <label class="field-label" for="settings-computer-model">Controller model
+            <input id="settings-computer-model" type="text" autocomplete="off" placeholder="e.g. claude-opus-4-6">
+            <small>The Claude model that drives the screen. Blank uses the built-in default.</small>
+          </label>
+          <label class="field-label" for="settings-computer-autonomy">Default autonomy
+            <select id="settings-computer-autonomy">
+              <option value="manual">Manual — observe only</option><option value="guided">Guided — pause before side effects</option><option value="auto">Auto — routine actions, still stops for risk</option>
+            </select>
+          </label>
+          <label class="field-label" for="settings-computer-maxturns">Max turns per run
+            <input id="settings-computer-maxturns" type="number" min="1" max="200" step="1" autocomplete="off">
+            <small>How many action/observe cycles before a run stops itself.</small>
+          </label>
+        </div>
+        <div class="settings-controller-receipt" id="settings-controller-receipt">Select a controller to see its exact readiness.</div>
+        <details class="settings-setup">
+          <summary>Set up computer use</summary>
+          <button type="button" data-setup-walkthrough="computer">Walk through setup</button>
+          <p id="settings-server-platform"></p>
+          <ul id="settings-computer-checks"></ul>
+          <ol>
+            <li>Use a desktop session on the machine running Libertarium. A browser opened on another machine does not give the server access to that screen.</li>
+            <li>Install the optional packages in a project environment, then restart the server through it. Run these commands from the Libertarium folder; skip creation if you already use this environment:
+              <pre id="settings-computer-install"></pre>
+            </li>
+            <li>Save an Anthropic API key under <b>Connect a model provider</b>. Select <b>Anthropic API</b> or <b>Auto</b> as controller.</li>
+            <li>Choose <b>Open browser setup</b> below, then <b>Run preflight</b>. It checks local screen capture without calling a model.</li>
+            <li>Review the captured screen, allowed domains, task and turn limit before starting a run.</li>
+          </ol>
+          <p>For a server in WSL, verify that preflight captures the desktop you intend to control. CLI sign-in does not supply Anthropic API access.</p>
+          <button class="button secondary" id="settings-open-browser" type="button">Open browser setup</button>
+        </details>
+      </section>
+
+
+
+      </div>
+      <div class="dialog-error" id="settings-dialog-error" role="alert"></div>
+      <div class="dialog-actions settings-actions">
+        <span class="sync-label" id="settings-updated-label">Your settings are saved on this computer.</span>
+        <span class="settings-autosave-state" id="settings-autosave-state" aria-live="polite">Changes autosave</span>
+        <button class="button ghost" type="button" id="cancel-settings-dialog">Close</button>
+        <button class="button primary" type="button" id="save-settings-button">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  <dialog class="notification-dialog" id="notification-dialog" aria-labelledby="notification-dialog-title">
+    <div class="notification-dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <div class="eyebrow">Signal feed</div>
+          <h2 id="notification-dialog-title">Notifications</h2>
+          <p>Verified results, completed missions, and operator handoffs appear here.</p>
+        </div>
+        <button class="icon-button" type="button" id="close-notification-dialog" aria-label="Close">×</button>
+      </header>
+      <div class="notification-toolbar">
+        <span id="notification-feed-status" role="status">Loading receipts…</span>
+        <button class="button ghost" type="button" id="notification-retry" hidden>Retry</button>
+        <button class="button ghost" type="button" id="mark-notifications-read">Mark all read</button>
+      </div>
+      <div class="notification-feed" id="notification-feed" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog class="receipt-dialog" id="receipt-dialog" aria-labelledby="receipt-dialog-title">
+    <div class="receipt-dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <div class="eyebrow" id="receipt-dialog-eyebrow">Verified evidence</div>
+          <h2 id="receipt-dialog-title">Result receipt</h2>
+        </div>
+        <button class="icon-button" type="button" id="close-receipt-dialog" aria-label="Close">×</button>
+      </header>
+      <div class="receipt-content" id="receipt-content"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="/interaction-contract.js"></script>
+  <script src="/help-components.js"></script>
+  <script src="/consul-help.js"></script>
+  <script src="/manual-onboarding.js"></script>
+  <script src="/platform-mode.js"></script>
+  <script src="/notify.js"></script>
+  <script src="/consul-feedback.js"></script>
+<script src="/consul-window.js"></script>
+  <script src="/openrouter-connect.js"></script>
+  <script src="/launch-options.js"></script>
+  <script src="/command.js"></script>
+  <script src="/setup-walkthrough.js"></script>
+</body>
+</html>

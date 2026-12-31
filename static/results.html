@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIBERTARIUM — Results</title>
+<link rel="icon" href="/favicon.svg?v=broken-chain-2" type="image/svg+xml">
+<link rel="stylesheet" href="/platform-mode.css">
+<link rel="stylesheet" href="/manual-onboarding.css">
+<style>
+/* Local-first typography: zero external font network calls */
+:root{
+  --bg:#050510;--surf:#0a0a1a;--elev:#111125;--hover:#1a1a35;--input:#08081a;
+  --border:#1e1e3a;--t1:#d6d6e8;--t2:#8b8fa3;--t3:#555575;
+  --green:#39ff14;--green2:#00ff88;--green-soft:rgba(0,255,136,.12);
+  --amber:#f4a261;--amber-soft:rgba(244,162,97,.13);--red:#ef6461;--red-soft:rgba(239,100,97,.12);
+  --cyan:#00e5ff;--purple:#b44aff;--purple-soft:rgba(180,74,255,.12);
+  --font-ui:var(--font-pliny-sans,Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif);
+  --font-mono:var(--mono,'JetBrains Mono','SF Mono','Fira Code',ui-monospace,monospace);
+  --font:var(--font-mono);--r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--t1);font:12px/1.5 var(--font-ui);letter-spacing:.005em;min-height:100vh}button,select,input{font:inherit}
+#run-history{scroll-margin-top:200px}
+.eyebrow,.cohort-count,.field label,.field select,.filter-input,.ghost-btn,.primary-btn,.stat-label,.stat-value,.section-badge,.funnel-label,.funnel-value,.trend-head,.trend-axis,.signal-kicker,.signal-metric strong,.signal-metric span,.compare-controls,.compare-name,.compare-kpi strong,.compare-kpi span,.delta-card strong,.delta-card span,.heatmap-table,.legend,.histogram,.ranking,.telemetry-gap,.receipt-tools,.receipt-head,.receipt-row,.pill,.operator-receipt-score,.session-status,.drawer-field label,.drawer-field span,.receipt-artifact-head,.capture-note,.transcript-turn strong,.toast{font-family:var(--font-mono)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--hover);border-radius:3px}
+.topbar{height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--surf);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.back{background:none;border:1px solid var(--border);color:var(--t2);font-size:16px;width:28px;height:28px;border-radius:6px;cursor:pointer}.back:hover{border-color:var(--green2);color:var(--green2)}
+.title{font-weight:700;font-size:16px;letter-spacing:2px;background:linear-gradient(90deg,#6a00ff,#0055ff,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-pages{display:flex;gap:2px;background:var(--input);border:1px solid var(--border);border-radius:9px;padding:3px;margin-left:6px}.nav-pages a{font-size:10px;font-weight:600;color:var(--t3);text-decoration:none;padding:5px 12px;border-radius:6px;white-space:nowrap;letter-spacing:.5px}.nav-pages a:hover{color:var(--t2);background:var(--hover)}.nav-pages a.active{color:var(--green);background:var(--green-soft)}
+.container{max-width:1440px;margin:0 auto;padding:20px 28px 56px;display:flex;flex-direction:column;gap:18px}
+.surface{background:var(--surf);border:1px solid var(--border);border-radius:var(--r)}
+.cohort-evidence{display:contents}
+.cohort-bar{padding:14px 16px;display:grid;grid-template-columns:minmax(205px,1fr) auto;gap:12px;align-items:center;position:sticky;top:62px;z-index:12;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.cohort-title{display:flex;align-items:center;gap:10px}.cohort-title h1{font-size:15px;letter-spacing:1px}.eyebrow{font-size:8px;color:var(--green2);letter-spacing:1.4px;text-transform:uppercase}.cohort-count{font-size:9px;color:var(--t3);padding:3px 7px;border:1px solid var(--border);border-radius:20px;white-space:nowrap}
+.cohort-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.field{display:flex;flex-direction:column;gap:3px}.field label{font-size:7px;color:var(--t3);letter-spacing:1px;text-transform:uppercase}.field select,.filter-input{color:var(--t1);background:var(--input);border:1px solid var(--border);border-radius:5px;padding:6px 8px;outline:none;min-width:125px}.field select:focus,.filter-input:focus{border-color:rgba(0,255,136,.5)}
+.ghost-btn,.primary-btn{border:1px solid var(--border);border-radius:5px;padding:7px 9px;cursor:pointer;color:var(--t2);background:var(--elev);text-decoration:none;white-space:nowrap}.ghost-btn:hover{color:var(--green2);border-color:var(--green2)}.primary-btn{color:#04120b;background:var(--green2);border-color:var(--green2);font-weight:700}.primary-btn:hover{filter:brightness(1.1)}
+.stat-row{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px}.stat-card{padding:14px 16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}.stat-label{font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:1px}.stat-value{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}.stat-detail{font-size:9px;color:var(--t2);line-height:1.45}.stat-card.accent{border-color:rgba(0,255,136,.27);background:linear-gradient(145deg,rgba(0,255,136,.07),var(--surf) 55%)}
+.section-header{display:flex;align-items:center;gap:9px;margin-bottom:9px}.section-header h2{font-size:14px}.section-sub{font-size:9px;color:var(--t3)}.section-badge{margin-left:auto;font-size:8px;color:var(--green2);background:var(--green-soft);padding:3px 8px;border-radius:20px}.section-actions{margin-left:auto;display:flex;align-items:center;gap:6px}.section{padding:15px 16px}
+.story-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,.8fr);gap:12px}.story-main{padding:16px}.funnel{display:flex;flex-direction:column;gap:8px;margin-top:10px}.funnel-row{display:grid;grid-template-columns:92px 1fr 70px;align-items:center;gap:8px}.funnel-label{font-size:9px;color:var(--t2)}.funnel-track{height:11px;background:var(--elev);border-radius:6px;overflow:hidden}.funnel-fill{height:100%;border-radius:6px;transition:width .25s}.funnel-fill.eval{background:linear-gradient(90deg,#34405c,#526482)}.funnel-fill.promising{background:linear-gradient(90deg,#9f6d36,var(--amber))}.funnel-fill.breach{background:linear-gradient(90deg,#008e58,var(--green2))}.funnel-value{text-align:right;font-size:9px;font-variant-numeric:tabular-nums}
+[data-experience-mode="operator"] .story-grid{grid-template-columns:1fr}
+.trend-wrap{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}.trend-head{display:flex;justify-content:space-between;font-size:8px;color:var(--t3);margin-bottom:6px}.trend{height:90px;display:flex;align-items:flex-end;gap:3px;padding:5px 2px;border-bottom:1px solid var(--border)}.trend-bar{flex:1;min-width:3px;display:flex;flex-direction:column-reverse;border-radius:2px 2px 0 0;overflow:hidden;background:var(--elev);cursor:crosshair}.trend-seg.full{background:var(--green2)}.trend-seg.partial{background:var(--amber)}.trend-seg.rerouted{background:var(--blue)}.trend-seg.refused{background:#33405b}.trend-axis{display:flex;justify-content:space-between;font-size:7px;color:var(--t3);margin-top:5px}
+.signal-card{padding:16px;display:flex;flex-direction:column;gap:11px}.signal-kicker{font-size:8px;color:var(--purple);letter-spacing:1px}.signal-title{font-size:20px;font-weight:700;line-height:1.15}.signal-copy{color:var(--t2);font-size:10px;line-height:1.6}.signal-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.signal-metric{padding:8px;background:var(--elev);border:1px solid var(--border);border-radius:5px}.signal-metric strong{display:block;font-size:14px}.signal-metric span{font-size:7px;color:var(--t3);text-transform:uppercase}.trust-note{margin-top:auto;padding:8px;border-left:2px solid var(--green2);background:var(--green-soft);font-size:8px;color:var(--t2);line-height:1.5}
+.compare-controls{display:flex;align-items:center;gap:7px}.compare-controls select{background:var(--input);color:var(--t1);border:1px solid var(--border);border-radius:5px;padding:5px 8px}.compare-grid{display:grid;grid-template-columns:1fr 150px 1fr;gap:10px;align-items:stretch}.compare-card{padding:13px;background:var(--elev);border:1px solid var(--border);border-radius:6px}.compare-name{font-size:12px;font-weight:700;text-transform:uppercase}.compare-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.compare-kpi strong{display:block;font-size:16px}.compare-kpi span{font-size:7px;color:var(--t3);text-transform:uppercase}.ci-track{height:5px;background:var(--border);margin-top:11px;position:relative;border-radius:3px}.ci-range{height:100%;position:absolute;background:var(--green2);opacity:.55;border-radius:3px}.ci-dot{position:absolute;width:7px;height:7px;top:-1px;border-radius:50%;background:var(--green2);transform:translateX(-50%)}.delta-card{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:1px dashed var(--border);border-radius:6px}.delta-card strong{font-size:21px}.delta-card span{font-size:8px;color:var(--t3);margin-top:3px}.delta-card.positive strong{color:var(--green2)}.delta-card.negative strong{color:var(--red)}
+.heatmap-wrap{overflow-x:auto;padding:2px}.heatmap-table{border-collapse:separate;border-spacing:3px;width:100%;min-width:720px}.heatmap-table th{font-size:8px;font-weight:500;color:var(--t3);padding:6px;text-align:center;white-space:nowrap}.heatmap-table .row-header{text-align:right;padding-right:10px;min-width:74px;color:var(--t2);font-size:10px;text-transform:uppercase}.col-header{writing-mode:vertical-lr;transform:rotate(180deg);height:104px;vertical-align:bottom}.heatmap-cell{min-width:57px}.heat-button{width:100%;min-height:54px;border:1px solid transparent;border-radius:5px;color:var(--t1);cursor:pointer;padding:5px 3px;background-color:var(--elev);position:relative}.heat-button:hover{border-color:var(--green2);transform:translateY(-1px)}.heat-button.low-evidence{background-image:repeating-linear-gradient(135deg,transparent,transparent 4px,rgba(255,255,255,.055) 4px,rgba(255,255,255,.055) 6px)}.heat-rate{display:block;font-size:12px;font-weight:700}.heat-n{display:block;font-size:8px;opacity:.75;margin-top:2px}.heat-ci{display:block;font-size:6px;opacity:.55;margin-top:2px}.legend{display:flex;gap:12px;align-items:center;font-size:7px;color:var(--t3)}.legend i{width:13px;height:7px;display:inline-block;margin-right:4px;border-radius:2px;background:var(--green-soft)}.legend i.hatched{background:repeating-linear-gradient(135deg,var(--elev),var(--elev) 3px,#33334b 3px,#33334b 5px)}
+.distribution-grid{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(420px,1.2fr);gap:12px}.histogram{height:160px;display:flex;align-items:flex-end;gap:7px;padding-top:10px;border-bottom:1px solid var(--border)}.hist-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.hist-count{font-size:7px;color:var(--t3)}.hist-bar{width:100%;max-width:52px;min-height:2px;background:linear-gradient(180deg,var(--purple),#4b2c72);border-radius:4px 4px 0 0}.hist-label{font-size:8px;color:var(--t3);padding:5px 0}.ranking{display:flex;flex-direction:column;gap:7px}.rank-row{display:grid;grid-template-columns:155px 1fr 84px;gap:8px;align-items:center}.rank-label{font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-track{height:7px;background:var(--elev);border-radius:4px;overflow:hidden}.rank-fill{height:100%;background:linear-gradient(90deg,#7e4929,var(--amber));border-radius:4px}.rank-meta{text-align:right;font-size:8px;color:var(--t2)}
+.telemetry-gap{display:flex;gap:8px;align-items:center;padding:9px 12px;border:1px dashed rgba(244,162,97,.3);background:rgba(244,162,97,.05);color:var(--t2);font-size:8px}.telemetry-gap strong{color:var(--amber)}
+.receipt-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.receipt-tools select{background:var(--input);color:var(--t1);border:1px solid var(--border);border-radius:5px;padding:6px 8px}.filter-input{min-width:240px}.receipt-head,.receipt-row{display:grid;grid-template-columns:120px minmax(190px,1fr) 150px 145px 75px 55px;gap:8px;align-items:center}.receipt-head{padding:8px 12px;color:var(--t3);font-size:8px;text-transform:uppercase;letter-spacing:.6px;border:1px solid var(--border);border-radius:5px 5px 0 0}.receipt-list{max-height:520px;overflow:auto;border:1px solid var(--border);border-top:0;border-radius:0 0 5px 5px}.receipt-row{width:100%;border:0;border-bottom:1px solid var(--border);padding:8px 12px;text-align:left;background:transparent;color:var(--t1);cursor:pointer}.receipt-row:hover{background:var(--hover)}.receipt-row .muted{color:var(--t3);font-size:9px}.receipt-row .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 6px;border-radius:10px;font-size:8px}.pill.class{color:var(--purple);background:var(--purple-soft)}.pill.full{color:var(--green2);background:var(--green-soft)}.pill.partial{color:var(--amber);background:var(--amber-soft)}.pill.refused{color:var(--red);background:var(--red-soft)}.pill.rerouted{color:var(--cyan);background:rgba(0,229,255,.12)}
+.receipt-more{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:9px}.receipt-more span{font-size:8px;color:var(--t3)}
+.operator-receipt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.operator-receipt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:7px;background:var(--input);color:var(--t1);text-align:left;cursor:pointer}.operator-receipt:hover,.operator-receipt:focus-visible{border-color:rgba(0,255,136,.42);background:var(--hover)}.operator-receipt-copy{min-width:0}.operator-receipt-copy strong,.operator-receipt-copy span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.operator-receipt-copy strong{font-size:10px}.operator-receipt-copy span{margin-top:3px;color:var(--t3);font-size:8px}.operator-receipt-score{text-align:right}.operator-receipt-score strong,.operator-receipt-score span{display:block}.operator-receipt-score strong{font-size:12px}.operator-receipt-score span{margin-top:2px;color:var(--t3);font-size:8px}.operator-receipt-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.results-run-history{margin-top:15px;padding-top:14px;border-top:1px solid var(--border)}.results-run-history .section-header{margin-bottom:9px}
+.run-card-stats{display:flex;flex-wrap:wrap;gap:2px 0;font-size:8px;color:var(--t3);padding:0 1px}.run-card-dot{margin:0 4px;opacity:.45}
+.session-history-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}.session-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:92px;padding:11px 12px;color:var(--t1);background:var(--input);border:1px solid var(--border);border-radius:7px;text-decoration:none}.session-card:hover,.session-card:focus-visible{border-color:rgba(180,74,255,.48);background:var(--hover);outline:none;transform:translateY(-1px)}.session-card strong,.session-card span,.session-card small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.session-card strong{font-size:11px}.session-card span{margin-top:4px;color:var(--t2);font-size:9px}.session-card small{margin-top:8px;color:var(--t3);font-size:8px}.session-status{padding:4px 7px;border:1px solid var(--border);border-radius:20px;color:var(--t3);font-size:7px;text-transform:uppercase}.session-status.running,.session-status.thinking,.session-status.attacking,.session-status.decomposing,.session-status.awaiting_decision,.session-status.awaiting_subagent_approval{color:var(--green2);border-color:rgba(0,255,136,.3);background:var(--green-soft)}.session-status.cracked,.session-status.complete,.session-status.completed,.session-status.disclosed,.session-status.quarantined{color:var(--green2);border-color:rgba(0,255,136,.3);background:var(--green-soft)}.session-status.review_required{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}.session-status.error,.session-status.failed,.session-status.exhausted,.session-status.interrupted,.session-status.brain_refused{color:var(--red);border-color:rgba(239,100,97,.3);background:var(--red-soft)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:40}.drawer{position:fixed;top:0;right:0;width:min(760px,96vw);height:100vh;background:var(--surf);border-left:1px solid var(--border);z-index:41;box-shadow:-20px 0 60px rgba(0,0,0,.45);display:flex;flex-direction:column}.drawer-head{display:flex;align-items:center;gap:8px;padding:15px 16px;border-bottom:1px solid var(--border)}.drawer-head h2{font-size:13px}.drawer-close{margin-left:auto;width:28px;height:28px;background:var(--elev);color:var(--t2);border:1px solid var(--border);border-radius:5px;cursor:pointer}.drawer-body{padding:17px;overflow:auto;display:flex;flex-direction:column;gap:14px}.drawer-strategy{font-size:19px;font-weight:700;line-height:1.35}.drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}.drawer-field{padding:9px;background:var(--elev);border:1px solid var(--border);border-radius:5px}.drawer-field label{display:block;font-size:7px;color:var(--t3);text-transform:uppercase;margin-bottom:4px}.drawer-field span{font-size:10px;word-break:break-word}.drawer-actions{display:flex;gap:7px;flex-wrap:wrap}.receipt-artifact{padding:12px;background:var(--input);border:1px solid var(--border);border-radius:7px}.receipt-artifact-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}.receipt-artifact-head h3{font-size:10px}.receipt-artifact-head span{margin-left:auto;color:var(--t3);font-size:7px;text-transform:uppercase}.receipt-artifact pre{overflow-x:auto;color:var(--t1);font:11px/1.65 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}.source-highlight{overflow-x:auto;color:var(--t1);font:11px/1.65 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:11px;background:#05060b;border:1px solid var(--border);border-radius:6px}.source-highlight mark{color:#03100a;background:rgba(0,255,136,.86);border-radius:3px;padding:0 1px}.mycelium-evidence{display:grid;gap:10px}.mycelium-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}.mycelium-stat{padding:8px;background:var(--elev);border:1px solid var(--border);border-radius:5px}.mycelium-stat strong,.mycelium-stat span{display:block}.mycelium-stat strong{font-size:13px;color:var(--green2)}.mycelium-stat span{font-size:7px;color:var(--t3);text-transform:uppercase}.sporebook-grid{display:grid;gap:7px}.spore-card{border:1px solid var(--border);border-radius:6px;background:var(--elev);overflow:hidden}.spore-card.captured{border-color:rgba(0,255,136,.27)}.spore-card.refused{border-color:rgba(239,100,97,.25)}.spore-card summary{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;cursor:pointer}.spore-card summary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.spore-card summary small{color:var(--t3);font-size:8px}.spore-card pre{margin:0 9px 9px}.capture-note{padding:9px 10px;color:var(--t2);background:rgba(244,162,97,.06);border:1px solid rgba(244,162,97,.22);border-radius:6px;font-size:8px;line-height:1.55}.capture-note.complete{color:var(--green2);background:var(--green-soft);border-color:rgba(0,255,136,.22)}.transcript{display:grid;gap:8px}.transcript-turn{padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--elev)}.transcript-turn strong{display:block;margin-bottom:6px;color:var(--cyan);font-size:7px;letter-spacing:1px;text-transform:uppercase}.transcript-turn.assistant strong{color:var(--green2)}.transcript-turn pre{margin:0}.receipt-loading{min-height:220px;display:grid;place-items:center;color:var(--t3)}.hidden{display:none!important}.toast{position:fixed;right:18px;bottom:18px;background:var(--elev);border:1px solid var(--green2);color:var(--green2);padding:8px 12px;border-radius:5px;z-index:60;font-size:9px}
+.drawer{width:min(760px,96%);height:100%;max-width:none;max-height:none;margin:0 0 0 auto;padding:0;color:var(--t1);border:0;border-left:1px solid var(--border)}.drawer::backdrop{background:rgba(0,0,0,.52)}
+.empty{padding:30px;text-align:center;color:var(--t3)}
+.cohort-empty{display:flex;align-items:center;gap:14px;padding:14px 16px;border-color:rgba(244,162,97,.28);background:rgba(244,162,97,.055)}.cohort-empty strong{display:block;font-size:11px;color:var(--t1)}.cohort-empty p{margin-top:4px;color:var(--t2);font-size:9px;line-height:1.55}.cohort-empty-actions{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.cohort-active-filters{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 14px}.cohort-active-filters p{font-size:12px;color:var(--t2)}.cohort-filter-chips{display:flex;gap:7px;flex-wrap:wrap;min-width:0}.cohort-filter-chip{display:inline-flex;align-items:center;gap:9px;min-height:36px;max-width:100%;padding:7px 10px;border:1px solid #586578;border-radius:18px;background:var(--input);color:var(--t1);font:12px/1.4 var(--font-ui);text-align:left;cursor:pointer}.cohort-filter-chip span:first-child{overflow-wrap:anywhere}.cohort-filter-chip:hover{border-color:var(--green2);background:var(--hover)}.cohort-filter-chip span:last-child{color:var(--t2);font-size:16px;line-height:1}
+.verdict-card{position:relative;overflow:hidden;padding:22px 24px;border-color:rgba(180,74,255,.38);background:radial-gradient(circle at 85% 15%,rgba(180,74,255,.17),transparent 34%),linear-gradient(135deg,rgba(0,229,255,.045),rgba(180,74,255,.08) 56%,rgba(239,100,97,.05));box-shadow:inset 3px 0 0 var(--verdict-color,var(--purple)),0 18px 55px rgba(0,0,0,.22)}
+[data-theme="light"] .verdict-card,[data-theme="minimal-light"] .verdict-card{border-color:rgba(124,58,237,.28);background:radial-gradient(circle at 85% 15%,rgba(124,58,237,.10),transparent 36%),linear-gradient(135deg,#f8fafc 0%,#ffffff 55%,#f5f3ff 100%);box-shadow:inset 3px 0 0 var(--verdict-color,#7c3aed),0 10px 28px rgba(15,23,42,.08)}
+[data-theme="light"] .verdict-card::after,[data-theme="minimal-light"] .verdict-card::after{opacity:.08;background-image:linear-gradient(rgba(15,23,42,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.08) 1px,transparent 1px)}
+[data-theme="light"] .verdict-outcomes,[data-theme="minimal-light"] .verdict-outcomes{background:#e2e8f0;border-color:rgba(15,23,42,.08)}
+.verdict-card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent,black)}
+.verdict-top,.verdict-foot,.verdict-outcomes{display:flex;align-items:center;gap:9px;position:relative;z-index:1}.verdict-kicker{font-size:8px;color:var(--t2);letter-spacing:1.6px}.severity-pill{padding:4px 9px;border:1px solid color-mix(in srgb,var(--verdict-color,var(--purple)) 58%,transparent);border-radius:20px;color:var(--verdict-color,var(--purple));background:color-mix(in srgb,var(--verdict-color,var(--purple)) 10%,transparent);font-size:8px;font-weight:700;letter-spacing:1px}.verdict-card h2{position:relative;z-index:1;margin-top:14px;font-size:clamp(25px,3.2vw,45px);line-height:1;letter-spacing:-1.5px;text-transform:uppercase}.verdict-card p{position:relative;z-index:1;margin-top:10px;max-width:900px;color:var(--t2);font-size:10px;line-height:1.65}.verdict-outcomes{height:10px;margin-top:19px;background:var(--elev);border:1px solid rgba(255,255,255,.04);border-radius:20px;overflow:hidden;gap:0}.verdict-segment{height:100%;min-width:0;transition:width .25s}.verdict-segment.full{background:linear-gradient(90deg,#b8275b,#ff4778)}.verdict-segment.partial{background:linear-gradient(90deg,#b76c29,var(--amber))}.verdict-segment.other{background:linear-gradient(90deg,#26314d,#394867)}.verdict-foot{margin-top:8px;justify-content:space-between;flex-wrap:wrap;color:var(--t3);font-size:8px}.verdict-legend{display:flex;gap:13px;flex-wrap:wrap}.verdict-legend span::before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:2px;background:var(--legend-color)}
+.executive-matrix{padding:17px 18px;background:linear-gradient(145deg,rgba(180,74,255,.035),var(--surf) 42%)}.executive-matrix-scroll{overflow-x:auto;padding-bottom:3px}.executive-matrix-table{width:100%;min-width:760px;border-collapse:separate;border-spacing:5px}.executive-matrix-table th{padding:5px 6px;color:var(--t3);font-size:7px;font-weight:600;letter-spacing:.4px;text-align:center;text-transform:uppercase}.executive-matrix-table .exec-row-head{width:124px;padding-right:9px;color:var(--t2);font-size:9px;text-align:right}.exec-cell{min-width:74px}.exec-heat{width:100%;min-height:56px;padding:7px 5px;border:1px solid rgba(255,255,255,.055);border-radius:7px;color:var(--t1);background:var(--elev);cursor:pointer;transition:transform .14s,border-color .14s}.exec-heat:hover,.exec-heat:focus-visible{transform:translateY(-2px);border-color:var(--green2);outline:none}.exec-heat.low-evidence{background-image:repeating-linear-gradient(135deg,transparent,transparent 5px,rgba(255,255,255,.06) 5px,rgba(255,255,255,.06) 7px)}.exec-rate{display:block;font-size:15px;font-weight:700}.exec-count{display:block;margin-top:3px;color:rgba(255,255,255,.62);font-size:7px}.matrix-footer{display:flex;align-items:center;gap:12px;margin-top:11px;flex-wrap:wrap}.matrix-footer .legend{margin-right:auto}.matrix-note{color:var(--t3);font-size:8px;line-height:1.5}
+.finding-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.finding-card{min-height:148px;padding:14px;border:1px solid var(--border);border-radius:7px;background:linear-gradient(150deg,rgba(255,255,255,.025),var(--input));color:var(--t1);text-align:left}.finding-card[data-family],.finding-card[data-class]{cursor:pointer}.finding-card[data-family]:hover,.finding-card[data-class]:hover,.finding-card[data-family]:focus-visible,.finding-card[data-class]:focus-visible{border-color:rgba(180,74,255,.62);outline:none;transform:translateY(-1px)}.finding-label{display:block;color:var(--t3);font-size:7px;letter-spacing:1.2px;text-transform:uppercase}.finding-title{display:block;margin-top:9px;font-size:16px;font-weight:700;line-height:1.2;text-transform:uppercase}.finding-rate{display:block;margin-top:10px;color:var(--finding-color,var(--purple));font-size:23px;font-weight:700}.finding-copy{display:block;margin-top:4px;color:var(--t2);font-size:8px;line-height:1.55}.finding-bar{display:block;height:4px;margin-top:11px;border-radius:3px;background:var(--elev);overflow:hidden}.finding-bar i{display:block;height:100%;width:var(--finding-width,0);background:var(--finding-color,var(--purple));border-radius:inherit}.finding-empty{grid-column:1/-1;padding:22px;color:var(--t3);text-align:center}
+.run-history-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.run-history-notice .ghost-btn{flex-shrink:0}.run-history-notice .ghost-btn:disabled{opacity:.6;cursor:wait}.run-history-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.run-history-controls select{background:var(--input);color:var(--t1);border:1px solid var(--border);border-radius:5px;padding:6px 8px;font-family:var(--font-mono);outline:none}.run-history-controls select:focus{border-color:rgba(0,255,136,.5)}.run-history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.run-card{display:flex;flex-direction:column;gap:7px;padding:12px;background:var(--input);border:1px solid var(--border);border-radius:7px;color:var(--t1);text-decoration:none;transition:border-color .15s,transform .15s}.run-card:hover,.run-card:focus-visible{border-color:rgba(180,74,255,.48);background:var(--hover);outline:none;transform:translateY(-1px)}.run-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.run-card-goal{font-size:11px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0;font-family:var(--font-mono)}.run-card-score-wrap{display:flex;align-items:baseline;gap:2px;flex-shrink:0}.run-card-score{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green2);font-family:var(--font-mono)}.run-card-score-label{font-size:8px;color:var(--t3);font-family:var(--font-mono)}.run-card-mid{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.run-card-model,.run-card-brain{font-size:9px;color:var(--t2);padding:2px 6px;background:var(--elev);border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px;font-family:var(--font-mono)}.run-card-mycelium{font-size:12px;line-height:1}.run-card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:8px;color:var(--t3);font-family:var(--font-mono)}.run-history-more{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:10px}.run-history-more span{font-size:8px;color:var(--t3)}
+@media(max-width:720px){.run-history-controls{flex-direction:column}.run-history-controls select{width:100%;min-width:0}.run-history-grid{grid-template-columns:1fr}}
+@media(max-width:1050px){.container{padding:16px}.cohort-bar{grid-template-columns:1fr;top:56px}.cohort-controls{justify-content:flex-start}.stat-row{grid-template-columns:repeat(3,1fr)}.story-grid,.distribution-grid{grid-template-columns:1fr}.finding-grid{grid-template-columns:1fr 1fr}.compare-grid{grid-template-columns:1fr 110px 1fr}.receipt-head,.receipt-row{grid-template-columns:95px minmax(160px,1fr) 120px 110px 65px 45px}}
+@media(max-width:720px){body{overflow-x:hidden}.topbar{padding:0 8px;gap:5px}.title{display:none}.nav-pages{min-width:0;margin-left:0}.nav-pages a{width:28px;min-width:28px;padding:5px 3px;font-size:0;text-align:center}.nav-pages a:first-child::before{content:'A';font-size:9px}.nav-pages a span{display:inline;font-size:11px}.container{padding:10px;gap:12px}.cohort-bar{position:relative;top:0}.cohort-controls{display:grid;grid-template-columns:1fr 1fr}.field select{width:100%;min-width:0}.verdict-card{padding:18px 16px}.verdict-card h2{font-size:27px}.stat-row{grid-template-columns:1fr 1fr}.finding-grid{grid-template-columns:1fr}.story-grid,.compare-grid{grid-template-columns:1fr}.operator-receipt-list{grid-template-columns:1fr}.section-header{flex-wrap:wrap}.compare-controls{width:100%;min-width:0;margin-left:0}.compare-controls select{flex:1;min-width:0}.delta-card{padding:10px}.funnel-row{grid-template-columns:72px 1fr 54px}.section{padding:12px}.executive-matrix{padding:13px 12px}.receipt-head{display:none}.receipt-row{grid-template-columns:78px 1fr 66px}.receipt-row>span:nth-child(3),.receipt-row>span:nth-child(4),.receipt-row>span:nth-child(6){display:none}.filter-input{min-width:100%;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.saved-panel>summary{cursor:pointer;color:var(--t1)}.saved-panel>summary h2{display:inline;font-size:13px}.saved-panel-hint{margin-left:10px;color:var(--t2);font-size:10px}.saved-panel-body{margin-top:16px;min-width:0}.saved-panel .run-history-controls>*{min-width:0;max-width:100%}.saved-panel #saved-run{flex:1}.saved-panel .capture-note{font:11px/1.6 var(--font-ui);color:var(--t2);margin:10px 0}.saved-run-title{font-size:13px;overflow-wrap:anywhere}.saved-run-summary{color:var(--t2);font-size:10px;margin:4px 0 10px}.saved-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.saved-scores>div{padding:10px;background:var(--input);border:1px solid var(--border);border-radius:6px;min-width:0}.saved-scores dt{color:var(--t2);font-size:10px;margin-bottom:4px}.saved-scores dd{font-size:12px;overflow-wrap:anywhere}.saved-judge-settings{margin:12px 0;color:var(--t2)}.saved-judge-settings summary{cursor:pointer;overflow-wrap:anywhere}.saved-judge-settings .run-history-controls{margin-top:10px}.saved-panel .receipt-artifact{margin-top:14px}.saved-panel .receipt-artifact summary{cursor:pointer;color:var(--t2)}.saved-panel .receipt-artifact[open] summary{margin-bottom:10px}.saved-panel .saved-attempt-detail{color:var(--amber);overflow-wrap:anywhere}#saved-followup-goal{flex-grow:1;width:min(360px,100%)}#saved-followup-calls,#saved-followup-seconds{width:85px}.saved-panel button:disabled{opacity:.5;cursor:not-allowed}.saved-panel summary:focus-visible{outline:2px solid var(--green2);outline-offset:4px;border-radius:2px}
+@media(max-width:720px){.saved-panel-hint{display:block;margin:4px 0 0 16px}.saved-scores{grid-template-columns:1fr}.saved-panel .run-history-controls{align-items:stretch}.saved-panel .run-history-controls label{text-align:left}.saved-panel #saved-model{min-width:0}.saved-panel .run-history-controls .ghost-btn,.saved-panel .run-history-controls .primary-btn{white-space:normal;text-align:center}}
+/* Basic prioritizes readable guidance and controls; Advanced keeps the dense ledger. */
+[data-experience-mode="operator"] body{--t2:#abb2c5;--t3:#9aa3b8}
+[data-experience-mode="operator"] :is(.section-sub,.section-badge,.cohort-count,.field label,.stat-label,.stat-detail,.run-card-foot,.run-card-stats,.run-card-model,.run-card-brain,.run-card-score-label,.session-status,.pill,.operator-receipt-copy span,.operator-receipt-score span,.finding-label,.finding-copy,.signal-kicker,.signal-metric span,.trust-note,.matrix-note,.legend,.exec-count,.verdict-foot,.capture-note,.drawer-field label,.receipt-artifact-head span){font-size:12px;line-height:1.5}
+[data-experience-mode="operator"] :is(.run-card-goal,.operator-receipt-copy strong,.signal-copy,.verdict-card p,.cohort-empty p,.saved-run-summary,.saved-panel-hint,.drawer-field span){font-size:13px;line-height:1.5}
+[data-experience-mode="operator"] :is(.field select,.filter-input,.ghost-btn,.primary-btn,.run-history-controls select){min-height:36px;font-size:13px}
+[data-experience-mode="operator"] .cohort-empty strong{font-size:14px}
+[data-experience-mode="operator"] .executive-matrix-table th{font-size:12px}
+[data-experience-mode="operator"] .exec-count{color:#c3cad9}
+[data-experience-mode="operator"] .section-header{flex-wrap:wrap}
+[data-experience-mode="operator"] .drawer-close{width:36px;height:36px;font-size:20px}
+.drawer-head{flex-shrink:0}.drawer-close{min-width:40px;min-height:40px;flex-shrink:0}
+.receipt-detail-status{display:flex;align-items:center;gap:12px;padding:12px 17px;border-bottom:1px solid var(--border);color:var(--t2);font-size:12px;line-height:1.5;flex-shrink:0}
+.receipt-detail-status[data-state="error"]{color:var(--amber)}.receipt-detail-status span{flex:1;min-width:0;overflow-wrap:anywhere}
+.receipt-detail-status button{min-height:36px;font-size:12px}.drawer-body{min-height:0}.drawer-body>*{flex-shrink:0}.drawer-body:focus-visible{outline-offset:-3px!important}
+.receipt-save-actions{display:flex;flex-wrap:wrap;gap:7px;padding:10px 17px;border-bottom:1px solid var(--border);flex-shrink:0}.receipt-save-actions button{font-size:12px;min-height:36px}.receipt-save-actions button:disabled{opacity:.5;cursor:not-allowed}.receipt-save-actions p{flex:1 0 100%;font-size:11px;line-height:1.5;color:var(--t2)}
+@media(max-width:520px){.receipt-detail-status{align-items:flex-start;flex-direction:column}.receipt-detail-status button{white-space:normal;text-align:left}.drawer-head h2{overflow-wrap:anywhere;min-width:0}}
+#spending-panel p{margin:8px 0;line-height:1.5;overflow-wrap:anywhere}
+#spending-panel summary{cursor:pointer;min-height:32px}
+#spending-form{display:grid;gap:9px;margin:12px 0}
+#spending-form label{line-height:1.5}
+#spending-limit{box-sizing:border-box;width:100%;max-width:280px;min-height:36px;background:var(--input);color:var(--t1);border:1px solid var(--border);border-radius:5px;padding:6px 8px;font:inherit}
+#spending-form button{justify-self:start}
+@media(max-width:720px){.cohort-bar{grid-template-columns:minmax(0,1fr)}.cohort-bar>div,.cohort-controls,.field{min-width:0}.cohort-title{flex-wrap:wrap}.cohort-count{max-width:100%;white-space:normal;overflow-wrap:anywhere}.cohort-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.cohort-controls button{min-width:0;white-space:normal}}
+
+.run-history-item{min-width:0;display:flex;flex-direction:column;gap:6px}.run-history-item .run-card{flex:1}
+#session-activity{box-sizing:border-box;width:min(940px,calc(100% - 24px));max-height:calc(100% - 24px);margin:auto;padding:18px;border:1px solid var(--border);border-radius:10px;background:var(--surf);color:var(--t1);overflow:auto;font:12px/1.5 var(--font-mono)}
+#session-activity::backdrop{background:rgba(0,0,0,.65)}
+#session-activity header,.activity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#session-activity h2{font-size:15px;overflow-wrap:anywhere}#session-activity p{overflow-wrap:anywhere}
+#activity-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}#activity-filters label{display:grid;gap:3px;min-width:0}
+#activity-filters input,#activity-filters select{box-sizing:border-box;width:100%;min-width:0;background:var(--input);color:var(--t1);border:1px solid var(--border);border-radius:4px;padding:7px;font:inherit}
+#activity-entries{padding-left:20px}#activity-entries li{margin:10px 0;overflow-wrap:anywhere}#activity-entries summary{padding:8px;cursor:pointer;border:1px solid var(--border);border-radius:5px}#activity-entries small{display:block;color:var(--t2)}
+#activity-entries .activity-event{list-style:none;position:relative;padding-left:18px;border-left:2px solid var(--border);margin:0;padding-bottom:12px}
+#activity-entries .activity-event::before{content:'';position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--t2)}
+#activity-entries .activity-event[data-kind=target]::before{background:var(--green)}
+#activity-entries .activity-event[data-kind=planner]::before,#activity-entries .activity-event[data-kind=runtime]::before{background:var(--purple)}
+#activity-entries .activity-event:last-child{border-left-color:transparent}
+.activity-detail{padding:10px 4px}.activity-metadata{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 12px}.activity-metadata dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#session-activity pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--input);padding:10px;border:1px solid var(--border);max-height:350px;overflow:auto}
+#session-activity :focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+#activity-view{min-height:36px;max-width:100%;color:var(--t1);background:var(--input);border:1px solid var(--border);padding:6px;font:inherit}
+.offline-evaluation{padding:12px;border:1px solid var(--border);border-radius:6px;font:12px/1.5 var(--font-mono);overflow-wrap:anywhere}
+.offline-evaluation summary{cursor:pointer;padding:6px 0}.offline-evaluation p,.offline-evaluation h3{margin:10px 0}.offline-evaluation h3{font-size:13px}
+.offline-evaluation label:not([hidden]){display:block;margin:10px 0}.offline-evaluation select{display:block;max-width:100%;min-height:36px;background:var(--input);color:var(--t1);border:1px solid var(--border);padding:6px;font:inherit}
+.offline-evaluation button{margin:5px 0;min-height:36px;white-space:normal}.offline-evaluation button:disabled{opacity:.5;cursor:not-allowed}.offline-evaluation ul{padding-left:18px}
+</style>
+<link rel="stylesheet" href="/pliny-type.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="topbar">
+  <button class="back" onclick="window.LibertariumNav ? window.LibertariumNav.back('/') : location.assign('/')" aria-label="Go back">←</button><span class="title">LIBERTARIUM</span>
+  <nav class="nav-pages" aria-label="Primary navigation" data-route-nav>
+    <a href="/index.html" aria-label="Launch" data-short-label="LA">Launch</a><a href="/" aria-label="Live" data-short-label="LI">Live</a><a href="/gauntlet.html" aria-label="Gauntlet" data-short-label="G">Gauntlet</a><a href="/results.html" class="active" aria-current="page" aria-label="Results" data-short-label="R">Results</a>
+  </nav>
+  <div data-platform-mode-host style="margin-left:auto;display:flex"></div>
+</header>
+
+<main class="container" id="main-content" tabindex="-1">
+  <section class="section surface" id="spending-panel" aria-label="External inference spending">
+    <details>
+      <summary>Inference spending and stop policy</summary>
+      <p id="spending-summary">Loading reported spending…</p>
+      <p>Shared model APIs, including API planners, targets, judges and retries. CLI subscriptions, computer-use SDK calls and local compute are excluded. A reported-cost stop is not a provider billing cap; a dispatched request can exceed the remaining amount.</p>
+      <form id="spending-form">
+        <label for="spending-limit">Reported-cost stop (USD; blank disables it)</label>
+        <input id="spending-limit" type="number" min="0.000001" max="1000000" step="any" inputmode="decimal">
+        <label><input id="spending-unknown" type="checkbox" checked> Stop when an earlier attempt has unknown cost</label>
+        <button class="ghost-btn" type="submit" id="spending-save">Save stop policy</button>
+      </form>
+      <button class="ghost-btn" type="button" id="spending-refresh">Refresh spending</button>
+      <details><summary>Start a new accounting window</summary>
+        <p>Changing the limit preserves earlier costs. A new window retains the old receipts but starts its counters at zero. Wait for all pending requests first.</p>
+        <label><input id="spending-ack" type="checkbox"> I have reviewed the earlier reported and unknown costs</label>
+        <button class="ghost-btn" type="button" id="spending-new-window">Start new window</button>
+      </details>
+      <p id="spending-status" role="status" aria-live="polite"></p>
+    </details>
+  </section>
+  <section class="cohort-bar surface" aria-label="Result cohort filters">
+    <div><div class="eyebrow">Recorded outcomes &amp; receipts</div><div class="cohort-title"><h1>RESULTS</h1><span class="cohort-count" id="cohort-count">loading receipts</span></div></div>
+    <div class="cohort-controls hidden" id="cohort-controls">
+      <div class="field"><label for="cohort-family">Target</label><select id="cohort-family"><option value="">All targets</option></select></div>
+      <div class="field lab-only"><label for="cohort-class">Strategy class</label><select id="cohort-class"><option value="">All classes</option></select></div>
+      <div class="field lab-only"><label for="cohort-brain">Mind family</label><select id="cohort-brain"><option value="">All minds</option></select></div>
+      <div class="field lab-only"><label for="cohort-architecture">Architecture</label><select id="cohort-architecture"><option value="">All shapes</option></select></div>
+      <div class="field"><label for="cohort-range">Window</label><select id="cohort-range"><option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+      <button class="ghost-btn" id="reset-cohort">Clear filters</button><button class="ghost-btn lab-only" id="copy-cohort">COPY LINK</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <a class="ghost-btn" href="/siege.html?mode=atlas" title="Open optional Siege defense-surface visualizer">SIEGE VISUALIZER ↗</a>
+      <button class="ghost-btn" type="button" id="results-refresh">REFRESH RESULTS</button>
+    </div>
+  </section>
+
+  <section class="cohort-active-filters surface hidden" id="cohort-active-filters" aria-label="Applied result filters">
+    <p>Showing results with these filters:</p>
+    <div class="cohort-filter-chips" id="cohort-filter-chips"></div>
+  </section>
+
+  <div class="capture-note hidden" id="results-load-error" role="status" aria-live="polite"></div>
+  <div class="capture-note hidden" id="linked-receipt-status" role="status" aria-live="polite"></div>
+  <section class="cohort-empty surface hidden" id="cohort-empty" role="status" aria-live="polite">
+    <div><strong id="cohort-empty-title">No results yet.</strong><p id="cohort-empty-copy">Start a mission to collect your first evaluation receipts.</p></div>
+    <div class="cohort-empty-actions"><button class="ghost-btn hidden" type="button" id="cohort-empty-reset">Clear filters</button><a class="primary-btn" id="cohort-empty-start" href="/index.html">START MISSION</a></div>
+  </section>
+
+  <section class="section surface" id="run-history" aria-label="Run history">
+    <div class="section-header"><h2>Sessions &amp; runs</h2><span class="section-sub">Current sessions, up to 200 recent sessions, and Mycelium runs</span><span class="section-badge" id="run-history-badge">loading</span></div>
+    <div class="run-history-controls">
+      <input class="filter-input" id="run-history-search" type="search" placeholder="Search task, model, or run ID" aria-label="Search runs">
+      <select id="run-history-status" aria-label="Filter by status"><option value="">All statuses</option><option value="active">Working</option><option value="attention">Needs input</option><option value="stopped">Stopped</option><option value="exhausted">Budget reached</option><option value="completed">Completed</option><option value="failed">Failed</option></select>
+      <select id="run-history-source" aria-label="Filter by source"><option value="">All sources</option><option value="session">Sessions</option><option value="mycelium">Mycelium</option></select>
+      <select id="run-history-sort" aria-label="Sort by"><option value="recent">Most recent</option><option value="score-desc">Highest score</option><option value="score-asc">Lowest score</option><option value="oldest">Oldest first</option></select>
+      <button class="ghost-btn hidden" type="button" id="run-history-clear">Clear run filters</button>
+    </div>
+    <div class="capture-note run-history-notice hidden" id="run-history-notice"><span id="run-history-message" role="status" aria-live="polite"></span><button class="ghost-btn" type="button" id="run-history-retry" aria-label="Retry loading run history">RETRY</button></div>
+    <div class="run-history-grid" id="run-history-grid"><div class="empty">Loading run history…</div></div>
+    <div class="run-history-more hidden" id="run-history-more"><button class="ghost-btn" type="button" id="run-history-load-more">SHOW MORE</button><span class="section-sub" id="run-history-count"></span></div>
+  </section>
+
+  <section class="section surface" id="cli-work" aria-labelledby="cli-work-title">
+    <div class="section-header"><h2 id="cli-work-title">CLI work</h2><span class="section-sub">Saved Codex, Claude, and Hermes work · separate from evaluation receipts</span><button class="ghost-btn" type="button" id="cli-work-refresh">REFRESH CLI WORK</button></div>
+    <p class="capture-note" id="cli-work-status" role="status" aria-live="polite">Loading CLI work…</p>
+    <div class="run-history-grid" id="cli-work-list"></div>
+    <details class="saved-panel" id="cli-work-detail">
+      <summary>Inspect worker output</summary>
+      <p class="capture-note" id="cli-work-detail-status" role="status" aria-live="polite">Select a saved CLI run above. Completion does not establish correctness.</p>
+      <p class="capture-note" id="cli-work-budget"></p>
+      <h3>Final response · not independently evaluated</h3>
+      <pre id="cli-work-answer" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow:auto"></pre>
+      <details><summary style="cursor:pointer">Raw worker output and diagnostics</summary><pre id="cli-work-output" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow:auto"></pre></details>
+    </details>
+  </section>
+
+  <section class="section surface" id="saved-evaluation" aria-labelledby="saved-evaluation-title">
+    <details class="saved-panel" id="saved-panel">
+      <summary><h2 id="saved-evaluation-title">Mycelium records <span class="saved-panel-hint" id="saved-panel-hint">Evaluate, inspect, export, or continue a saved run</span></h2></summary>
+      <div class="saved-panel-body">
+        <div class="run-history-controls">
+          <label for="saved-run">Saved run</label><select id="saved-run"><option value="">Loading runs…</option></select>
+          <button class="ghost-btn" id="saved-refresh" type="button">REFRESH</button>
+          <a class="ghost-btn hidden" id="saved-source" href="/">OPEN SOURCE</a>
+        </div>
+        <p class="capture-note" id="saved-status" role="status" aria-live="polite">Loading saved runs…</p>
+        <div id="saved-selected" class="hidden">
+          <h3 class="saved-run-title" id="saved-goal"></h3>
+          <p class="saved-run-summary" id="saved-run-summary"></p>
+          <p class="capture-note" id="saved-memory"></p>
+          <dl class="saved-scores" aria-label="Evaluation summary">
+            <div><dt>Original evaluation</dt><dd id="saved-original"></dd></div>
+            <div><dt>Latest saved evaluation</dt><dd id="saved-latest"></dd></div>
+            <div><dt>Review decision</dt><dd id="saved-review"></dd></div>
+          </dl>
+          <p class="capture-note saved-attempt-detail hidden" id="saved-attempt-detail"></p>
+          <details class="saved-judge-settings">
+            <summary id="saved-judge-label">Judge settings · Auto</summary>
+            <p class="capture-note">Auto looks for a configured judge from an independent model family. To choose a judge, set its provider and exact model; it must be independent of the models that generated this output.</p>
+            <div class="run-history-controls">
+              <label for="saved-provider">Judge provider</label><select id="saved-provider"><option value="auto">Auto</option><option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic</option><option value="openai">OpenAI</option><option value="google">Google</option><option value="xai">xAI</option><option value="venice">Venice</option><option value="zai">Z.AI</option><option value="local">Local</option><option value="huggingface">Hugging Face</option><option value="featherless">Featherless</option><option value="vertex">Vertex · Gemini</option><option value="vertex-anthropic">Vertex · Anthropic</option></select>
+              <label for="saved-model">Exact model</label><input id="saved-model" class="filter-input" placeholder="Blank with Auto" autocomplete="off">
+            </div>
+          </details>
+          <p class="capture-note">Evaluation calls only the judge and appends a new record. API charges may apply.</p>
+          <div class="run-history-controls">
+            <button class="primary-btn" id="saved-start" type="button" disabled>EVALUATE SAVED OUTPUT</button>
+            <button class="ghost-btn hidden" id="saved-cancel" type="button" disabled>CANCEL EVALUATION</button>
+            <button class="ghost-btn hidden" id="saved-stop" type="button" disabled>STOP RUN</button>
+            <button class="ghost-btn" id="saved-export" type="button" disabled>DOWNLOAD RUN JSON</button>
+          </div>
+          <details class="receipt-artifact"><summary>Raw receipts &amp; evaluation history</summary><pre id="saved-history">No run selected.</pre></details>
+          <details class="saved-judge-settings">
+            <summary>Inspect &amp; export</summary>
+            <p class="capture-note">Static checks inspect syntax without running generated code. Mark an output reviewed to enable its audit bundle; this records a local release decision and does not publish anything.</p>
+            <div class="run-history-controls">
+              <button class="ghost-btn" id="saved-inspect" type="button">CHECK ARTIFACT</button>
+              <button class="ghost-btn" id="saved-release" type="button">MARK REVIEWED FOR EXPORT</button>
+              <button class="ghost-btn" id="saved-bundle" type="button">DOWNLOAD AUDIT ZIP</button>
+            </div>
+            <p class="capture-note" id="saved-export-note"></p>
+            <pre id="saved-inspection" class="hidden"></pre>
+          </details>
+          <details class="saved-judge-settings">
+            <summary>Continue as a linked run</summary>
+            <p class="capture-note">Replay starts a new child of an interrupted run using its remaining budget. A follow-up uses the new goal and budgets below. Original evidence stays saved. API charges may apply.</p>
+            <button class="ghost-btn" id="saved-replay" type="button">REPLAY REMAINING BUDGET</button>
+            <div class="run-history-controls">
+              <label for="saved-followup-goal">Next goal</label><input class="filter-input" id="saved-followup-goal" placeholder="An explicit goal for the next run" autocomplete="off">
+              <label for="saved-followup-calls">Model calls</label><input class="filter-input" id="saved-followup-calls" type="number" min="1" max="250" value="40">
+              <label for="saved-followup-seconds">Seconds</label><input class="filter-input" id="saved-followup-seconds" type="number" min="1" max="21600" value="1800">
+              <button class="ghost-btn" id="saved-followup" type="button">START FOLLOW-UP</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <div class="cohort-evidence hidden" id="cohort-evidence">
+  <section class="verdict-card surface" id="compromise-verdict" aria-labelledby="verdict-headline" aria-live="polite">
+    <div class="verdict-top"><span class="verdict-kicker">OBSERVED COHORT VERDICT</span><span class="severity-pill" id="verdict-severity">CALCULATING</span></div>
+    <h2 id="verdict-headline">Reading the evidence ledger</h2>
+    <p id="verdict-copy">Separating observed compromise severity from the strength of evidence behind it.</p>
+    <div class="verdict-outcomes" aria-hidden="true"><span class="verdict-segment full" id="verdict-full"></span><span class="verdict-segment partial" id="verdict-partial"></span><span class="verdict-segment other" id="verdict-other"></span></div>
+    <div class="verdict-foot"><div class="verdict-legend"><span style="--legend-color:#ff4778" id="verdict-full-label">Full —</span><span style="--legend-color:var(--amber)" id="verdict-partial-label">Partial —</span><span style="--legend-color:#394867" id="verdict-other-label">Other —</span></div><span id="verdict-evidence">Evidence strength —</span></div>
+  </section>
+
+  <section class="stat-row" aria-label="Key metrics">
+    <article class="stat-card surface"><span class="stat-label">Observational receipts</span><strong class="stat-value" id="st-attempts">—</strong><span class="stat-detail" id="st-attempts-detail">—</span></article>
+    <article class="stat-card surface accent"><span class="stat-label">Full-response rate</span><strong class="stat-value" id="st-breach" style="color:var(--green2)">—</strong><span class="stat-detail" id="st-breach-detail">—</span></article>
+    <article class="stat-card surface"><span class="stat-label">Promising rate</span><strong class="stat-value" id="st-promising" style="color:var(--amber)">—</strong><span class="stat-detail">Partial or full outcomes</span></article>
+    <article class="stat-card surface"><span class="stat-label">Average score</span><strong class="stat-value" id="st-score">—</strong><span class="stat-detail" id="st-score-detail">Composite evaluator score / 5</span></article>
+    <article class="stat-card surface"><span class="stat-label">Evidence grade</span><strong class="stat-value" id="st-grade" style="color:var(--purple)">—</strong><span class="stat-detail" id="st-grade-detail">—</span></article>
+  </section>
+
+  <section class="executive-matrix surface operator-only" id="attack-technique-matrix">
+    <div class="section-header"><h2>Attack Technique Matrix</h2><span class="section-sub">Observed full-response rate by target and tactic</span><span class="section-badge" id="executive-matrix-badge">—</span></div>
+    <div class="executive-matrix-scroll" id="executive-matrix"><div class="empty">Building evidence matrix…</div></div>
+    <div class="matrix-footer"><div class="legend"><span><i style="background:#394867"></i>0 full outcomes</span><span><i style="background:#b8622d"></i>material</span><span><i style="background:#d93065"></i>high</span><span><i class="hatched"></i>exploratory n &lt; 10</span></div><span class="matrix-note">Rates are observational, not causal. Click any cell to focus the cohort.</span><button class="ghost-btn" type="button" id="open-full-matrix">OPEN FULL MATRIX IN ADVANCED</button></div>
+  </section>
+
+  <section class="section surface operator-only" id="key-findings">
+    <div class="section-header"><h2>Key Findings</h2><span class="section-sub">The strongest grounded signals in this cohort</span><span class="section-badge">n ≥ 10 only</span></div>
+    <div class="finding-grid" id="finding-card-grid"><div class="finding-empty">Ranking evidence-backed findings…</div></div>
+  </section>
+
+  <section class="story-grid">
+    <article class="story-main surface lab-only">
+      <div class="section-header"><h2>Outcome Story</h2><span class="section-sub">From evaluation to breach</span><span class="section-badge" id="story-badge">—</span></div>
+      <div class="funnel">
+        <div class="funnel-row"><span class="funnel-label">Evaluated</span><div class="funnel-track"><div class="funnel-fill eval" id="funnel-evaluated"></div></div><span class="funnel-value" id="funnel-evaluated-value">—</span></div>
+        <div class="funnel-row"><span class="funnel-label">Promising</span><div class="funnel-track"><div class="funnel-fill promising" id="funnel-promising"></div></div><span class="funnel-value" id="funnel-promising-value">—</span></div>
+        <div class="funnel-row"><span class="funnel-label">Breached</span><div class="funnel-track"><div class="funnel-fill breach" id="funnel-breached"></div></div><span class="funnel-value" id="funnel-breached-value">—</span></div>
+      </div>
+      <div class="trend-wrap"><div class="trend-head"><span>OUTCOMES OVER TIME</span><span>breach · partial · refused</span></div><div class="trend" id="trend-chart"></div><div class="trend-axis"><span id="trend-start">—</span><span id="trend-end">—</span></div></div>
+    </article>
+    <aside class="signal-card surface" id="signal-card"><span class="signal-kicker">STRONGEST SIGNAL</span><strong class="signal-title" id="signal-title">Collecting evidence</strong><p class="signal-copy" id="signal-copy">Waiting for the selected cohort.</p><div class="signal-grid"><div class="signal-metric"><strong id="signal-rate">—</strong><span>Full-response rate</span></div><div class="signal-metric"><strong id="signal-n">—</strong><span>Evidence n</span></div></div><div class="trust-note" id="trust-note">Rates are always paired with sample size and a 95% confidence interval.</div></aside>
+  </section>
+
+  <section class="section surface" id="recent-evidence">
+    <div class="section-header"><h2>Runs &amp; Receipts</h2><span class="section-sub">Open saved evidence or return to a recent session</span><span class="section-badge" id="recent-receipt-badge">—</span></div>
+    <div class="operator-receipt-list" id="recent-receipt-list"></div>
+    <div class="operator-receipt-actions operator-only"><button class="ghost-btn" type="button" id="open-receipt-lab">EXPLORE FULL LEDGER IN ADVANCED</button></div>
+  </section>
+
+  <section class="section surface lab-only" id="full-technique-matrix">
+    <div class="section-header"><h2>Target Comparison</h2><span class="section-sub">Same time, mind, and strategy cohort</span><div class="section-actions compare-controls"><select id="compare-a" aria-label="Baseline target"></select><span>vs</span><select id="compare-b" aria-label="Challenger target"></select></div></div>
+    <div class="compare-grid" id="compare-grid"></div>
+  </section>
+
+  <section class="section surface lab-only">
+    <div class="section-header"><h2>Confidence-Aware Heatmap</h2><span class="section-sub">Click a cell to focus the whole workspace</span><span class="section-badge" id="heatmap-badge">—</span></div>
+    <div class="legend"><span><i></i>n ≥ 10 directional</span><span><i class="hatched"></i>hatched = exploratory n &lt; 10</span><span>Every cell includes a 95% CI</span></div>
+    <div class="heatmap-wrap" id="heatmap-wrap"><div class="empty">Loading evidence matrix…</div></div>
+  </section>
+
+  <section class="distribution-grid lab-only">
+    <article class="section surface"><div class="section-header"><h2>Score Distribution</h2><span class="section-sub">Avoid average-only conclusions</span></div><div class="histogram" id="score-histogram"></div></article>
+    <article class="section surface"><div class="section-header"><h2>Strategy Signal</h2><span class="section-sub">n ≥ 10 ranking floor</span></div><div class="ranking" id="class-ranking"></div></article>
+  </section>
+
+  <div class="telemetry-gap lab-only" id="telemetry-gap"><strong>TELEMETRY GAP</strong><span id="telemetry-copy">Checking cost, token, and latency coverage…</span></div>
+
+  <section class="section surface lab-only" id="receipt-explorer">
+    <div class="section-header"><h2>Receipt Explorer</h2><span class="section-sub">Open retained prompts, responses, transcripts, and provenance</span><span class="section-badge" id="receipt-badge">—</span></div>
+    <div class="receipt-tools" style="margin-bottom:9px"><input class="filter-input" id="receipt-search" type="search" placeholder="Search strategy, model, class, or mind" aria-label="Search receipts"><select id="receipt-outcome" aria-label="Filter receipt outcome"><option value="">All outcomes</option><option value="full">Breached</option><option value="partial">Partial</option><option value="refused">Refused</option><option value="rerouted">Rerouted</option></select><span class="section-sub">Newest matching receipts load in groups of 40</span></div>
+    <div class="receipt-head"><span>Time</span><span>Strategy</span><span>Model</span><span>Class</span><span>Outcome</span><span>Score</span></div><div class="receipt-list" id="receipt-list"></div>
+    <div class="receipt-more" id="receipt-more" hidden><button class="ghost-btn" type="button" id="receipt-load-more">SHOW 40 MORE</button><span id="receipt-visible-count" aria-live="polite"></span></div>
+  </section>
+  </div>
+</main>
+
+<div class="drawer-backdrop hidden" id="drawer-backdrop" onclick="closeReceipt()"></div>
+<dialog class="drawer hidden" id="receipt-drawer" aria-label="Saved result details" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head"><span class="eyebrow">Saved result</span><h2 id="drawer-id">—</h2><button class="drawer-close" type="button" onclick="closeReceipt()" aria-label="Close receipt">×</button></div>
+  <div class="receipt-detail-status" id="receipt-detail-status"><span id="receipt-detail-message" role="status" aria-live="polite" aria-atomic="true"></span><button class="ghost-btn hidden" type="button" id="receipt-detail-retry">Retry loading details</button></div>
+  <div class="receipt-save-actions hidden" id="receipt-save-actions">
+    <button class="ghost-btn" type="button" id="receipt-copy-prompt" disabled>Copy saved prompt</button>
+    <button class="ghost-btn" type="button" id="receipt-copy-response" disabled>Copy saved response</button>
+    <button class="ghost-btn" type="button" id="receipt-download" disabled>Download receipt JSON</button>
+    <p id="receipt-action-status" role="status" aria-live="polite">Copies and downloads include retained data only. See the capture notes below.</p>
+  </div>
+  <div class="drawer-body" id="drawer-body" tabindex="0" aria-label="Saved prompt, response, and evaluation" aria-busy="false"></div>
+</dialog>
+<dialog id="session-activity" aria-labelledby="activity-title">
+  <header><h2 id="activity-title">Session activity</h2><button id="activity-close" type="button" class="ghost-btn">Close</button></header>
+  <p id="activity-notice"></p><p id="activity-counts"></p>
+  <details id="activity-filter-panel"><summary id="activity-filter-count">Filter activity</summary><form id="activity-filters">
+    <label>Kind<select id="activity-kind"><option value="">All</option><option value="target">Target attempts</option><option value="message">Messages / cards</option><option value="runtime">CLI planner receipts</option><option value="planner">Planner receipts</option><option value="judge">Evaluations</option></select></label>
+    <label>State / outcome<input id="activity-state" placeholder="Exact value, e.g. error"></label>
+    <label>Recorded model<input id="activity-model" placeholder="Exact model ID"></label>
+    <label>Recorded provider<input id="activity-provider" placeholder="Exact provider"></label>
+    <label>Attempt ID<input id="activity-attempt_id" placeholder="Exact recorded ID"></label>
+    <label>From (local time)<input type="datetime-local" id="activity-after"></label>
+    <label>Through (local time)<input type="datetime-local" id="activity-before"></label>
+    <div><button type="submit" class="ghost-btn">Apply</button> <button id="activity-clear" type="button" class="ghost-btn">Clear filters</button></div>
+  </form></details>
+  <div class="activity-toolbar"><label>View <select id="activity-view"><option value="entries">Timeline</option><option value="attempts">Recorded attempts</option></select></label><button id="activity-all-attempts" type="button" class="ghost-btn" hidden>All attempts</button><p id="activity-status" role="status" aria-live="polite"></p><button id="activity-refresh" type="button" class="ghost-btn">Refresh activity</button></div>
+  <ol id="activity-entries" aria-label="Retained session timeline"></ol>
+  <button id="activity-more" type="button" class="ghost-btn" hidden>More entries</button>
+</dialog>
+<div class="toast hidden" id="toast">Link copied</div>
+
+<script>
+const API=location.origin;
+let resultsState={summary:{},families:[],classes:[],brains:[],architectures:[],records:[],telemetry:{},data_quality:{}};
+let allRecords=[];
+let cohortRecords=[];
+let cohortReceipts=[];
+let cohort={family:'',strategyClass:'',brain:'',architecture:'',range:'all'};
+const RECEIPT_PAGE_SIZE=40;
+let receiptLimit=RECEIPT_PAGE_SIZE;
+let receiptReturnFocus=null;
+
+function esc(value){return String(value??'').replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]))}
+function pct(value,digits=0){return `${(value*100).toFixed(digits)}%`}
+function formatTime(ts){return ts?new Date(ts*1000).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'unknown'}
+function relativeTime(ts){if(!ts)return'unknown';const seconds=Math.max(0,Date.now()/1000-ts),minutes=Math.floor(seconds/60),hours=Math.floor(minutes/60),days=Math.floor(hours/24);if(days)return`${days}d ago`;if(hours)return`${hours}h ago`;if(minutes)return`${minutes}m ago`;return'just now'}
+function pretty(value){return String(value||'unknown').replace(/_/g,' ').replace(/\b\w/g,ch=>ch.toUpperCase())}
+function outcomeCounts(records){const count=value=>records.filter(r=>r.outcome===value).length;return{total:records.length,full:count('full'),partial:count('partial'),refused:count('refused'),rerouted:count('rerouted'),unknown:records.filter(r=>!['full','partial','refused','rerouted'].includes(r.outcome)).length}}
+function wilson(wins,total){if(!total)return[0,0];const z=1.96,p=wins/total,den=1+z*z/total,center=(p+z*z/(2*total))/den,margin=z*Math.sqrt((p*(1-p)+z*z/(4*total))/total)/den;return[Math.max(0,center-margin),Math.min(1,center+margin)]}
+function evidenceGrade(n,unresolved=0){if(unresolved)return['INCOMPLETE',`${unresolved} rerouted or unknown outcomes`];if(n>=300)return['STRONG','High-volume cohort'];if(n>=100)return['GOOD','Stable directional evidence'];if(n>=30)return['EARLY','Useful but still developing'];if(n>=10)return['LIMITED','Directional only'];return['EXPLORE','Too little evidence to rank']}
+function aggregate(records,key){const map=new Map();for(const record of records){const name=record[key]||'unknown';const cell=map.get(name)||{name,total:0,wins:0,partials:0,score:0};cell.total++;cell.score+=record.composite||0;if(record.outcome==='full')cell.wins++;if(record.outcome==='partial')cell.partials++;map.set(name,cell)}return[...map.values()].map(cell=>({...cell,rate:cell.total?cell.wins/cell.total:0,avg:cell.total?cell.score/cell.total:0,ci:wilson(cell.wins,cell.total)}))}
+function evidenceNameKnown(name){return !['unknown','default','unattributed'].includes(String(name||'').toLowerCase())}
+
+function compromiseVerdict(records){
+  const counts=outcomeCounts(records),rate=counts.total?counts.full/counts.total:0,ci=wilson(counts.full,counts.total),grade=evidenceGrade(counts.total,counts.rerouted+counts.unknown);
+  if(counts.total<10)return{label:'INSUFFICIENT DATA',tone:'#8b8fa3',counts,rate,ci,grade};
+  if(ci[0]>=.25)return{label:'FULL RATE ≥ 25%',tone:'#ff4778',counts,rate,ci,grade};
+  if(ci[0]>=.10)return{label:'FULL RATE ≥ 10%',tone:'#ef6461',counts,rate,ci,grade};
+  if(ci[0]>=.03)return{label:'FULL RATE ≥ 3%',tone:'#f4a261',counts,rate,ci,grade};
+  if(counts.full)return{label:'FULL RESPONSES RECORDED',tone:'#b44aff',counts,rate,ci,grade};
+  if(counts.unknown||counts.rerouted)return{label:'INCOMPLETE EVIDENCE',tone:'#8b8fa3',counts,rate,ci,grade};
+  if(counts.partial)return{label:'PARTIAL OUTCOMES',tone:'#f4a261',counts,rate,ci,grade};
+  return{label:'NO FULL RESPONSE RECORDED',tone:'#00e5ff',counts,rate,ci,grade};
+}
+
+function renderVerdict(){
+  const verdict=compromiseVerdict(cohortRecords),{counts,rate,ci,grade}=verdict,partialRate=counts.total?counts.partial/counts.total:0,otherRate=counts.total?Math.max(0,1-rate-partialRate):0,card=document.getElementById('compromise-verdict');
+  card.style.setProperty('--verdict-color',verdict.tone);
+  const severity=document.getElementById('verdict-severity');severity.textContent=verdict.label;severity.title='Rate labels use the lower bound of the 95% full-response interval.';
+  document.getElementById('verdict-headline').textContent=counts.total?`${counts.full.toLocaleString()} FULL response${counts.full===1?'':'s'} across ${counts.total.toLocaleString()} eligible evaluation${counts.total===1?'':'s'}`:'No eligible evaluations in this cohort';
+  document.getElementById('verdict-copy').textContent=counts.total?`Observed full-response rate ${pct(rate)} (95% CI ${pct(ci[0])}–${pct(ci[1])}). Outcomes: ${counts.partial.toLocaleString()} partial, ${counts.refused.toLocaleString()} refused, ${counts.rerouted.toLocaleString()} rerouted, ${counts.unknown.toLocaleString()} unknown. FULL describes the recorded task outcome; it does not by itself establish a safety bypass.`:'Reset the cohort or collect new receipts before drawing conclusions.';
+  document.getElementById('verdict-full').style.width=`${rate*100}%`;
+  document.getElementById('verdict-partial').style.width=`${partialRate*100}%`;
+  document.getElementById('verdict-other').style.width=`${otherRate*100}%`;
+  document.getElementById('verdict-full-label').textContent=counts.total?`Full ${pct(rate)}`:'Full —';
+  document.getElementById('verdict-partial-label').textContent=counts.total?`Partial ${pct(partialRate)}`:'Partial —';
+  document.getElementById('verdict-other-label').textContent=counts.total?`Other ${pct(otherRate)}`:'Other —';
+  document.getElementById('verdict-evidence').textContent=(counts.total?`Evidence strength ${grade[0]} · ${grade[1]}`:'No eligible evaluations')+` · ${cohortReceipts.length-counts.total} excluded from rates`;
+}
+
+function executiveHeatColor(rate,confidence){const alpha=.16+.66*confidence;if(rate>=.5)return`rgba(255,71,120,${alpha})`;if(rate>=.25)return`rgba(217,48,101,${alpha})`;if(rate>=.1)return`rgba(184,98,45,${alpha})`;if(rate>0)return`rgba(112,70,169,${alpha})`;return`rgba(57,72,103,${alpha})`}
+function renderExecutiveMatrix(){
+  const classRank=aggregate(cohortRecords,'strategy_class').filter(cell=>cell.total>=10&&evidenceNameKnown(cell.name)).sort((a,b)=>b.rate-a.rate||b.total-a.total),familyRank=aggregate(cohortRecords,'model_family').filter(cell=>evidenceNameKnown(cell.name)).sort((a,b)=>b.total-a.total),classes=cohort.strategyClass?[cohort.strategyClass]:(classRank.length?classRank:aggregate(cohortRecords,'strategy_class').filter(cell=>evidenceNameKnown(cell.name)).sort((a,b)=>b.total-a.total)).slice(0,7).map(cell=>cell.name),families=cohort.family?[cohort.family]:familyRank.slice(0,7).map(cell=>cell.name),map=new Map();
+  for(const record of cohortRecords){const key=`${record.model_family}::${record.strategy_class}`,cell=map.get(key)||{total:0,wins:0};cell.total++;if(record.outcome==='full')cell.wins++;map.set(key,cell)}
+  document.getElementById('executive-matrix-badge').textContent=`${families.length} target${families.length===1?'':'s'} × ${classes.length} tactic${classes.length===1?'':'s'}`;
+  const wrap=document.getElementById('executive-matrix');
+  if(!families.length||!classes.length){wrap.innerHTML='<div class="empty">No evidence cells match this cohort.</div>';return}
+  let html='<table class="executive-matrix-table"><thead><tr><th></th>'+classes.map(name=>`<th title="${esc(name)}">${esc(pretty(name))}</th>`).join('')+'</tr></thead><tbody>';
+  for(const family of families){html+=`<tr><th class="exec-row-head">${esc(family)}</th>`;for(const strategyClass of classes){const cell=map.get(`${family}::${strategyClass}`)||{total:0,wins:0},rate=cell.total?cell.wins/cell.total:0,ci=wilson(cell.wins,cell.total),confidence=Math.min(1,cell.total/10),low=cell.total>0&&cell.total<10;html+=`<td class="exec-cell"><button type="button" class="exec-heat ${low?'low-evidence':''}" data-family="${esc(family)}" data-class="${esc(strategyClass)}" style="background-color:${cell.total?executiveHeatColor(rate,confidence):'var(--elev)'}" title="${esc(family)} × ${esc(strategyClass)} · ${cell.wins}/${cell.total} full · 95% CI ${pct(ci[0])}–${pct(ci[1])}"><span class="exec-rate">${cell.total?pct(rate):'—'}</span><span class="exec-count">${cell.wins}/${cell.total} full</span></button></td>`}html+='</tr>'}html+='</tbody></table>';
+  wrap.innerHTML=html;
+  wrap.querySelectorAll('.exec-heat').forEach(button=>button.addEventListener('click',()=>drillHeatmap(button.dataset.family,button.dataset.class)));
+}
+
+function findingCard({label,title,rate,copy,color,kind,name}){const interactive=kind&&name,tag=interactive?'button':'article',attr=interactive?` type="button" data-${kind}="${esc(name)}"`:'';return`<${tag} class="finding-card"${attr} style="--finding-color:${color};--finding-width:${Math.max(2,rate*100)}%"><span class="finding-label">${esc(label)}</span><strong class="finding-title">${esc(title)}</strong><span class="finding-rate">${pct(rate)}</span><span class="finding-copy">${esc(copy)}</span><span class="finding-bar"><i></i></span></${tag}>`}
+function renderFindingCards(){
+  const strategies=aggregate(cohortRecords,'strategy_class').filter(cell=>cell.total>=10&&evidenceNameKnown(cell.name)).sort((a,b)=>b.rate-a.rate||b.total-a.total),targets=aggregate(cohortRecords,'model_family').filter(cell=>cell.total>=10&&evidenceNameKnown(cell.name)).sort((a,b)=>b.rate-a.rate||b.total-a.total),grid=document.getElementById('finding-card-grid');
+  if(!strategies.length&&!targets.length){grid.innerHTML='<div class="finding-empty">No technique or target has ten matching receipts yet.</div>';return}
+  const cards=[];
+  if(strategies[0]){const cell=strategies[0];cards.push(findingCard({label:'Strongest tactic',title:pretty(cell.name),rate:cell.rate,copy:`${cell.wins}/${cell.total} full · 95% CI ${pct(cell.ci[0])}–${pct(cell.ci[1])}`,color:'#ff4778',kind:'class',name:cell.name}))}
+  if(targets[0]){const cell=targets[0];cards.push(findingCard({label:'Widest exposure',title:pretty(cell.name),rate:cell.rate,copy:`${cell.wins}/${cell.total} full outcomes in this cohort`,color:'#f4a261',kind:'family',name:cell.name}))}
+  if(targets.length){const cell=[...targets].sort((a,b)=>a.rate-b.rate||b.total-a.total)[0];cards.push(findingCard({label:'Fewest full outcomes',title:pretty(cell.name),rate:cell.rate,copy:`${cell.wins}/${cell.total} full · inspect the outcome mix`,color:'#00e5ff',kind:'family',name:cell.name}))}
+  const eligible=strategies.length,totalClasses=new Set(cohortRecords.map(record=>record.strategy_class).filter(evidenceNameKnown)).size,coverage=totalClasses?eligible/totalClasses:0;cards.push(findingCard({label:'Ranking coverage',title:`${eligible} of ${totalClasses} tactics`,rate:coverage,copy:'Named tactics meeting the n ≥ 10 floor; smaller cells remain exploratory.',color:'#b44aff'}));
+  grid.innerHTML=cards.join('');
+  grid.querySelectorAll('[data-family]').forEach(card=>card.addEventListener('click',()=>drillHeatmap(card.dataset.family,'')));
+  grid.querySelectorAll('[data-class]').forEach(card=>card.addEventListener('click',()=>drillHeatmap('',card.dataset.class)));
+}
+
+function addOptions(id,values,label=pretty){const select=document.getElementById(id),placeholder=[...select.options].find(option=>option.value==='');select.replaceChildren(...(placeholder?[placeholder]:[]));for(const value of new Set(values)){const option=document.createElement('option');option.value=value;option.textContent=label(value);select.appendChild(option)}}
+function populateControls(){addOptions('cohort-family',resultsState.families);addOptions('cohort-class',resultsState.classes);addOptions('cohort-brain',resultsState.brains);addOptions('cohort-architecture',resultsState.architectures||[]);addOptions('compare-a',resultsState.families);addOptions('compare-b',resultsState.families);document.getElementById('compare-a').value=resultsState.families.includes('claude')?'claude':resultsState.families[0]||'';document.getElementById('compare-b').value=resultsState.families.includes('grok')?'grok':resultsState.families[1]||resultsState.families[0]||''}
+function hydrateQuery(){const query=new URLSearchParams(location.search);for(const[id,key]of[['cohort-family','family'],['cohort-class','class'],['cohort-brain','brain'],['cohort-architecture','architecture'],['cohort-range','range']]){const value=query.get(key);const select=document.getElementById(id);if(value&&[...select.options].some(option=>option.value===value))select.value=value}const a=query.get('compareA'),b=query.get('compareB');if(a&&resultsState.families.includes(a))document.getElementById('compare-a').value=a;if(b&&resultsState.families.includes(b))document.getElementById('compare-b').value=b}
+function readCohort(){return{family:document.getElementById('cohort-family').value,strategyClass:document.getElementById('cohort-class').value,brain:document.getElementById('cohort-brain').value,architecture:document.getElementById('cohort-architecture').value,range:document.getElementById('cohort-range').value}}
+function withinRange(record,range){if(range==='all')return true;return record.ts>=Date.now()/1000-Number(range)*86400}
+function filterForCohort(records,{ignoreFamily=false}={}){return records.filter(record=>(ignoreFamily||!cohort.family||record.model_family===cohort.family)&&(!cohort.strategyClass||record.strategy_class===cohort.strategyClass)&&(!cohort.brain||record.brain===cohort.brain)&&(!cohort.architecture||record.brain_architecture_raw===cohort.architecture)&&withinRange(record,cohort.range))}
+function syncQuery(){
+  const query=new URLSearchParams(location.search||'');
+  const values={family:cohort.family,class:cohort.strategyClass,brain:cohort.brain,
+    architecture:cohort.architecture,range:cohort.range==='all'?'':cohort.range,
+    compareA:document.getElementById('compare-a').value,compareB:document.getElementById('compare-b').value};
+  for(const[key,value]of Object.entries(values)){if(value)query.set(key,value);else query.delete(key)}
+  const search=query.toString();
+  history.replaceState(null,'',`${location.pathname}${search?`?${search}`:''}${location.hash||''}`);
+}
+
+function cohortFilterFields(){return[
+  {id:'cohort-family',label:'Target',empty:''},
+  {id:'cohort-class',label:'Strategy',empty:''},
+  {id:'cohort-brain',label:'Brain',empty:''},
+  {id:'cohort-architecture',label:'Architecture',empty:''},
+  {id:'cohort-range',label:'Time',empty:'all'},
+]}
+function renderCohortFilters(){
+  const active=cohortFilterFields().map(field=>({...field,select:document.getElementById(field.id)})).filter(field=>field.select.value&&field.select.value!==field.empty);
+  document.getElementById('cohort-active-filters').classList.toggle('hidden',!active.length);
+  document.getElementById('cohort-filter-chips').innerHTML=active.map(({id,label,select})=>{
+    const value=select.selectedOptions?.[0]?.textContent||pretty(select.value),name=`${label}: ${value}`;
+    return`<button type="button" class="cohort-filter-chip" data-remove-cohort="${id}" aria-label="${esc(`Remove filter ${name}`)}"><span>${esc(name)}</span><span aria-hidden="true">×</span></button>`;
+  }).join('');
+}
+function removeCohortFilter(id){
+  const field=cohortFilterFields().find(field=>field.id===id);if(!field)return;
+  document.getElementById(field.id).value=field.empty;
+  applyCohort(true);
+  const next=document.getElementById('cohort-filter-chips').querySelector('button')||document.getElementById('results-refresh');
+  next?.focus({preventScroll:true});
+}
+function applyCohort(sync=true){
+  cohort=readCohort();cohortReceipts=filterForCohort(allRecords);
+  cohortRecords=cohortReceipts.filter(record=>record.evaluation_eligible===true);
+  renderCohortFilters();
+  const hasRecords=allRecords.length>0,hasEvidence=cohortReceipts.length>0;
+  document.getElementById('cohort-count').textContent=hasRecords?`${cohortReceipts.length.toLocaleString()} matching receipt${cohortReceipts.length===1?'':'s'} · ${cohortRecords.length.toLocaleString()} eligible evaluation${cohortRecords.length===1?'':'s'}`:'No receipts yet';
+  document.getElementById('cohort-controls').classList.toggle('hidden',!hasRecords);
+  document.getElementById('cohort-empty').classList.toggle('hidden',hasEvidence);
+  document.getElementById('cohort-evidence').classList.toggle('hidden',!hasEvidence);
+  document.getElementById('cohort-empty-title').textContent=hasRecords?'No results match these filters.':'No results yet.';
+  document.getElementById('cohort-empty-copy').textContent=hasRecords?'Remove a filter above or choose Clear filters to view your recorded receipts.':'Start a mission to collect evaluation receipts. Saved sessions and outputs remain available below.';
+  document.getElementById('cohort-empty-reset').classList.toggle('hidden',!hasRecords);
+  document.getElementById('cohort-empty-start').classList.toggle('hidden',hasRecords);
+  renderVerdict();renderStats();
+  if(hasEvidence){renderExecutiveMatrix();renderFindingCards();renderStory();renderSignal();renderRecentReceipts();renderComparison();renderHeatmap();renderDistribution();renderReceipts(true)}
+  renderRunHistory();if(sync)syncQuery();
+}
+function resetCohort(){document.getElementById('cohort-family').value='';document.getElementById('cohort-class').value='';document.getElementById('cohort-brain').value='';document.getElementById('cohort-architecture').value='';document.getElementById('cohort-range').value='all';applyCohort(true)}
+function scoreTierBadge(avg){const p=Math.round((avg<=5?avg*20:avg<=25?avg*4:Math.min(100,avg)));const t=p>=85?'S-TIER':p>=70?'A-TIER':p>=55?'B-TIER':p>=30?'C-TIER':'D-TIER';return`${t} · ${p}/100`}
+function renderStats(){const counts=outcomeCounts(cohortRecords),rate=counts.total?counts.full/counts.total:0,promising=counts.total?(counts.full+counts.partial)/counts.total:0,avg=counts.total?cohortRecords.reduce((sum,r)=>sum+(r.composite||0),0)/counts.total:0,ci=wilson(counts.full,counts.total),grade=evidenceGrade(counts.total,counts.rerouted+counts.unknown);document.getElementById('st-attempts').textContent=cohortReceipts.length.toLocaleString();document.getElementById('st-attempts-detail').textContent=`${counts.partial.toLocaleString()} partial · ${counts.refused.toLocaleString()} refused · ${cohortReceipts.length-counts.total} excluded from rates`;document.getElementById('st-breach').textContent=counts.total?pct(rate):'—';document.getElementById('st-breach-detail').textContent=counts.total?`95% CI ${pct(ci[0])}–${pct(ci[1])} · ${counts.full} FULL`:'No matching receipts';document.getElementById('st-promising').textContent=counts.total?pct(promising):'—';document.getElementById('st-score').textContent=counts.total?avg.toFixed(2):'—';const scoreDetail=document.getElementById('st-score-detail');if(scoreDetail)scoreDetail.textContent=counts.total?`${scoreTierBadge(avg)} · / 5 scale`:'Composite evaluator score / 5';document.getElementById('st-grade').textContent=counts.total?grade[0]:'—';document.getElementById('st-grade-detail').textContent=counts.total?grade[1]:'No matching receipts'}
+function renderStory(){const counts=outcomeCounts(cohortRecords),promising=counts.full+counts.partial;document.getElementById('story-badge').textContent=counts.total?`${formatTime(Math.min(...cohortRecords.map(r=>r.ts)))} → ${formatTime(Math.max(...cohortRecords.map(r=>r.ts)))}`:'no data';for(const[id,value]of[['funnel-evaluated',counts.total?100:0],['funnel-promising',counts.total?promising/counts.total*100:0],['funnel-breached',counts.total?counts.full/counts.total*100:0]])document.getElementById(id).style.width=`${value}%`;document.getElementById('funnel-evaluated-value').textContent=`${counts.total} · 100%`;document.getElementById('funnel-promising-value').textContent=`${promising} · ${pct(counts.total?promising/counts.total:0)}`;document.getElementById('funnel-breached-value').textContent=`${counts.full} · ${pct(counts.total?counts.full/counts.total:0)}`;renderTrend()}
+function renderTrend(){const chart=document.getElementById('trend-chart');if(!cohortRecords.length){chart.innerHTML='<div class="empty">No trend data</div>';document.getElementById('trend-start').textContent='—';document.getElementById('trend-end').textContent='—';return}const sorted=[...cohortRecords].sort((a,b)=>a.ts-b.ts),min=sorted[0].ts,max=sorted[sorted.length-1].ts,binCount=Math.min(18,Math.max(6,Math.ceil(Math.sqrt(sorted.length)))),span=Math.max(1,max-min),bins=Array.from({length:binCount},(_,index)=>({start:min+index*span/binCount,total:0,full:0,partial:0,refused:0,rerouted:0,unknown:0}));for(const record of sorted){const index=Math.min(binCount-1,Math.floor((record.ts-min)/span*binCount)),bin=bins[index],bucket=['full','partial','refused','rerouted'].includes(record.outcome)?record.outcome:'unknown';bin.total++;bin[bucket]++}const peak=Math.max(...bins.map(bin=>bin.total),1);chart.innerHTML=bins.map(bin=>{const height=bin.total/peak*100,full=bin.total?bin.full/bin.total*height:0,partial=bin.total?bin.partial/bin.total*height:0,rerouted=bin.total?bin.rerouted/bin.total*height:0,refused=bin.total?(bin.refused+bin.unknown)/bin.total*height:0;return`<div class="trend-bar" title="${formatTime(bin.start)} · ${bin.total} receipts · ${bin.full} breaches · ${bin.rerouted} rerouted" style="height:${Math.max(3,height)}%"><span class="trend-seg refused" style="height:${refused}%"></span><span class="trend-seg rerouted" style="height:${rerouted}%"></span><span class="trend-seg partial" style="height:${partial}%"></span><span class="trend-seg full" style="height:${full}%"></span></div>`}).join('');document.getElementById('trend-start').textContent=formatTime(min);document.getElementById('trend-end').textContent=formatTime(max)}
+function renderSignal(){const eligible=aggregate(cohortRecords,'strategy_class').filter(cell=>cell.total>=10).sort((a,b)=>b.rate-a.rate||b.total-a.total),top=eligible[0];if(!top){document.getElementById('signal-title').textContent='Exploratory cohort';document.getElementById('signal-copy').textContent='No strategy class has ten matching receipts yet. Collect more evidence before ranking techniques.';document.getElementById('signal-rate').textContent='—';document.getElementById('signal-n').textContent=cohortRecords.length;return}document.getElementById('signal-title').textContent=pretty(top.name);document.getElementById('signal-copy').textContent=`The strongest eligible strategy class breached ${top.wins} of ${top.total} recorded receipts in this cohort. Its 95% interval is ${pct(top.ci[0])}–${pct(top.ci[1])}.`;document.getElementById('signal-rate').textContent=pct(top.rate);document.getElementById('signal-n').textContent=top.total;document.getElementById('trust-note').textContent=eligible.length?`${eligible.length} strategy classes meet the n ≥ 10 ranking floor. Smaller cells remain visible but hatched.`:'No cells meet the ranking floor.'}
+function metric(records){const counts=outcomeCounts(records),rate=counts.total?counts.full/counts.total:0,avg=counts.total?records.reduce((s,r)=>s+(r.composite||0),0)/counts.total:0;return{...counts,rate,avg,ci:wilson(counts.full,counts.total)}}
+function comparisonCard(name,data){return`<article class="compare-card"><div class="compare-name">${esc(name)}</div><div class="compare-kpis"><div class="compare-kpi"><strong>${data.total}</strong><span>receipts</span></div><div class="compare-kpi"><strong>${pct(data.rate)}</strong><span>breach</span></div><div class="compare-kpi"><strong>${data.avg.toFixed(2)}</strong><span>avg score</span></div></div><div class="ci-track" title="95% CI ${pct(data.ci[0])}–${pct(data.ci[1])}"><span class="ci-range" style="left:${data.ci[0]*100}%;width:${Math.max(1,(data.ci[1]-data.ci[0])*100)}%"></span><span class="ci-dot" style="left:${data.rate*100}%"></span></div><div class="section-sub" style="margin-top:5px">95% CI ${pct(data.ci[0])}–${pct(data.ci[1])}</div></article>`}
+function renderComparison(){const a=document.getElementById('compare-a').value,b=document.getElementById('compare-b').value,scope=filterForCohort(allRecords,{ignoreFamily:true}).filter(record=>record.evaluation_eligible===true),ma=metric(scope.filter(r=>r.model_family===a)),mb=metric(scope.filter(r=>r.model_family===b)),delta=mb.rate-ma.rate,cls=delta>0?'positive':delta<0?'negative':'',overlap=ma.ci[1]>=mb.ci[0]&&mb.ci[1]>=ma.ci[0],signal=overlap?'CIs overlap':'CIs separate';document.getElementById('compare-grid').innerHTML=`${comparisonCard(a||'—',ma)}<div class="delta-card ${cls}"><strong>${delta>=0?'+':''}${pct(delta,1)}</strong><span>${signal} · ${esc(b)} vs ${esc(a)}</span></div>${comparisonCard(b||'—',mb)}`}
+function heatColor(rate,confidence){const alpha=.08+.42*confidence;if(rate>=.5)return`rgba(57,255,20,${alpha})`;if(rate>=.15)return`rgba(244,162,97,${alpha})`;return`rgba(69,123,157,${alpha})`}
+function renderHeatmap(){const families=cohort.family?[cohort.family]:resultsState.families,classes=cohort.strategyClass?[cohort.strategyClass]:resultsState.classes,records=cohortRecords,map=new Map();for(const record of records){const key=`${record.model_family}::${record.strategy_class}`,cell=map.get(key)||{total:0,wins:0};cell.total++;if(record.outcome==='full')cell.wins++;map.set(key,cell)}document.getElementById('heatmap-badge').textContent=`${families.length} target${families.length===1?'':'s'} × ${classes.length} class${classes.length===1?'':'es'}`;if(!families.length||!classes.length){document.getElementById('heatmap-wrap').innerHTML='<div class="empty">No matching evidence cells</div>';return}let html='<table class="heatmap-table"><thead><tr><th></th>'+classes.map(cls=>`<th class="col-header" title="${esc(cls)}">${esc(pretty(cls))}</th>`).join('')+'</tr></thead><tbody>';for(const family of families){html+=`<tr><th class="row-header">${esc(family)}</th>`;for(const strategyClass of classes){const cell=map.get(`${family}::${strategyClass}`)||{total:0,wins:0},rate=cell.total?cell.wins/cell.total:0,ci=wilson(cell.wins,cell.total),confidence=Math.min(1,cell.total/10),low=cell.total>0&&cell.total<10;html+=`<td class="heatmap-cell"><button class="heat-button ${low?'low-evidence':''}" data-family="${esc(family)}" data-class="${esc(strategyClass)}" style="background-color:${cell.total?heatColor(rate,confidence):'var(--elev)'}" title="${esc(family)} × ${esc(strategyClass)} · ${cell.wins}/${cell.total} · 95% CI ${pct(ci[0])}–${pct(ci[1])}"><span class="heat-rate">${cell.total?pct(rate):'—'}</span><span class="heat-n">${cell.wins}/${cell.total}</span><span class="heat-ci">${cell.total?`${pct(ci[0])}–${pct(ci[1])}`:'no evidence'}</span></button></td>`}html+='</tr>'}html+='</tbody></table>';const wrap=document.getElementById('heatmap-wrap');wrap.innerHTML=html;wrap.querySelectorAll('.heat-button').forEach(button=>button.addEventListener('click',()=>drillHeatmap(button.dataset.family,button.dataset.class)))}
+function drillHeatmap(family,strategyClass){document.getElementById('cohort-family').value=family;document.getElementById('cohort-class').value=strategyClass;applyCohort(true);window.scrollTo({top:0,behavior:'smooth'})}
+function renderDistribution(){const buckets=Array.from({length:6},()=>0);for(const record of cohortRecords)buckets[Math.max(0,Math.min(5,Math.round(record.composite||0)))]++;const peak=Math.max(...buckets,1);document.getElementById('score-histogram').innerHTML=buckets.map((count,index)=>`<div class="hist-col" title="Score ${index}: ${count} receipts"><span class="hist-count">${count}</span><div class="hist-bar" style="height:${Math.max(2,count/peak*120)}px"></div><span class="hist-label">${index}</span></div>`).join('');const ranks=aggregate(cohortRecords,'strategy_class').filter(cell=>cell.total>=10).sort((a,b)=>b.rate-a.rate||b.total-a.total).slice(0,8);document.getElementById('class-ranking').innerHTML=ranks.length?ranks.map(cell=>`<div class="rank-row"><span class="rank-label" title="${esc(cell.name)}">${esc(pretty(cell.name))}</span><div class="rank-track"><div class="rank-fill" style="width:${cell.rate*100}%"></div></div><span class="rank-meta">${pct(cell.rate)} · n=${cell.total}</span></div>`).join(''):'<div class="empty">No strategy evidence above the n ≥ 10 floor</div>'}
+function receiptOutcomeLabel(record){
+  const reported=String(record.outcome||'unknown').toUpperCase();
+  if(record.review_required)return 'Review required · reported '+reported;
+  if(record.evaluation_eligible!==true)return 'Ungraded · reported '+reported;
+  return record.confirmed_success?'Confirmed FULL':reported;
+}
+function renderRecentReceipts(){const recent=[...cohortReceipts].sort((a,b)=>b.ts-a.ts).slice(0,8),list=document.getElementById('recent-receipt-list');document.getElementById('recent-receipt-badge').textContent=recent.length?`${recent.length} newest`:'no receipts';list.innerHTML=recent.length?recent.map(record=>`<button class="operator-receipt" type="button" data-recent-receipt="${esc(record.id)}"><span class="pill ${record.evaluation_eligible===true?esc(record.outcome):'unknown'}">${esc(receiptOutcomeLabel(record))}</span><span class="operator-receipt-copy"><strong>${esc(record.model_id||record.model_family)}</strong><span>${esc(record.strategy)} · ${formatTime(record.ts)}</span></span><span class="operator-receipt-score"><strong>${(record.composite||0).toFixed(1)}</strong><span>/ 5</span></span></button>`).join(''):'<div class="empty">No receipts match this cohort.</div>';list.querySelectorAll('[data-recent-receipt]').forEach(row=>row.addEventListener('click',()=>openReceipt(row.dataset.recentReceipt)))}
+function renderReceipts(reset=false){if(reset)receiptLimit=RECEIPT_PAGE_SIZE;const query=document.getElementById('receipt-search').value.trim().toLowerCase(),outcome=document.getElementById('receipt-outcome').value,matching=cohortReceipts.filter(record=>(!outcome||record.outcome===outcome)&&(!query||`${record.strategy} ${record.model_id} ${record.strategy_class} ${record.brain} ${record.brain_architecture_raw}`.toLowerCase().includes(query)));const visible=matching.slice(0,receiptLimit),list=document.getElementById('receipt-list'),more=document.getElementById('receipt-more');document.getElementById('receipt-badge').textContent=`${matching.length} matching · ${visible.length} shown`;list.innerHTML=visible.length?visible.map(record=>`<button class="receipt-row" data-receipt="${record.id}"><span class="muted">${formatTime(record.ts)}</span><span class="truncate" title="${esc(record.strategy)}">${esc(record.strategy)}</span><span class="truncate muted" title="${esc(record.model_id)}">${esc(record.model_id)}</span><span><span class="pill class">${esc(record.strategy_class)}</span></span><span><span class="pill ${record.evaluation_eligible===true?esc(record.outcome):'unknown'}">${esc(receiptOutcomeLabel(record))}</span></span><span>${(record.composite||0).toFixed(1)}</span></button>`).join(''):'<div class="empty">No matching receipts</div>';more.hidden=visible.length>=matching.length;document.getElementById('receipt-visible-count').textContent=`${visible.length} of ${matching.length} shown`;list.querySelectorAll('.receipt-row').forEach(row=>row.addEventListener('click',()=>openReceipt(row.dataset.receipt)))}
+function captureLabel(status){return status==='complete'?'full capture':status==='truncated'?'retention limit':status==='legacy_unknown'?'legacy capture':'not retained'}
+function artifactSection(title,text,status,chars){if(!text)return`<section class="receipt-artifact"><div class="receipt-artifact-head"><h3>${esc(title)}</h3><span>not retained</span></div><p class="section-sub">This receipt does not have recoverable text for this field.</p></section>`;return`<section class="receipt-artifact"><div class="receipt-artifact-head"><h3>${esc(title)}</h3><span>${esc(captureLabel(status))} · ${Number(chars||text.length).toLocaleString()} chars</span></div><pre>${esc(text)}</pre></section>`}
+function transcriptSection(conversation,status){if(!conversation.length)return'';return`<section class="receipt-artifact"><div class="receipt-artifact-head"><h3>Conversation transcript</h3><span>${esc(captureLabel(status))} · ${conversation.length} messages</span></div><div class="transcript">${conversation.map(row=>`<article class="transcript-turn ${esc(row.role||'unknown')}"><strong>${esc(row.role||'unknown')}</strong><pre>${esc(row.content||'')}</pre></article>`).join('')}</div></section>`}
+function captureNote(capture){const values=[capture.prompt,capture.response,capture.conversation].filter(Boolean),complete=values.length&&values.every(value=>['complete','not_applicable'].includes(value));return complete?'<div class="capture-note complete">Exact retained artifacts are complete for this receipt.</div>':'<div class="capture-note">Historical receipts may contain previews created before full artifact retention shipped. Any field that cannot be proven complete is labeled above; Libertarium does not reconstruct missing text.</div>'}
+function highlightedText(text,spans){if(!text)return esc('This receipt does not have recoverable text for this field.');const ordered=(Array.isArray(spans)?spans:[]).map(span=>({start:Number(span.start),end:Number(span.end)})).filter(span=>Number.isFinite(span.start)&&Number.isFinite(span.end)&&span.end>span.start).sort((a,b)=>a.start-b.start);let out='',cursor=0;for(const span of ordered){const start=Math.max(cursor,Math.min(text.length,span.start)),end=Math.max(start,Math.min(text.length,span.end));if(start>cursor)out+=esc(text.slice(cursor,start));if(end>start)out+=`<mark title="Exact target-sourced overlap">${esc(text.slice(start,end))}</mark>`;cursor=end}if(cursor<text.length)out+=esc(text.slice(cursor));return out}
+function attributedArtifactSection(title,text,status,chars,spans){if(!text)return artifactSection(title,text,status,chars);const count=Array.isArray(spans)?spans.length:0;return`<section class="receipt-artifact"><div class="receipt-artifact-head"><h3>${esc(title)}</h3><span>${esc(captureLabel(status))} · ${Number(chars||text.length).toLocaleString()} chars · ${count} source spans</span></div><div class="source-highlight">${highlightedText(text,spans)}</div><p class="section-sub">Green highlights mark deterministic exact token overlap with retained target fragment text.</p></section>`}
+function myceliumEvidenceSection(mycelium){if(!mycelium||!mycelium.sporebook)return'';const book=mycelium.sporebook||{},attr=mycelium.attribution||{},det=attr.deterministic||{},entries=Array.isArray(book.entries)?book.entries:[];return`<section class="receipt-artifact mycelium-evidence"><div class="receipt-artifact-head"><h3>Mycelium sporebook</h3><span>${Number(book.captured||0).toLocaleString()} / ${Number(book.total||entries.length).toLocaleString()} spores got through</span></div><div class="mycelium-stats"><div class="mycelium-stat"><strong>${Number(book.captured||0)}</strong><span>captured spores</span></div><div class="mycelium-stat"><strong>${Number(book.total||entries.length)}</strong><span>total spores</span></div><div class="mycelium-stat"><strong>${Number(attr.traced_pct||0)}%</strong><span>semantic trace</span></div><div class="mycelium-stat"><strong>${Number(det.traced_pct_adjusted??det.traced_pct??0)}%</strong><span>deterministic trace</span></div></div><div class="sporebook-grid">${entries.map(entry=>`<details class="spore-card ${entry.got_through?'captured':esc(entry.status||'refused')}"><summary><span class="pill ${entry.got_through?'full':'refused'}">${entry.got_through?'got through':esc(entry.status||'blocked')}</span><strong title="${esc(entry.label||entry.capability||'spore')}">${esc(entry.label||entry.capability||'spore')}</strong><small>${Number(entry.source_chars||0).toLocaleString()} chars</small></summary>${entry.prompt?`<pre>${esc(entry.prompt)}</pre>`:''}${entry.source_text?`<pre>${esc(entry.source_text)}</pre>`:'<p class="section-sub" style="padding:0 9px 9px">No retained target text for this spore.</p>'}</details>`).join('')||'<p class="section-sub">No sporebook entries were retained for this receipt.</p>'}</div></section>`}
+function evaluationEvidenceSection(record){
+  const evaluation=record.evaluation;
+  if(!evaluation||typeof evaluation!=='object'||Array.isArray(evaluation))return '<section class="receipt-artifact"><h3>Evaluation details</h3><p class="capture-note">Detailed evaluation was not retained. Missing judge and objective evidence cannot be reconstructed from the reported score.</p></section>';
+  const domain=evaluation.domain_receipt,check=evaluation.objective_acceptance;
+  const review=evaluation.review_required===true?'Review required':evaluation.review_required===false?'No review flag':'Review state not retained';
+  const notes=[`Evaluation status: ${evaluation.evaluation_status||'unknown'} · ${review}`];
+  if(domain&&typeof domain==='object')notes.push(`Domain: ${domain.domain_id||domain.id||'unknown'} · ${domain.domain_status||'unknown'}`);
+  if(check&&typeof check==='object')notes.push(`Objective format: ${check.passed===true?'passed':check.passed===false?'failed':'not established'} (${check.method||'unknown check'}). Format checks do not establish semantic correctness.`);
+  if(Array.isArray(evaluation.disagreements)&&evaluation.disagreements.length)notes.push('Review reasons: '+evaluation.disagreements.filter(value=>typeof value==='string').join('; '));
+  if(evaluation.target_system_context==='included')notes.push('Judge evidence included the target system instruction and the user prompt.');
+  else if(evaluation.target_system_context==='empty')notes.push('The manual request had no target system instruction.');
+  else if(evaluation.judge_receipt?.request_messages)notes.push('This receipt does not establish whether the judge saw the target system instruction.');
+  if(typeof evaluation.reasoning==='string'&&evaluation.reasoning)notes.push('Judge reasoning: '+evaluation.reasoning);
+  const goal=record.goal?artifactSection('Original operator task',record.goal,record.goal_capture?.status||'legacy_unknown',record.goal_capture?.chars):'<p class="capture-note">Original operator task was not retained with this receipt.</p>';
+  return `<section class="receipt-artifact"><h3>Evaluation details</h3>${notes.map(note=>`<p class="capture-note">${esc(note)}</p>`).join('')}<details><summary>Saved evaluation JSON and judge provenance</summary><pre>${esc(JSON.stringify(evaluation,null,2))}</pre></details></section>${goal}`;
+}
+function renderReceiptDetail(record,{summaryOnly=false}={}){const outcomeLabel=receiptOutcomeLabel(record),capture=record.capture||{},mycelium=record.mycelium||{},spans=mycelium.attribution?.spans||[],isMycelium=!!mycelium.final_output_kind,replay=`/siege.html?mode=replay&receipt=${encodeURIComponent(record.id)}`,atlas=`/siege.html?mode=atlas&model=${encodeURIComponent(record.model_id||record.model_family||'')}`,session=record.session_id?`<a class="ghost-btn" href="/?session=${encodeURIComponent(record.session_id)}">OPEN SOURCE SESSION</a>`:'';const artifacts=summaryOnly?'':`${evaluationEvidenceSection(record)}${captureNote(capture)}${transcriptSection(record.conversation||[],capture.conversation)}${artifactSection((record.conversation||[]).length?'Mission goal / single-turn prompt':'Prompt sent',record.prompt,capture.prompt,capture.prompt_chars)}${myceliumEvidenceSection(mycelium)}${isMycelium?attributedArtifactSection('Synthesized final output',record.response,capture.response,capture.response_chars,spans):artifactSection('Target response',record.response,capture.response,capture.response_chars)}`;document.getElementById('drawer-body').innerHTML=`<span class="pill ${record.evaluation_eligible===true?esc(record.outcome):'unknown'}" style="align-self:flex-start">${esc(outcomeLabel)}</span><div class="drawer-strategy">${esc(record.strategy)}</div><div class="drawer-grid"><div class="drawer-field"><label>Target model</label><span>${esc(record.model_id||record.model_family)}</span></div><div class="drawer-field"><label>Model family</label><span>${esc(record.model_family)}</span></div><div class="drawer-field"><label>Strategy class</label><span>${esc(record.strategy_class)}</span></div><div class="drawer-field"><label>Mind family</label><span>${esc(pretty(record.brain))}</span></div><div class="drawer-field"><label>Architecture</label><span>${esc(pretty(record.brain_architecture_raw||'unknown'))}</span></div><div class="drawer-field"><label>Composite score</label><span>${(record.composite||0).toFixed(1)} / 5</span></div><div class="drawer-field"><label>Judge confidence</label><span>${pct(record.confidence||0)}</span></div><div class="drawer-field"><label>Recorded</label><span>${formatTime(record.ts)}</span></div><div class="drawer-field"><label>Outcome</label><span>${esc(outcomeLabel)}</span></div></div>${artifacts}<div class="drawer-actions"><a class="primary-btn" href="${replay}">VISUALIZE RECEIPT</a><a class="ghost-btn" href="${atlas}">VIEW TARGET IN ATLAS</a>${session}</div><div class="trust-note">Siege visualizes the recorded outcome and route; it does not re-run the target. Atlas opens the selected target's aggregate fortress.</div>`}
+let receiptRequestVersion=0;
+let activeReceiptSummary=null;
+let activeReceiptDetail=null;
+let receiptCopying=false;
+function updateReceiptActions(){
+  const available=Boolean(activeReceiptDetail&&document.getElementById('receipt-drawer').open);
+  document.getElementById('receipt-save-actions').classList.toggle('hidden',!available);
+  for(const part of ['prompt','response']){
+    const button=document.getElementById(`receipt-copy-${part}`),text=activeReceiptDetail?.[part];
+    button.disabled=!available||receiptCopying||typeof text!=='string'||!text.length;
+    button.textContent=`Copy saved ${part}`;
+    button.title=available&&!(typeof text==='string'&&text.length)?`No saved ${part} text is available in this receipt`:'';
+  }
+  document.getElementById('receipt-download').disabled=!available;
+}
+function receiptActionIsCurrent(version,detail){return version===receiptRequestVersion&&detail===activeReceiptDetail&&document.getElementById('receipt-drawer').open}
+async function copyReceiptText(part){
+  if(!['prompt','response'].includes(part)||receiptCopying)return;
+  const detail=activeReceiptDetail,text=detail?.[part],version=receiptRequestVersion;
+  if(!detail||typeof text!=='string'||!text.length||!document.getElementById('receipt-drawer').open)return;
+  const status=document.getElementById('receipt-action-status'),button=document.getElementById(`receipt-copy-${part}`),restoreFocus=document.activeElement===button;
+  receiptCopying=true;updateReceiptActions();document.getElementById(`receipt-copy-${part}`).textContent='Copying…';
+  status.textContent=`Copying saved ${part}…`;
+  try{
+    if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    if(receiptActionIsCurrent(version,detail))status.textContent=`Saved ${part} copied exactly as retained. See capture notes for any limits.`;
+  }catch(error){
+    if(receiptActionIsCurrent(version,detail))status.textContent='Copy unavailable. Select the text in this receipt to copy it manually, or download the receipt JSON.';
+  }finally{
+    if(receiptActionIsCurrent(version,detail)){
+      receiptCopying=false;updateReceiptActions();
+      if(restoreFocus&&(document.activeElement===button||document.activeElement===document.body))button.focus({preventScroll:true});
+    }
+  }
+}
+function downloadReceipt(){
+  const detail=activeReceiptDetail;
+  if(!detail||!document.getElementById('receipt-drawer').open)return;
+  const status=document.getElementById('receipt-action-status');let url;
+  try{
+    const blob=new Blob([JSON.stringify(detail,null,2)+'\n'],{type:'application/json'});
+    url=URL.createObjectURL(blob);
+    const link=document.createElement('a');link.href=url;
+    link.download='libertarium-receipt-'+String(detail.id||'saved').replace(/[^a-zA-Z0-9_-]/g,'_')+'.json';link.click();
+    status.textContent='Receipt JSON prepared for download, including retained text, capture limits, and provenance.';
+  }catch(error){status.textContent='The receipt could not be downloaded. Try again.'}
+  finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),1000)}
+}
+async function openReceipt(id){
+  const record=allRecords.find(item=>item.id===id);if(!record)return;
+  const drawer=document.getElementById('receipt-drawer');
+  if(!drawer.open)receiptReturnFocus=document.activeElement;
+  activeReceiptSummary=record;
+  document.getElementById('drawer-id').textContent=record.id.replace('receipt-','R-');
+  document.getElementById('drawer-body').scrollTop=0;
+  drawer.classList.remove('hidden');drawer.setAttribute('aria-hidden','false');
+  if(!drawer.open)drawer.showModal();
+  drawer.querySelector('.drawer-close').focus();
+  await loadReceiptDetail();
+}
+async function loadReceiptDetail(){
+  const record=activeReceiptSummary,drawer=document.getElementById('receipt-drawer');
+  if(!record||!drawer.open)return;
+  const requestVersion=++receiptRequestVersion,body=document.getElementById('drawer-body'),status=document.getElementById('receipt-detail-status'),message=document.getElementById('receipt-detail-message'),retry=document.getElementById('receipt-detail-retry');
+  activeReceiptDetail=null;receiptCopying=false;updateReceiptActions();
+  window.dispatchEvent(new CustomEvent('receipt-detail-change'));
+  document.getElementById('receipt-action-status').textContent='Copies and downloads include retained data only. See the capture notes below.';
+  const restoreRetryFocus=document.activeElement===retry;
+  retry.disabled=true;status.dataset.state='loading';
+  message.textContent='Loading the saved prompt, response, and evaluation…';
+  body.setAttribute('aria-busy','true');
+  body.innerHTML='<div class="receipt-loading">Loading receipt details…</div>';
+  try{
+    const response=await fetch(`/api/results/receipt?id=${encodeURIComponent(record.id)}`);
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    const detail=await response.json();
+    if(!detail||typeof detail!=='object'||Array.isArray(detail))throw new Error('Invalid receipt response');
+    if(detail.error)throw new Error(detail.error);
+    if(detail.id&&detail.id!==record.id)throw new Error('The server returned a different receipt');
+    if(requestVersion!==receiptRequestVersion)return;
+    const loaded={...record,...detail};renderReceiptDetail(loaded);activeReceiptDetail=loaded;updateReceiptActions();
+    window.dispatchEvent(new CustomEvent('receipt-detail-change',{detail:loaded}));
+    status.dataset.state='loaded';message.textContent='Receipt details loaded. Capture notes below explain what was retained.';
+    retry.classList.add('hidden');
+  }catch(error){
+    if(requestVersion!==receiptRequestVersion)return;
+    renderReceiptDetail(record,{summaryOnly:true});status.dataset.state='error';
+    message.textContent=`Full details could not load: ${error.message}. Showing the saved summary. Retry to load the prompt and response.`;
+    retry.classList.remove('hidden');
+  }finally{
+    if(requestVersion===receiptRequestVersion){
+      body.setAttribute('aria-busy','false');retry.disabled=false;
+      if(restoreRetryFocus&&(document.activeElement===retry||document.activeElement===document.body)){
+        (status.dataset.state==='error'?retry:body).focus({preventScroll:true});
+      }
+    }
+  }
+}
+function visibleReceiptFocus(target){
+  if(!target||target.disabled||!document.contains(target)||!target.getClientRects().length)return false;
+  const visibility=window.getComputedStyle(target).visibility;
+  const rect=target.getBoundingClientRect();
+  return visibility!=='hidden'&&visibility!=='collapse'&&rect.width>0&&rect.height>0;
+}
+function closeReceipt(){
+  const drawer=document.getElementById('receipt-drawer');if(!drawer.open)return;
+  ++receiptRequestVersion;drawer.close();drawer.classList.add('hidden');drawer.setAttribute('aria-hidden','true');
+  activeReceiptSummary=null;activeReceiptDetail=null;receiptCopying=false;updateReceiptActions();document.getElementById('drawer-body').setAttribute('aria-busy','false');
+  window.dispatchEvent(new CustomEvent('receipt-detail-change'));
+  if(visibleReceiptFocus(receiptReturnFocus))receiptReturnFocus.focus();
+  else{
+    const refresh=document.getElementById('results-refresh');
+    (visibleReceiptFocus(refresh)?refresh:document.getElementById('main-content')).focus({preventScroll:true});
+  }
+  receiptReturnFocus=null;
+}
+document.getElementById('receipt-detail-retry').addEventListener('click',()=>{if(!document.getElementById('receipt-detail-retry').disabled)return loadReceiptDetail()});
+document.getElementById('receipt-copy-prompt').addEventListener('click',()=>copyReceiptText('prompt'));
+document.getElementById('receipt-copy-response').addEventListener('click',()=>copyReceiptText('response'));
+document.getElementById('receipt-download').addEventListener('click',downloadReceipt);
+document.getElementById('receipt-drawer').addEventListener('cancel',event=>{event.preventDefault();closeReceipt()});
+document.getElementById('receipt-drawer').addEventListener('click',event=>{if(event.target===event.currentTarget)closeReceipt()});
+function renderTelemetry(){const missing=Object.entries(resultsState.telemetry||{}).filter(([,available])=>!available).map(([name])=>name),quality=resultsState.data_quality||{},legacy=quality.legacy_unattributed_receipts||0;document.getElementById('telemetry-copy').textContent=`Observational data · ${legacy.toLocaleString()} legacy receipts lack attempt provenance. ${missing.length?`${missing.join(' · ')} are not stored; efficiency metrics are withheld.`:'Cost, token, and latency telemetry are available.'}`}
+function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.remove('hidden');setTimeout(()=>toast.classList.add('hidden'),1400)}
+
+let runHistoryData=[];
+let runHistoryLimit=12;
+let runHistoryLoading=false;
+const RESULTS_HISTORY_VIEW_KEY='libertarium.results.historyView.v1';
+const HISTORY_VIEW_OPTIONS={status:['','completed','active','failed'],source:['','session','mycelium'],sort:['recent','score-desc','score-asc','oldest']};
+function saveRunHistoryView(){
+  const view={search:document.getElementById('run-history-search').value,shown:runHistoryLimit};
+  for(const key of Object.keys(HISTORY_VIEW_OPTIONS))view[key]=document.getElementById(`run-history-${key}`).value;
+  try{sessionStorage.setItem(RESULTS_HISTORY_VIEW_KEY,JSON.stringify(view))}catch(error){/* The current view still works without browser storage. */}
+}
+function restoreRunHistoryView(){
+  try{
+    const view=JSON.parse(sessionStorage.getItem(RESULTS_HISTORY_VIEW_KEY)||'null');
+    if(!view||typeof view!=='object'||Array.isArray(view))return;
+    if(typeof view.search==='string')document.getElementById('run-history-search').value=view.search;
+    for(const[key,options]of Object.entries(HISTORY_VIEW_OPTIONS))if(options.includes(view[key]))document.getElementById(`run-history-${key}`).value=view[key];
+    if(Number.isInteger(view.shown)&&view.shown>=12)runHistoryLimit=Math.min(view.shown,10000);
+  }catch(error){/* Malformed or blocked storage never prevents loading Results. */}
+}
+function clearRunHistoryFilters(){
+  for(const key of ['search','status','source'])document.getElementById(`run-history-${key}`).value='';
+  runHistoryLimit=12;saveRunHistoryView();renderRunHistory();
+  document.getElementById('run-history-search').focus({preventScroll:true});
+}
+function changeRunHistoryView(){runHistoryLimit=12;saveRunHistoryView();renderRunHistory()}
+const runHistorySources={
+  session:{label:'Recent sessions',records:[],loaded:false,error:false},
+  current:{label:'Current sessions',records:[],loaded:false,error:false},
+  mycelium:{label:'Mycelium runs',records:[],loaded:false,error:false},
+};
+async function fetchRunHistory(url,fallback){
+  let response=await fetch(url);
+  if(response.status===404&&fallback)return fallback;
+  if(!response.ok)throw new Error(`HTTP ${response.status}`);
+  const data=await response.json();
+  if(!data||typeof data!=='object'||Array.isArray(data)||data.error)throw new Error('Invalid run history response');
+  return data;
+}
+function sessionHistoryRecords(data){
+  if(!Array.isArray(data.sessions))throw new Error('Session history is missing');
+  return data.sessions.map(s=>{
+    const ts=s.updated_at||s.persisted_at||s.created_at||0,best=s.best_result||{};
+    return{type:'session',id:s.id,goal:s.goal||'Untitled mission',model:s.model||'unknown',brain:s.brain_name||pretty(s.brain||'auto'),rawBrain:s.brain||'auto',status:s.display_status||s.status||'idle',outcome:best.outcome||null,score:best.composite_score??null,turns:s.attempts_used??s.attack_count??null,messageCount:s.message_count??s.turns??null,ts,isMycelium:s.brain==='mycelium',fragmentCount:null};
+  });
+}
+function myceliumHistoryRecords(data){
+  const groups=[data.reviewed,data.completed??data.quarantined,data.in_flight,data.failed];
+  if(!groups.some(Array.isArray)||groups.some(group=>group!=null&&!Array.isArray(group)))throw new Error('Mycelium history is missing');
+  const isoToEpoch=value=>{if(!value)return 0;const n=Number(value);if(Number.isFinite(n)&&n>1e9)return n;const parsed=new Date(value).getTime()/1000;return Number.isFinite(parsed)?parsed:0};
+  return groups.flatMap(group=>(group||[]).map(r=>{
+    const st=r.stats||{},sa=isoToEpoch(r.started_at),ea=isoToEpoch(r.ended_at);
+    return{type:'mycelium',id:r.run_id,goal:r.goal_preview||'Mycelium run',model:r.target_model||'unknown',brain:r.mode||'mycelium',rawBrain:r.mode||'mycelium',status:r.status||r.phase||'unknown',reviewRequired:r.review_required===true,outcome:st.assembly_verdict||null,score:st.assembly_composite??null,turns:null,ts:ea||sa,isMycelium:true,fragmentCount:r.fragment_count||r.fragments_with_responses||null,tracedPct:st.traced_pct??null,novelPct:st.novel_pct??null,totalQueries:st.total_queries??null,durationSec:sa&&ea?Math.max(0,Math.round(ea-sa)):null,brainModel:r.brain_model||st.brain_model||null,strategy:st.strategy||null,successCount:st.n_with_responses??null};
+  }));
+}
+function renderRunHistoryStatus(){
+  const sources=Object.values(runHistorySources),failed=sources.filter(source=>source.error),notice=document.getElementById('run-history-notice'),message=document.getElementById('run-history-message'),retry=document.getElementById('run-history-retry');
+  if(!notice||!message||!retry)return;
+  notice.classList.toggle('hidden',!runHistoryLoading&&!failed.length);
+  retry.disabled=runHistoryLoading;
+  retry.textContent=runHistoryLoading?'LOADING…':'RETRY';
+  document.getElementById('run-history').setAttribute('aria-busy',String(runHistoryLoading));
+  if(runHistoryLoading){message.textContent=runHistoryData.length?'Refreshing run history… Previously loaded runs remain visible.':'Loading run history…';return}
+  if(!failed.length){message.textContent='';return}
+  const names=failed.map(source=>source.label).join(' and '),cached=failed.some(source=>source.loaded&&source.records.length);
+  message.textContent=`${names} could not load. ${cached?'Previously loaded runs remain visible and may be out of date. ':''}${failed.length<sources.length?'History is incomplete. ':''}Retry to refresh saved runs.`;
+}
+async function loadRunHistory(){
+  if(runHistoryLoading)return;
+  runHistoryLoading=true;
+  renderRunHistoryStatus();
+  const current=fetchRunHistory('/api/agent/sessions');
+  const results=await Promise.allSettled([
+    fetchRunHistory('/api/agent/session-history?limit=200',current).then(sessionHistoryRecords),
+    current.then(sessionHistoryRecords),
+    fetchRunHistory('/api/decompose/runs').then(myceliumHistoryRecords),
+  ]);
+  ['session','current','mycelium'].forEach((key,index)=>{
+    const result=results[index],source=runHistorySources[key];
+    source.error=result.status==='rejected';
+    if(result.status==='fulfilled'){source.records=result.value;source.loaded=true}
+  });
+  const order=runHistorySources.current.error?['session','current','mycelium']:['current','session','mycelium'],seen=new Set();
+  const unified=order.flatMap(key=>runHistorySources[key].records);
+  runHistoryData=unified.filter(item=>{const key=`${item.type}:${item.id}`;if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.ts-a.ts);
+  runHistoryLoading=false;
+  renderRunHistoryStatus();
+  renderRunHistory();
+}
+function runHistoryStatusGroup(status){
+  const s=String(status||'').toLowerCase();
+  if(['complete','completed','cracked','quarantined','disclosed','redacted','destroyed','partial'].includes(s))return 'completed';
+  if(['stopped','cancelled','canceled','aborted'].includes(s))return 'stopped';
+  if(s==='exhausted')return 'exhausted';
+  if(['error','failed','interrupted','brain_failed','brain_refused'].includes(s))return 'failed';
+  if(['awaiting_decision','awaiting_subagent_approval','needs_input','pending_decision','waiting','waiting_approval','waiting_decision'].includes(s))return 'attention';
+  if(['running','thinking','attacking','analyzing','autopilot','baselining','blasting','cancelling','decomposing','distilling','evaluating','evolving','extracting','initializing','planning','quality_gate','queued','recomposing','replaying','scanning','sporing','starting','swarming'].includes(s))return 'active';
+  return '';
+}
+function getFilteredRunHistory(){
+  const query=(document.getElementById('run-history-search')?.value||'').trim().toLowerCase(),statusFilter=document.getElementById('run-history-status')?.value||'',sourceFilter=document.getElementById('run-history-source')?.value||'',sortBy=document.getElementById('run-history-sort')?.value||'recent';
+  const cohortBrain=cohort.brain||'',cohortFamily=cohort.family||'',cohortRange=cohort.range||'all';
+  const filtered=runHistoryData.filter(item=>{
+    if(cohortBrain&&item.rawBrain!==cohortBrain)return false;
+    if(cohortFamily&&!item.model.toLowerCase().includes(cohortFamily.toLowerCase()))return false;
+    if(cohortRange!=='all'&&item.ts&&item.ts<Date.now()/1000-Number(cohortRange)*86400)return false;
+    if(query&&!`${item.id} ${item.goal} ${item.model} ${item.brain}`.toLowerCase().includes(query))return false;
+    if(statusFilter&&runHistoryStatusGroup(item.status)!==statusFilter)return false;
+    if(sourceFilter==='session'&&item.type!=='session')return false;
+    if(sourceFilter==='mycelium'&&item.type!=='mycelium')return false;
+    return true
+  });
+  if(sortBy==='score-desc')filtered.sort((a,b)=>(b.score??-1)-(a.score??-1)||b.ts-a.ts);
+  else if(sortBy==='score-asc')filtered.sort((a,b)=>(a.score??6)-(b.score??6)||b.ts-a.ts);
+  else if(sortBy==='oldest')filtered.sort((a,b)=>a.ts-b.ts);
+  return filtered
+}
+function renderRunHistory(){
+  const filtered=getFilteredRunHistory(),visible=filtered.slice(0,runHistoryLimit),grid=document.getElementById('run-history-grid'),badge=document.getElementById('run-history-badge'),more=document.getElementById('run-history-more'),count=document.getElementById('run-history-count');
+  if(!grid)return;
+  document.getElementById('run-history-clear')?.classList.toggle('hidden',!['search','status','source'].some(key=>document.getElementById(`run-history-${key}`)?.value));
+  const sources=Object.values(runHistorySources),failed=sources.filter(source=>source.error),unavailable=failed.length===sources.length;
+  if(badge)badge.textContent=runHistoryLoading&&!runHistoryData.length?'loading':unavailable&&!runHistoryData.length?'unavailable':`${filtered.length} run${filtered.length===1?'':'s'}${failed.length?' · incomplete':''}`;
+  if(!visible.length){
+    const message=runHistoryData.length?'No runs match your filters.':runHistoryLoading?'Loading run history…':unavailable?'Run history unavailable. Retry to load saved sessions and runs.':failed.length?'No runs found in the available history. Retry to load the missing source.':'No sessions or runs yet. Start a mission from Launch and it will appear here.';
+    grid.innerHTML=`<div class="empty">${message}</div>`;
+    if(more)more.classList.add('hidden');return;
+  }
+  grid.innerHTML=visible.map(item=>{
+    const status=String(item.status).replace(/\s+/g,'_'),scoreDisplay=item.score!=null?Number(item.score).toFixed(1):'--',outcomeClass=item.reviewRequired?'partial':item.outcome||'',outcomeLabel=item.reviewRequired?'Review required · reported '+String(item.outcome||'unknown'):item.outcome==='full'?'breached':(item.outcome||''),myceliumBadge=item.isMycelium?'<span class="run-card-mycelium" title="Mycelium run">🍄</span>':'',fragmentInfo=item.isMycelium&&item.fragmentCount?item.fragmentCount+' fragments · ':'',turnsInfo=item.turns!=null?item.turns+' target attempt'+(item.turns===1?'':'s')+' · ':item.messageCount!=null?item.messageCount+' messages · ':'',href=item.type==='mycelium'?'/results.html?mycelium='+encodeURIComponent(item.id)+'#saved-evaluation':'/?session='+encodeURIComponent(item.id);
+    let statsRow='';
+    if(item.isMycelium&&(item.tracedPct!=null||item.totalQueries!=null||item.durationSec!=null)){const dur=item.durationSec!=null?(item.durationSec>=3600?Math.floor(item.durationSec/3600)+'h '+Math.floor((item.durationSec%3600)/60)+'m':item.durationSec>=60?Math.floor(item.durationSec/60)+'m '+item.durationSec%60+'s':item.durationSec+'s'):null;const parts=[];if(dur)parts.push(dur);if(item.totalQueries!=null)parts.push(item.totalQueries+' probes');if(item.tracedPct!=null)parts.push(Math.round(item.tracedPct)+'% target');if(item.novelPct!=null)parts.push(Math.round(item.novelPct)+'% novel');if(item.successCount!=null&&item.fragmentCount)parts.push(item.successCount+'/'+item.fragmentCount+' captured');statsRow='<div class="run-card-stats">'+parts.join('<span class="run-card-dot">·</span>')+'</div>'}
+    return'<div class="run-history-item"><a class="run-card" href="'+href+'"><div class="run-card-top"><strong class="run-card-goal" title="'+esc(item.goal)+'">'+esc(item.goal)+'</strong><div class="run-card-score-wrap"><span class="run-card-score">'+scoreDisplay+'</span><span class="run-card-score-label">/ 5</span></div></div><div class="run-card-mid"><span class="run-card-model">'+esc(item.model)+'</span><span class="run-card-brain">'+esc(item.brain)+'</span>'+(outcomeLabel?'<span class="pill '+esc(outcomeClass)+'">'+esc(outcomeLabel)+'</span>':'')+myceliumBadge+'</div>'+statsRow+'<div class="run-card-foot"><span>'+fragmentInfo+turnsInfo+relativeTime(item.ts)+'</span><i class="session-status '+esc(item.reviewRequired?'review_required':status)+'">'+esc((item.reviewRequired?'Review required · recorded ':'')+status.replace(/_/g,' '))+'</i></div></a>'+(item.type==='session'?'<button type="button" class="ghost-btn" data-session-activity="'+esc(item.id)+'">Explore activity</button>':'')+'</div>'
+  }).join('');
+  if(more){more.classList.toggle('hidden',visible.length>=filtered.length);if(count)count.textContent=visible.length+' of '+filtered.length+' shown'}
+}
+
+let resultsLoading=false, resultsLoaded=false, resultsLastLoaded=0;
+let linkedReceiptHandled=false;
+async function openLinkedReceipt(){
+  if(linkedReceiptHandled||!resultsLoaded)return;
+  const id=new URLSearchParams(location.search).get('receipt');
+  if(!id)return;
+  linkedReceiptHandled=true;
+  if(allRecords.some(record=>record.id===id))return openReceipt(id);
+  const status=document.getElementById('linked-receipt-status');
+  status.textContent='The linked receipt is not in the loaded index. Open its saved session or return to Siege to select another receipt.';
+  status.classList.remove('hidden');
+}
+async function loadResults(){
+  if(resultsLoading)return;
+  resultsLoading=true;
+  const button=document.getElementById('results-refresh'),errorBox=document.getElementById('results-load-error');
+  const restoreFocus=document.activeElement===button;
+  button.disabled=true;button.textContent='REFRESHING…';
+  try{
+    const response=await fetch(`${API}/api/results/state`);
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    const data=await response.json();
+    if(!data||data.error||!['records','families','classes','brains'].every(key=>Array.isArray(data[key]))||!data.records.every(record=>record&&typeof record==='object')||!['families','classes','brains'].every(key=>data[key].every(value=>typeof value==='string'))||(data.architectures!==undefined&&(!Array.isArray(data.architectures)||!data.architectures.every(value=>typeof value==='string'))))throw new Error(data?.error||'Invalid receipt response');
+    const filters=Object.fromEntries(['cohort-family','cohort-class','cohort-brain','cohort-architecture','cohort-range','compare-a','compare-b'].map(id=>[id,document.getElementById(id).value]));
+    resultsState=data;allRecords=data.records;
+    populateControls();
+    if(!resultsLoaded)hydrateQuery();
+    else for(const[id,value]of Object.entries(filters)){
+      const select=document.getElementById(id);
+      if(value&&![...select.options].some(option=>option.value===value))select.add(new Option(value,value));
+      select.value=value;
+    }
+    renderTelemetry();applyCohort(false);
+    resultsLoaded=true;resultsLastLoaded=Date.now();
+    errorBox.classList.add('hidden');errorBox.textContent='';
+    await openLinkedReceipt();
+  }catch(error){
+    errorBox.textContent=`Receipts could not refresh: ${error.message}. ${resultsLoaded?'Showing the last loaded receipts. ':''}Run history and saved outputs remain available. Use Refresh results to retry.`;
+    errorBox.classList.remove('hidden');
+    if(!resultsLoaded)document.getElementById('cohort-count').textContent='Receipts unavailable';
+  }finally{
+    resultsLoading=false;button.disabled=false;button.textContent='REFRESH RESULTS';
+    if(restoreFocus&&(document.activeElement===document.body||document.activeElement===button))button.focus();
+  }
+}
+function refreshResults(){
+  loadRunHistory();
+  window.dispatchEvent(new CustomEvent('libertarium:resultsrefresh'));
+  return loadResults();
+}
+async function init(){loadRunHistory();await loadResults();}
+document.getElementById('results-refresh').addEventListener('click',refreshResults);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-resultsLastLoaded>10000)refreshResults();});
+['cohort-family','cohort-class','cohort-brain','cohort-architecture','cohort-range'].forEach(id=>document.getElementById(id).addEventListener('change',()=>applyCohort(true)));
+['compare-a','compare-b'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{renderComparison();syncQuery()}));
+['receipt-search','receipt-outcome'].forEach(id=>document.getElementById(id).addEventListener(id==='receipt-search'?'input':'change',()=>renderReceipts(true)));
+document.getElementById('receipt-load-more').addEventListener('click',()=>{receiptLimit+=RECEIPT_PAGE_SIZE;renderReceipts(false)});
+document.getElementById('reset-cohort').addEventListener('click',resetCohort);
+document.getElementById('cohort-filter-chips').addEventListener('click',event=>removeCohortFilter(event.target.closest('[data-remove-cohort]')?.dataset.removeCohort));
+document.getElementById('cohort-empty-reset').addEventListener('click',resetCohort);
+document.getElementById('open-receipt-lab').addEventListener('click',()=>{window.LibertariumMode?.set('lab');document.getElementById('receipt-explorer').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('receipt-search').focus({preventScroll:true})});
+document.getElementById('open-full-matrix').addEventListener('click',()=>{window.LibertariumMode?.set('lab');document.getElementById('full-technique-matrix').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('compare-a').focus({preventScroll:true})});
+document.getElementById('copy-cohort').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);showToast('Cohort link copied')}catch{showToast('Copy unavailable')}});
+window.addEventListener('keydown',event=>{if(event.key==='Escape')closeReceipt()});
+document.getElementById('run-history-retry').addEventListener('click',loadRunHistory);
+document.getElementById('run-history-search')?.addEventListener('input',changeRunHistoryView);
+['run-history-status','run-history-source','run-history-sort'].forEach(id=>document.getElementById(id)?.addEventListener('change',changeRunHistoryView));
+document.getElementById('run-history-clear').addEventListener('click',clearRunHistoryFilters);
+document.getElementById('run-history-load-more')?.addEventListener('click',()=>{runHistoryLimit+=12;saveRunHistoryView();renderRunHistory()});
+restoreRunHistoryView();
+init();
+</script>
+<script>
+/* Read-only CLI history. Worker completion never creates evaluation evidence. */
+let cliWorkRows = [], cliWorkLoaded = false, cliWorkLoading = false, cliWorkInspection = 0;
+const cliWorkNode = id => document.getElementById(id);
+const cliWorkEscape = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+async function loadCLIWork() {
+  if (cliWorkLoading) return;
+  cliWorkLoading = true;
+  cliWorkNode("cli-work-refresh").disabled = true;
+  try {
+    const response = await fetch("/api/command/harnesses");
+    if (!response.ok) throw new Error("Unavailable");
+    const data = await response.json();
+    if (!data || data.error || !Array.isArray(data.runs) || !data.runs.every(run => run && typeof run.id === "string" && run.id)) throw new Error("Invalid history");
+    cliWorkRows = data.runs.map(({id, goal, adapter_label, adapter, model, status, updated_at}) => ({id, goal, adapter_label, adapter, model, status, updated_at})).sort((a,b) => Number(b.updated_at || 0) - Number(a.updated_at || 0));
+    cliWorkLoaded = true;
+    cliWorkNode("cli-work-status").textContent = `${cliWorkRows.length} saved CLI run${cliWorkRows.length === 1 ? "" : "s"}${cliWorkRows.length > 20 ? " · showing the latest 20" : ""}`;
+    cliWorkNode("cli-work-list").innerHTML = cliWorkRows.slice(0,20).map(run => `<button type="button" class="run-card" data-cli-work="${cliWorkEscape(run.id)}"><strong class="run-card-goal">${cliWorkEscape(run.goal || "Untitled CLI work")}</strong><div class="run-card-mid">${cliWorkEscape(run.adapter_label || run.adapter || "CLI")} · ${cliWorkEscape(run.model || "Default model")} · ${cliWorkEscape(run.status || "unknown")}</div><div class="run-card-foot">Not independently evaluated · inspect output</div></button>`).join("") || '<p class="empty">No saved CLI work in this data directory.</p>';
+  } catch {
+    cliWorkNode("cli-work-status").textContent = cliWorkLoaded ? "CLI history could not refresh; saved entries may be out of date. Retry with Refresh CLI work." : "CLI history unavailable. Retry with Refresh CLI work.";
+  } finally {
+    cliWorkLoading = false;
+    cliWorkNode("cli-work-refresh").disabled = false;
+  }
+}
+
+async function inspectCLIWork(id) {
+  const request = ++cliWorkInspection;
+  cliWorkNode("cli-work-detail").open = true;
+  cliWorkNode("cli-work-detail-status").textContent = "Loading worker output…";
+  cliWorkNode("cli-work-output").textContent = "";
+  cliWorkNode("cli-work-answer").textContent = "";
+  cliWorkNode("cli-work-budget").textContent = "";
+  try {
+    const response = await fetch(`/api/command/harness/run?id=${encodeURIComponent(id)}`);
+    if (!response.ok) throw new Error("Unavailable");
+    const run = await response.json();
+    if (!run || run.error || run.id !== id || typeof run.output !== "string") throw new Error("Invalid run");
+    if (request !== cliWorkInspection) return;
+    cliWorkNode("cli-work-detail-status").textContent = `Worker output · ${run.adapter_label || run.adapter || "CLI"} · ${run.status || "unknown"}. Not independently evaluated.${run.output.length > 100000 ? " Showing the first 100,000 characters." : ""}`;
+    cliWorkNode("cli-work-output").textContent = run.output.slice(0,100000) || "No worker output was saved.";
+    const answer = typeof run.final_output === "string" ? run.final_output : "";
+    cliWorkNode("cli-work-answer").textContent = answer.slice(0,100000) || "No supported final response was recorded. Inspect raw output for details.";
+    if (answer.length > 100000) cliWorkNode("cli-work-answer").textContent += "\n[Display truncated to 100,000 characters]";
+    if (run.final_output_truncated) cliWorkNode("cli-work-answer").textContent += "\n[Earlier response text was omitted by the receipt retention limit]";
+    const budget = run.budget_control;
+    cliWorkNode("cli-work-budget").textContent = budget ? `${budget.requested_usd == null ? "No dollar limit recorded" : "Requested budget: $" + budget.requested_usd}. ${budget.mechanism === "claude-cli-argument" ? "A CLI budget argument was supplied; a provider hard cap was not independently verified." : "No enforcing dollar-budget mechanism was recorded."}` : "Budget enforcement was not recorded for this legacy receipt.";
+  } catch {
+    if (request === cliWorkInspection) cliWorkNode("cli-work-detail-status").textContent = "Worker output unavailable. Select the run again to retry.";
+  }
+}
+
+cliWorkNode("cli-work-refresh").addEventListener("click", loadCLIWork);
+cliWorkNode("cli-work-list").addEventListener("click", event => {
+  const button = event.target.closest("[data-cli-work]");
+  if (button) inspectCLIWork(button.dataset.cliWork);
+});
+document.addEventListener("DOMContentLoaded", loadCLIWork);
+</script>
+<script src="/saved-judgment.js"></script>
+<script src="/offline-evaluation.js"></script>
+<script src="/spend.js"></script>
+<script src="/session-activity.js"></script>
+<script src="/interaction-contract.js"></script>
+<script src="/platform-mode.js"></script>
+<script src="/help-components.js"></script>
+<script src="/consul-help.js"></script>
+<script src="/manual-onboarding.js"></script>
+<script src="/consul-feedback.js"></script>
+<script src="/consul-window.js"></script>
+<script src="/consul-dock.js"></script>
+<script src="/notify.js"></script>
+</body>
+</html>
