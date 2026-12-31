@@ -942,7 +942,7 @@ textarea::placeholder { color: var(--text-3); }
 
 .notification-button { position: relative; font-size: 16px; }
 .notification-button.has-unread { color: var(--green); border-color: rgba(82,242,163,.36); }
-.notification-button b { position: absolute; top: -5px; right: -6px; min-width: 17px; height: 17px; display: grid; place-items: center; padding: 0 4px; color: #00160c; background: var(--green); border: 2px solid var(--bg); border-radius: 999px; font: 7px var(--mono); }
+.notification-button b { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; display: grid; place-items: center; padding: 0 4px; color: #00160c; background: var(--green); border: 2px solid var(--bg); border-radius: 999px; font: 700 8px/1 var(--mono); }
 .notification-button b[hidden] { display: none; }
 .notification-dialog, .receipt-dialog { width: min(760px, calc((100vw - 24px) / 1.1)); max-width: none; max-height: min(820px, calc((100dvh - 24px) / 1.1)); padding: 0; overflow: hidden; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 24px 90px rgba(0,0,0,.72); }
 .receipt-dialog { width: min(920px, calc((100vw - 24px) / 1.1)); }
@@ -1982,11 +1982,23 @@ body.launch-home .mission-preset-option {
 body.launch-home .mission-category-option {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 7px 9px;
+  text-align: left;
+  letter-spacing: .03em;
+  line-height: 1.2;
   border-top: 2px solid var(--category-color, #00ff88);
 }
 
+body.launch-home .mission-category-option > span:last-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 body.launch-home .mission-category-icon {
+  flex-shrink: 0;
   color: var(--category-color, #00ff88);
   font-size: 12px;
   line-height: 1;
@@ -2585,17 +2597,17 @@ body.launch-home .browser-tile {
 .mission-follow-live { grid-column:1/-1; justify-self:start; margin:4px 12px 10px; }
 .mission-follow-live[hidden] { display:none; }
 [data-experience-mode="operator"] body.launch-home .mission-target-card strong { font-size:12px; }
-[data-experience-mode="operator"] body.launch-home .mission-target-card small { color:#a6aac3; font-size:9px; letter-spacing:.025em; }
+[data-experience-mode="operator"] body.launch-home .mission-target-card small { color:#a6aac3; font-size:9px; letter-spacing:.025em; padding-right:16px; }
 [data-experience-mode="operator"] body.launch-home .mission-launch-button { font-size:13px; }
 [data-experience-mode="operator"] body.launch-home .mission-targets-label { color:#a6aac3; font-size:9px; }
 
 /* Advanced keeps dense choices readable and the task within easy reach. */
 body.launch-home .mission-target-card strong { font-size:12px; }
-body.launch-home .mission-target-card small { color:#a6aac3; font-size:9px; letter-spacing:.025em; }
+body.launch-home .mission-target-card small { color:#a6aac3; font-size:9px; letter-spacing:.025em; padding-right:16px; }
 [data-experience-mode="lab"] body.launch-home .mission-target-grid { max-height:176px; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding:6px; scroll-padding:6px; }
 [data-experience-mode="lab"] body.launch-home .mission-advanced-config { gap:14px 20px; padding:16px; margin:0 8px 12px; border:1px solid var(--border); border-radius:8px; background:rgba(255,255,255,.018); }
 body.launch-home .brain-runtime-picker { flex-wrap:wrap; color:#a6aac3; font-size:10px; letter-spacing:.025em; }
-body.launch-home .brain-runtime-picker select, body.launch-home .brain-runtime-picker input[type="search"] { min-height:34px; max-width:100%; font-size:11px; }
+body.launch-home .brain-runtime-picker select, body.launch-home .brain-runtime-picker input[type="search"] { height:auto; min-height:0; padding:7px 10px; line-height:1.25; max-width:100%; font-size:11px; }
 body.launch-home .mind-brain-default, body.launch-home .attack-brain-route-summary { font-size:10px; line-height:1.5; }
 body.launch-home .attack-brain-route-summary { color:#a6aac3; }
 body.launch-home .tactic-chip { min-height:32px; font-size:10px; }

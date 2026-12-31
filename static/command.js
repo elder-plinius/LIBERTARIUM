@@ -4324,7 +4324,7 @@ function bindEvents() {
     const btn = event.target.closest("[data-brain]");
     if (btn) setLaunchBrain(btn.dataset.brain);
   });
-  // Hover-dwell (~1.4s) over a mind → pop the explainer card; track the hovered id so
+  // Hover-dwell (~0.85s) over a mind → pop the explainer card; track the hovered id so
   // moving within a button doesn't restart the timer.
   brainHost?.addEventListener("mouseover", (event) => {
     const btn = event.target.closest("[data-brain]");
@@ -4333,7 +4333,7 @@ function bindEvents() {
     hoveredMind = id;
     clearTimeout(mindHoverTimer);
     hideMindExplainer();
-    if (id) mindHoverTimer = window.setTimeout(() => showMindExplainer(id, btn), 1400);
+    if (id) mindHoverTimer = window.setTimeout(() => showMindExplainer(id, btn), 850);
   });
   brainHost?.addEventListener("mouseleave", () => {
     hoveredMind = null; clearTimeout(mindHoverTimer); hideMindExplainer();
