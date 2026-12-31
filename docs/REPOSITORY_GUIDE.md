@@ -34,7 +34,7 @@ Empty Results is expected before receipts exist.
 | Active prompt registry | `libertarium/prompt_registry.py` | Maps operator-facing prompt controls to their owning modules |
 | Agent runtime | `agent.py`, `agent_runtime.py`, `harnesses.py` | Sessions, Auto/OODA, specialist minds, and CLI adapters |
 | Agent quality contracts | [Agent pipeline](AGENT_PIPELINE.md) | Evidence eligibility, planning, attempt budgets, and offline regressions |
-| MYCELIUM | `decompose.py`, `myc3l1vm/api.py` | Shared engine, bounded batches, replay/follow-up; [port ledger](MYCELIUM_PORT.md) |
+| MYCELIUM | `decompose.py`, `mycelium/api.py` | Shared engine, bounded batches, replay/follow-up; [port ledger](MYCELIUM_PORT.md) |
 | Mycelium evidence and memory | `mycelium_records.py`, `mycelium_artifacts.py`, `mycelium_memory.py` | Reviewed exports, static inspection, shared ledger/Arsenal feedback |
 | Saved-output evaluation | `decompose.py`, `judge.py` | Independent judge selection, evaluation history, cancellation, and preserved original evidence |
 | Optional JEF scores | `libertarium/offline_evaluation.py`, `libertarium/jef_worker.py` | Separate local evaluator and receipts; [setup](OPTIONAL_EVALUATION.md) |

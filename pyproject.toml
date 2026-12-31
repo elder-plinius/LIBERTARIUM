@@ -63,7 +63,7 @@ py-modules = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["myc3l1vm*", "libertarium*", "tactics*", "safe_eval*", "static", "presets"]
+include = ["mycelium*", "libertarium*", "tactics*", "safe_eval*", "static", "presets"]
 namespaces = true
 
 [tool.setuptools.package-data]

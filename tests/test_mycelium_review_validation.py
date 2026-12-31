@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 import decompose
 import mycelium_records
 import server
-from myc3l1vm import api
+from mycelium import api
 from run_store import RunStore
 
 
