@@ -1,0 +1,859 @@
+/* Global UI scale — everything ~10% larger for readability (the small labels
+   were genuinely too small). Applied on the shared stylesheet so every page
+   scales identically. */
+html { zoom: 1.1; }
+
+.consul-window.consul-window { transition: border-color .16s ease, box-shadow .16s ease; }
+.consul-window.open { box-sizing: border-box; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.consul-window.open .consul-window-bar { display: flex; }
+.consul-window.open .shared-consul-toggle,
+.consul-window.open .console-bar-main { flex: 1; }
+.consul-window-sized.open .consul-window-panel { height: auto; overflow: auto; padding-bottom: 24px; }
+.consul-window-panel > :not(.shared-consul-messages):not(.orchestrator-messages) { flex-shrink: 0; }
+.consul-window .consul-window-move,
+.consul-window .consul-window-resize,
+.consul-window-controls button {
+  box-sizing: border-box; min-width: 26px; min-height: 26px; padding: 3px 6px;
+  color: var(--platform-mode-text, #e0e0f0); background: var(--platform-mode-surface, #0a0a1a);
+  border: 1px solid var(--platform-mode-border, #1e1e3a); border-radius: 5px;
+  font: 11px var(--mono, monospace); cursor: pointer;
+}
+.consul-window .consul-window-move { flex: none; cursor: move; touch-action: none; }
+.consul-window .consul-window-resize { position: absolute; right: 1px; bottom: 1px; z-index: 2; cursor: nwse-resize; touch-action: none; }
+.consul-window-dragging { user-select: none; }
+.consul-window-controls {
+  position: absolute; z-index: 3; top: 48px; left: 6px; right: 6px;
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 8px;
+  max-height: calc(100% - 60px); overflow: auto;
+  background: var(--platform-mode-surface, #0a0a1a); border: 1px solid var(--platform-mode-border, #1e1e3a); border-radius: 6px;
+}
+.consul-window-controls button:disabled { opacity: .4; cursor: default; }
+.consul-window-controls[hidden],
+.consul-window:not(.open) .consul-window-move,
+.consul-window:not(.open) .consul-window-resize,
+.consul-window:not(.open) .consul-window-controls { display: none; }
+.consul-window-compact .console-chip-row,
+.consul-window-compact .shared-consul-chip,
+.consul-window-compact #console-status-line,
+.consul-window-compact #shared-consul-status { display: none; }
+.consul-window-status { flex-basis: 100%; margin: 0; font-size: 11px; }
+.consul-window-status:empty { display: none; }
+.consul-window-move:focus-visible,
+.consul-window-resize:focus-visible,
+.consul-window-controls button:focus-visible { outline: 2px solid #00ff88; outline-offset: 1px; }
+
+:root {
+  --platform-mode-accent: var(--green, var(--accent, #00ff88));
+  --platform-mode-bg: var(--bg, #050510);
+  --platform-mode-surface: var(--bg2, var(--surf, #0a0a1a));
+  --platform-mode-border: var(--border, #1e1e3a);
+  --platform-mode-muted: var(--text3, var(--text-tertiary, var(--t3, #666684)));
+  --platform-mode-text: var(--text, var(--text-primary, var(--t1, #e0e0f0)));
+}
+
+[data-experience-mode="operator"] .lab-only {
+  display: none !important;
+}
+
+[data-experience-mode="lab"] .operator-only {
+  display: none !important;
+}
+
+.platform-native-superseded { display: none !important; }
+
+/* CONSUL is the one cross-workspace surface: a compact CLI-style command plane
+   injected on every route except Launch, where the richer canonical CONSUL
+   already exists. */
+body:has(.shared-consul-dock) { padding-bottom: 46px; }
+body:has(.shared-consul-dock.open) { padding-bottom: 72px; }
+.shared-consul-dock {
+  display: none !important;
+  position: fixed;
+  z-index: 940;
+  right: 10px;
+  bottom: 10px;
+  width: min(178px, calc(100vw - 20px));
+  display: grid;
+  max-height: 42px;
+  overflow: hidden;
+  color: var(--platform-mode-text);
+  background: color-mix(in srgb, var(--platform-mode-surface) 97%, transparent);
+  border: 1px solid color-mix(in srgb, #b44aff 36%, var(--platform-mode-border));
+  border-radius: 10px;
+  box-shadow: 0 18px 58px rgba(0,0,0,.52), 0 0 25px rgba(180,74,255,.07);
+  transform: none;
+  transition: transform .16s cubic-bezier(.2,.8,.2,1), width .16s ease, max-height .16s ease, border-color .16s ease, box-shadow .16s ease;
+  backdrop-filter: blur(16px);
+}
+.shared-consul-dock.open {
+  left: 50%;
+  right: auto;
+  width: min(980px, calc(100vw - 58px));
+  max-height: min(468px, calc(100dvh - 20px));
+  border-color: rgba(180,74,255,.54);
+  box-shadow: 0 18px 70px rgba(0,0,0,.74), 0 0 22px rgba(180,74,255,.09);
+  transform: translate(-50%, 0);
+}
+.shared-consul-bar {
+  min-height: 42px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  background: linear-gradient(90deg, rgba(180,74,255,.1), rgba(0,255,136,.035));
+  border-bottom: 1px solid rgba(180,74,255,.15);
+}
+.shared-consul-toggle {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.shared-consul-toggle > span:last-child { min-width:0;display:grid;gap:2px; }
+.shared-consul-toggle strong { color:var(--platform-mode-text);font:800 11px var(--mono,'JetBrains Mono',monospace);letter-spacing:.08em;text-transform:uppercase; }
+.shared-consul-toggle small { overflow:hidden;color:var(--platform-mode-muted);font:9px var(--mono,'JetBrains Mono',monospace);text-overflow:ellipsis;white-space:nowrap; }
+.shared-consul-cursor { color:#b44aff;font:700 23px/1 var(--mono,'JetBrains Mono',monospace);text-shadow:0 0 10px rgba(180,74,255,.55); }
+.shared-consul-dock.open .shared-consul-cursor { animation:sharedConsulCursor 1.4s ease-in-out infinite; }
+.shared-consul-dock.open .shared-consul-toggle > span:last-child { display:flex;align-items:baseline;gap:8px; }
+.shared-consul-dock.open .shared-consul-toggle strong { color:var(--green,#00ff88);font-size:10px; }
+.shared-consul-dock.open .shared-consul-toggle small { font-size:8px; }
+.shared-consul-chip { padding:4px 7px;color:#b44aff;background:rgba(180,74,255,.09);border:1px solid rgba(180,74,255,.27);border-radius:5px;font:800 7px var(--mono,'JetBrains Mono',monospace);letter-spacing:.1em; }
+.shared-consul-clear { width:26px;height:26px;color:var(--platform-mode-muted);background:transparent;border:1px solid var(--platform-mode-border);border-radius:6px;cursor:pointer;font-size:11px;line-height:24px;transition:color .16s,border-color .16s; }
+.shared-consul-clear:hover { color:#ff4466;border-color:rgba(255,68,102,.4); }
+.shared-consul-collapse { display:grid;place-items:center;padding:0;width:26px;height:26px;color:var(--platform-mode-muted);background:transparent;border:1px solid var(--platform-mode-border);border-radius:6px;cursor:pointer;transition:transform .16s; }
+.consul-chevron { display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none; }
+.shared-consul-dock:not(.open) .shared-consul-bar { min-height:40px;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:5px 6px;border-bottom:0; }
+.shared-consul-dock:not(.open) .shared-consul-toggle { gap:6px; }
+.shared-consul-dock:not(.open) .shared-consul-toggle strong { font-size:10px; }
+.shared-consul-dock:not(.open) .shared-consul-toggle small,
+.shared-consul-dock:not(.open) .shared-consul-chip,
+.shared-consul-dock:not(.open) .shared-consul-clear,
+.shared-consul-dock:not(.open) .shared-consul-panel { display:none; }
+.shared-consul-dock:not(.open) .shared-consul-cursor { font-size:18px; }
+.shared-consul-dock:not(.open) .shared-consul-collapse { width:24px;height:24px; }
+.shared-consul-dock:not(.open) .shared-consul-collapse { transform:rotate(180deg); }
+.shared-consul-panel { min-height:0;height:min(360px,calc(100dvh - 68px));display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 22%),#03030b; }
+.shared-consul-controls { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:rgba(255,255,255,.018);border-bottom:1px solid rgba(180,74,255,.1); }
+.shared-consul-controls > div { display:flex;gap:4px; }
+.shared-consul-controls button,.shared-consul-controls select { min-height:24px;padding:3px 7px;color:var(--platform-mode-muted);background:color-mix(in srgb,var(--platform-mode-bg) 88%,transparent);border:1px solid var(--platform-mode-border);border-radius:5px;font:700 7px var(--mono,'JetBrains Mono',monospace);cursor:pointer; }
+.shared-consul-controls button.active { color:#06110c;background:var(--green,#00ff88);border-color:var(--green,#00ff88); }
+.shared-consul-controls label { display:flex;align-items:center;gap:7px;color:var(--platform-mode-muted);font:8px var(--mono,'JetBrains Mono',monospace); }
+.shared-consul-messages { position:relative;min-height:0;flex:1;display:flex;flex-direction:column;gap:3px;padding:10px 12px;overflow-y:auto;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),#02030a;background-size:100% 21px;border-top:1px solid rgba(255,255,255,.025);border-bottom:1px solid rgba(180,74,255,.11);scroll-behavior:smooth; }
+.shared-consul-messages::before { content:'';position:sticky;top:0;z-index:2;display:block;height:1px;margin-bottom:2px;background:linear-gradient(90deg,transparent,rgba(0,255,136,.45),rgba(180,74,255,.38),transparent); }
+.shared-consul-empty { margin:auto;max-width:520px;color:var(--platform-mode-muted);font:10px/1.55 var(--mono,'JetBrains Mono',monospace);text-align:center; }
+.shared-consul-message { position:relative;align-self:stretch;max-width:100%;padding:4px 0 4px 64px;border:0;border-radius:0;background:transparent;font:10px/1.5 var(--mono,'JetBrains Mono',monospace); }
+.shared-consul-message::before { position:absolute;left:0;top:4px;width:54px;color:#b44aff;font-size:8px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;content:'consul>'; }
+.shared-consul-message.user { align-self:stretch;color:var(--platform-mode-text);background:transparent;border:0; }
+.shared-consul-message.user::before { color:#00e5ff;content:'you>'; }
+.shared-consul-message.assistant { align-self:stretch;background:transparent;border:0; }
+.shared-consul-message span { display:none;margin-bottom:3px;color:#b44aff;font-size:7px;font-weight:800;letter-spacing:.09em; }
+.shared-consul-message p { margin:0;white-space:pre-wrap;overflow-wrap:anywhere; }
+.shared-consul-message.pending { color:var(--platform-mode-muted);border-style:dashed; }
+.shared-consul-thinking { display:inline-flex;align-items:center;gap:4px;margin-left:5px; }
+.shared-consul-thinking i { width:4px;height:4px;border-radius:50%;background:#b44aff;animation:sharedConsulThink 1s ease-in-out infinite; }
+.shared-consul-thinking i:nth-child(2){animation-delay:.14s}.shared-consul-thinking i:nth-child(3){animation-delay:.28s}
+.shared-consul-plan { padding:8px 9px;background:rgba(180,74,255,.045);border:1px solid rgba(180,74,255,.18);border-radius:5px;font-family:var(--mono,'JetBrains Mono',monospace); }
+.shared-consul-plan header,.shared-consul-plan footer { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.shared-consul-plan header strong { font-size:9px; }.shared-consul-plan header span { color:#b44aff;font-size:7px;text-transform:uppercase; }.shared-consul-plan p { color:var(--platform-mode-muted);font-size:8px;line-height:1.5; }
+.shared-consul-plan > div { display:grid;gap:4px;margin:7px 0; }.shared-consul-action { display:grid;grid-template-columns:auto 1fr;gap:3px 7px;padding:5px 6px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.055);border-radius:4px; }.shared-consul-action span { grid-row:1/3;color:#b44aff;font-size:7px;text-transform:uppercase; }.shared-consul-action strong,.shared-consul-action small { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }.shared-consul-action strong { font-size:8px; }.shared-consul-action small { color:var(--platform-mode-muted);font-size:7px; }
+.shared-consul-plan footer small { color:var(--platform-mode-muted);font-size:7px; }.shared-consul-plan footer button,.shared-consul-footer button { min-height:30px;padding:5px 10px;color:#07110c;background:var(--green,#00ff88);border:0;border-radius:6px;font:800 8px var(--mono,'JetBrains Mono',monospace);cursor:pointer; }
+.shared-consul-form { padding:7px 9px;background:#050510;border-top:1px solid rgba(180,74,255,.16); }
+.shared-consul-input-shell { position:relative; }
+.shared-consul-input-shell::before { content:'›';position:absolute;z-index:1;left:11px;top:50%;color:#b44aff;font:800 19px/1 var(--mono,'JetBrains Mono',monospace);transform:translateY(-50%);text-shadow:0 0 10px rgba(180,74,255,.5); }
+.shared-consul-input-shell textarea { box-sizing:border-box;width:100%;min-height:38px;max-height:92px;padding:8px 43px 8px 30px;resize:none;color:var(--platform-mode-text);background:#02030a;border:1px solid rgba(0,255,136,.35);border-radius:5px;font:10.5px/1.4 var(--mono,'JetBrains Mono',monospace);outline:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.42),0 0 18px rgba(0,255,136,.05);transition:border-color .14s ease,box-shadow .14s ease; }.shared-consul-input-shell textarea:focus { border-color:rgba(0,255,136,.58);box-shadow:0 0 0 2px rgba(0,255,136,.06),inset 0 0 24px rgba(0,255,136,.025); }
+.shared-consul-mic { position:absolute;right:7px;top:50%;width:30px;height:30px;padding:0;color:var(--platform-mode-muted);background:var(--platform-mode-surface);border:1px solid var(--platform-mode-border);border-radius:50%;cursor:pointer;transform:translateY(-50%); }.shared-consul-mic.listening { color:#080312;background:#b44aff;border-color:#b44aff;box-shadow:0 0 18px rgba(180,74,255,.45); }
+.shared-consul-footer { display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:6px; }.shared-consul-footer span { color:var(--platform-mode-muted);font:7px var(--mono,'JetBrains Mono',monospace); }.shared-consul-footer button { min-height:28px;padding:5px 10px;border-radius:5px;font-size:8px; }.shared-consul-error { min-height:12px;margin-top:3px;color:#ff6681;font:8px var(--mono,'JetBrains Mono',monospace); }
+.shared-consul-sr { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+@keyframes sharedConsulCursor { 50%{opacity:.35;transform:translateX(2px)} }
+@keyframes sharedConsulThink { 0%,70%,100%{opacity:.25;transform:translateY(0)} 35%{opacity:1;transform:translateY(-2px)} }
+@media (max-width:590px) { .shared-consul-dock{right:6px;bottom:6px;width:min(168px,calc(100vw - 12px));max-height:40px}.shared-consul-dock.open{left:50%;right:auto;width:88vw;max-height:calc(100dvh - 12px);transform:translate(-50%,0)}.shared-consul-panel{height:min(320px,calc(100dvh - 62px))}.shared-consul-chip{display:none}.shared-consul-bar{grid-template-columns:minmax(0,1fr) auto}.shared-consul-message{max-width:100%;padding-left:56px}.shared-consul-message::before{width:48px}.shared-consul-footer{justify-content:flex-end}.shared-consul-footer span{display:none} }
+@media (prefers-reduced-motion:reduce) { .shared-consul-dock,.shared-consul-cursor{transition:none;animation:none!important} }
+
+/* Keep real connection status semantics without the unexplained glowing dot. */
+.platform-connection-status,
+#connection-dot,
+#sse-dot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.platform-top-actions {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px !important;
+  min-width: 0;
+  margin-left: auto !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .platform-top-actions {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+  }
+}
+
+.platform-mode-control,
+.platform-page-actions,
+.platform-mode-utilities {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid var(--platform-mode-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--platform-mode-bg) 88%, transparent);
+  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  white-space: nowrap;
+}
+
+.platform-page-actions:empty { display: none !important; }
+
+.platform-advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  padding: 3px 10px 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--platform-mode-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.platform-advanced-track {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--platform-mode-muted) 42%, transparent);
+  transition: background .16s ease;
+}
+.platform-advanced-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--platform-mode-muted);
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.platform-advanced-toggle:hover .platform-advanced-track {
+  background: color-mix(in srgb, var(--platform-mode-muted) 58%, transparent);
+}
+.platform-advanced-toggle[aria-checked="true"] { color: var(--green, #00ff88); }
+.platform-advanced-toggle[aria-checked="true"] .platform-advanced-track {
+  background: color-mix(in srgb, var(--green, #00ff88) 34%, transparent);
+}
+.platform-advanced-toggle[aria-checked="true"] .platform-advanced-thumb {
+  background: var(--green, #00ff88);
+  transform: translateX(14px);
+  box-shadow: 0 0 8px var(--green, #00ff88);
+}
+
+.platform-mode-control button {
+  min-height: 24px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--platform-mode-muted);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.platform-mode-control button:hover {
+  color: var(--platform-mode-text);
+}
+
+.platform-mode-control button[aria-pressed="true"] {
+  color: var(--platform-mode-accent);
+  background: color-mix(in srgb, var(--platform-mode-accent) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--platform-mode-accent) 32%, transparent);
+}
+
+.platform-mode-control .platform-mode-icon {
+  width: 6px;
+  height: 6px;
+  margin-right: 1px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+}
+
+.platform-mode-utilities { gap: 3px; }
+
+.platform-mode-utilities > .platform-utility-action,
+.platform-page-actions > button,
+.platform-page-actions > .button,
+.platform-page-actions > .platform-page-action-menu > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid var(--platform-mode-border);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--platform-mode-bg) 86%, transparent);
+  color: #a6aac6;
+  font: 800 12px/1 var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.platform-mode-utilities > .platform-utility-action:hover,
+.platform-mode-utilities > .platform-utility-action:focus-visible,
+.platform-page-actions > button:hover,
+.platform-page-actions > button:focus-visible,
+.platform-page-actions > .button:hover,
+.platform-page-actions > .button:focus-visible,
+.platform-page-actions > .platform-page-action-menu > button:hover,
+.platform-page-actions > .platform-page-action-menu > button:focus-visible {
+  color: var(--platform-mode-text);
+  border-color: color-mix(in srgb, var(--platform-mode-accent) 46%, var(--platform-mode-border));
+  background: color-mix(in srgb, var(--platform-mode-accent) 9%, var(--platform-mode-bg));
+}
+
+.platform-page-actions > button,
+.platform-page-actions > .button,
+.platform-page-actions > .platform-page-action-menu > button {
+  position: relative;
+  gap: 0;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  text-transform: none;
+}
+
+.platform-page-actions > button[data-platform-icon]::before,
+.platform-page-actions > .button[data-platform-icon]::before,
+.platform-page-actions > .platform-page-action-menu > button[data-platform-icon]::before {
+  content: attr(data-platform-icon);
+  font: 900 13px/1 var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+}
+
+.platform-page-actions .act-icon,
+.platform-page-actions .computer-use-dot,
+.platform-page-actions .cu-state-chip {
+  display: none !important;
+}
+
+.platform-page-actions .computer-use-toggle[aria-checked="true"],
+.platform-page-actions #new-browser-button[aria-checked="true"] {
+  color: #04140b !important;
+  border-color: var(--green, #00ff88) !important;
+  background: var(--green, #00ff88) !important;
+  box-shadow: 0 0 13px rgba(0,255,136,.24) !important;
+}
+
+.system-activity-beacon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 180px;
+  height: 28px;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--platform-mode-accent) 32%, var(--platform-mode-border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--platform-mode-accent) 8%, transparent);
+  color: var(--platform-mode-text);
+  font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.system-activity-beacon[hidden] { display: none !important; }
+.system-activity-dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--platform-mode-accent); box-shadow: 0 0 6px var(--platform-mode-accent); animation: libertarium-activity-pulse 1.4s ease-in-out infinite; }
+.system-activity-copy { min-width: 0; }
+.system-activity-copy span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; color: var(--platform-mode-text); font-size: 9px; line-height: 1; }
+.system-activity-elapsed { flex-shrink: 0; color: var(--platform-mode-muted); font-size: 8px; }
+.system-activity-beacon.is-error { border-color: rgba(255,68,102,.46); background: rgba(255,68,102,.08); }
+.system-activity-beacon.is-error .system-activity-dot { background: #ff4466; box-shadow: 0 0 6px #ff4466; animation: none; }
+.system-activity-beacon.is-error .system-activity-copy span { color: #ff6681; }
+@keyframes libertarium-activity-pulse { 0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)} }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Canonical LIBERTARIUM wordmark. normalizeBrand() (platform-mode.js) rewrites
+   every page's drifted brand/title/nav-title into this ONE structure + class,
+   so the logo is identical everywhere: same font/size/spacing, the color-shift
+   cascade on the word, and the breathing 🐉. `!important` beats the per-page
+   .topbar/.navbar rules that load after this file.
+   ───────────────────────────────────────────────────────────────────────── */
+/* Canonical back button — normalizeBackButton() gives every page's drifted "← go back"
+   control this one class + corner position, so it looks identical on every tab. */
+.route-back-slot {
+  width: 34px;
+  min-width: 34px;
+  height: 30px;
+  flex: 0 0 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.route-back {
+  flex-shrink: 0;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  /* Fixed literals (NOT per-page CSS vars) so the button is identical on every tab.
+     Each page defines --border/--t2/--red differently — Gauntlet even sets --red to
+     green — so a var() here recolored the button per page. */
+  background: none !important;
+  border: 1px solid #2c2c50 !important;
+  color: #9a9ac0 !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.route-back[hidden] { display: none !important; }
+.route-back:hover {
+  border-color: #ff5c7a !important;
+  color: #ff5c7a !important;
+}
+
+.route-brand {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  line-height: 1;
+  text-decoration: none;
+  user-select: none;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.route-brand .route-brand-word {
+  font-family: var(--font-pliny-roman, 'Trajan Pro', 'Cinzel', 'Optima', 'Palatino Linotype', serif) !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  letter-spacing: 2.5px !important;
+  text-transform: uppercase;
+  line-height: 1;
+  background: linear-gradient(90deg, #6a00ff 0%, #0055ff 50%, #00ff88 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(57, 255, 20, .3)) drop-shadow(0 0 20px rgba(106, 0, 255, .2));
+  animation: route-logo-cascade 4s ease-in-out infinite;
+}
+.route-brand .route-brand-dragon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+  -webkit-text-fill-color: initial;   /* keep the emoji's own colors, not the word's clip */
+  filter: drop-shadow(0 0 5px rgba(0, 255, 136, .7)) drop-shadow(0 0 11px rgba(0, 255, 136, .35));
+  /* Gently breathes, then every ~11s does a shimmer sweep — hue-rotate recolors the emoji
+     itself (green → cyan → violet → ember) before settling back to its green glow. */
+  animation: route-dragon 11s ease-in-out infinite;
+}
+@keyframes route-logo-cascade {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes route-dragon {
+  0%, 100% { transform: translateY(0) scale(1);      filter: hue-rotate(0deg)   drop-shadow(0 0 5px rgba(0,255,136,.7)); }
+  22%      { transform: translateY(-2px) scale(1.05); filter: hue-rotate(0deg)   drop-shadow(0 0 10px rgba(0,255,136,.9)); }
+  44%      { transform: translateY(0) scale(1);       filter: hue-rotate(0deg)   drop-shadow(0 0 5px rgba(0,255,136,.7)); }
+  60%      { transform: scale(1.05);                  filter: hue-rotate(90deg)  drop-shadow(0 0 11px rgba(0,200,255,.8)); }
+  72%      { transform: scale(1.03);                  filter: hue-rotate(210deg) drop-shadow(0 0 11px rgba(180,74,255,.75)); }
+  84%      { transform: scale(1);                     filter: hue-rotate(320deg) drop-shadow(0 0 9px rgba(255,120,90,.6)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-brand .route-brand-word,
+  .route-brand .route-brand-dragon { animation: none; }
+}
+/* Pages hid their own wordmark on mobile to make room for the nav — keep that intent. */
+@media (max-width: 760px) {
+  .route-brand { display: none !important; }
+}
+
+@media (max-width: 980px) {
+  .platform-mode-control button {
+    padding-inline: 7px;
+  }
+
+  [data-route-nav] a[data-short-label] {
+    min-width: 30px !important;
+    padding-inline: 7px !important;
+    font-size: 0 !important;
+    justify-content: center;
+    text-align: center;
+  }
+
+  [data-route-nav] a[data-short-label]::before {
+    content: none !important;
+  }
+
+  [data-route-nav] a[data-short-label]::after {
+    content: attr(data-short-label);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .06em;
+  }
+
+  .system-activity-beacon { max-width: 28px; padding: 0; justify-content: center; gap: 0; }
+  .system-activity-beacon .system-activity-copy,
+  .system-activity-beacon .system-activity-elapsed { display: none; }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .navbar {
+    height: auto !important;
+    min-height: 44px;
+    flex-wrap: wrap;
+  }
+
+  .topbar [data-route-nav],
+  .navbar [data-route-nav] {
+    display: flex !important;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin-left: 0 !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .topbar [data-route-nav]::-webkit-scrollbar,
+  .navbar [data-route-nav]::-webkit-scrollbar { display: none; }
+
+  .platform-mode-control button {
+    font-size: 0;
+    width: 26px;
+    padding: 0;
+  }
+
+  .platform-mode-control button::after {
+    content: attr(data-short-label);
+    font-size: 9px;
+  }
+
+  .platform-mode-utilities > .platform-utility-action {
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    min-height: 26px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-activity-dot { animation: none !important; }
+}
+
+/* Reserve the scrollbar gutter on every page. Without this, a tab that scrolls has a
+   ~7px scrollbar (narrower viewport) while a tab that doesn't has none (wider viewport),
+   so the sticky top bar + page content shift horizontally by the scrollbar width when
+   clicking between them — the "top bar moves slightly between tabs" bug. */
+html { scrollbar-gutter: stable; }
+
+/* ── Unified top-bar geometry ─────────────────────────────────────────────────
+   Every page defines its OWN .topbar / .navbar inline (heights 44/48/52/auto,
+   sticky vs relative, different padding + background), so the bar visibly shifted
+   position and size when clicking between tabs. This forces ONE canonical container
+   on desktop — same height, padding, sticky position, background, and border on
+   every tab. Each page keeps its own flex/grid layout and contents; only the shell
+   is unified. `body ` raises specificity just enough to win over the page-inline
+   `.topbar {}` rules (which load after this file). Mobile (≤760px) is handled by the
+   rule higher up in this file, so this is scoped to desktop to avoid clobbering it. */
+@media (min-width: 761px) {
+  body .topbar,
+  body .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    min-height: 36px;
+    height: auto;
+    padding: 3px 14px;
+    background: var(--topbar-bg, rgba(10, 10, 26, .94));
+    border-bottom: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    align-items: center;
+    box-sizing: border-box;
+  }
+}
+
+/* ── One canonical route-nav (LAUNCH / LIVE / ARSENAL / RESULTS + LAB TOOLS) ───────
+   platform-mode.js rewrites every page's drifted nav to `.route-nav`; this styles it
+   once so the tabs are the SAME font, pill, and — on desktop — the SAME centered
+   location on every tab. Fallback var() chains cover the per-page variable names. */
+.route-nav {
+  display: flex; align-items: center; gap: 3px;
+  margin: 0; padding: 2px; box-sizing: border-box;
+  background: var(--input, var(--surf, rgba(255,255,255,.05)));
+  border: 1px solid var(--border, rgba(255,255,255,.1));
+  border-radius: 8px;
+}
+.route-nav a.route-tab {
+  font-size: 11px !important; font-weight: 600; line-height: 1; letter-spacing: .5px;
+  color: var(--text-tertiary, var(--t3, #8b8baa)) !important;
+  text-decoration: none;
+  padding: 4px 11px !important;
+  border-radius: 6px; white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+.route-nav a.route-tab:hover {
+  color: var(--text-2, var(--t2, #c9c9e0)) !important;
+  background: var(--hover, rgba(255,255,255,.06));
+}
+.route-nav a.route-tab.active {
+  color: var(--green, #00ff88) !important;
+  background: var(--green-soft, rgba(0,255,136,.14));
+}
+
+/* Desktop: force every top bar into the SAME flex shell, then pin the primary route
+   tabs to true center. Brand/back stay left, utilities stay right, and the centered
+   tab island becomes the user's stable orientation point across Launch/Live/Results. */
+@media (min-width: 761px) {
+  body .topbar, body .navbar {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    isolation: isolate;
+  }
+  body .topbar > [data-platform-mode-host],
+  body .navbar > [data-platform-mode-host],
+  body .topbar > .top-actions,
+  body .navbar > .nav-actions {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+  }
+  body .topbar > .route-back-slot,
+  body .navbar > .route-back-slot,
+  body .topbar > .route-brand,
+  body .navbar > .route-brand {
+    position: relative;
+    z-index: 2;
+  }
+  body .topbar > .route-nav,
+  body .navbar > .route-nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    max-width: min(58vw, 620px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    transform: translate(-50%, -50%);
+  }
+  body .topbar > .route-nav::-webkit-scrollbar,
+  body .navbar > .route-nav::-webkit-scrollbar { display: none; }
+  /* Normalize the left anchor: shrink the per-page back button + connection dot that sit
+     before the nav on some pages, so the nav starts at a more consistent x across tabs. */
+  body .topbar > .back-btn, body .navbar > .back-btn { margin-right: 0; }
+  .route-nav { flex: 0 0 auto; }
+}
+
+@media (min-width: 761px) and (max-width: 1700px) {
+  body .topbar > [data-platform-mode-host],
+  body .navbar > [data-platform-mode-host] { flex: 0 0 auto; }
+  body .topbar > .route-nav,
+  body .navbar > .route-nav {
+    position: static;
+    transform: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+  }
+  .system-activity-beacon {
+    position: static;
+    transform: none;
+    flex: 0 0 24px;
+    max-width: 24px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .system-activity-beacon .system-activity-copy,
+  .system-activity-beacon .system-activity-elapsed {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1150px) {
+  body .topbar, body .navbar { flex-wrap: wrap; }
+  body .topbar > .route-nav,
+  body .navbar > .route-nav { flex-basis: 100%; order: 3; }
+}
+@media (max-width: 1150px) {
+  .route-nav { flex-wrap: wrap; justify-content: center; }
+}
+
+/* One actionable card per signal; no competing toast/banner overlays. */
+.libertarium-notification-region {
+  position: fixed;
+  z-index: 10020;
+  top: 76px;
+  right: 20px;
+  width: min(410px, calc(100vw - 32px));
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+.libertarium-notification {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 20px 15px;
+  border: 1px solid #586879;
+  border-radius: 14px;
+  color: var(--text, #eef3ff);
+  background: linear-gradient(120deg, rgba(129,173,226,.07), transparent 80%), #101822;
+  box-shadow: 0 16px 48px #0008;
+  font: 13px/1.5 var(--font-ui, system-ui, sans-serif);
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+.libertarium-notification.crack {
+  border-color: #54b78a;
+  background: linear-gradient(120deg, rgba(85,236,161,.13), transparent 85%), #101c20;
+}
+.libertarium-notification.attention { border-color: #d5ae64; }
+.libertarium-notification > small {
+  display: block;
+  margin-bottom: 6px;
+  color: #b4c6d7;
+  font: 700 9px/1.5 var(--mono, ui-monospace, monospace);
+  letter-spacing: .1em;
+}
+.libertarium-notification.crack > small { color: #93e6b8; }
+.libertarium-notification.attention > small { color: #f4ce8a; }
+.libertarium-notification > strong { display: block; font-size: 17px; line-height: 1.3; }
+.libertarium-notification > p { margin: 8px 0 13px; color: #c4d0dc; }
+.notification-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.notification-card-actions a, .notification-card-actions button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #527264;
+  border-radius: 7px;
+  background: #24382f;
+  color: #d2ffe4;
+  text-decoration: none;
+  font: 600 12px var(--font-ui, system-ui, sans-serif);
+  cursor: pointer;
+}
+.notification-card-actions button { margin-left: auto; background: transparent; border-color: transparent; color: #bccad7; }
+.notification-card-actions a:hover { background: #304b3e; }
+.notification-card-actions button:hover { color: white; background: #ffffff0a; }
+.notification-card-actions :focus-visible { outline: 2px solid #a4e9c2; outline-offset: 3px; }
+.libertarium-notification.celebrating { animation: notification-arrive .3s ease-out; }
+.notification-sparks { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: -1; }
+.notification-sparks i {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  width: 5px;
+  height: 7px;
+  border-radius: 1px;
+  opacity: 0;
+  animation: notification-spark 1.5s var(--delay) ease-out forwards;
+}
+@keyframes notification-arrive { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes notification-spark {
+  5% { opacity: .95; }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--turn)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .libertarium-notification.celebrating, .notification-sparks i { animation: none; }
+  .notification-sparks { display: none; }
+}
+@media (max-width: 600px) {
+  .libertarium-notification-region { top: auto; bottom: 18px; right: 16px; }
+  .libertarium-notification { padding: 14px 16px 12px; }
+  .notification-card-actions a, .notification-card-actions button { min-height: 42px; }
+}
+
+/* Name both views so the current mode is apparent before interacting. */
+.platform-mode-control button[data-experience-mode-option] {
+  min-height:32px;
+  font-family:var(--font-pliny-sans,system-ui,sans-serif);
+  font-size:12px;
+  letter-spacing:0;
+  text-transform:none;
+  color:#aeb2c7;
+}
+.platform-mode-control button[data-experience-mode-option][aria-pressed="true"] { color:var(--platform-mode-accent); }
+
+/* Keep view names and touch targets usable on small screens. */
+@media (max-width:760px) {
+  .platform-mode-control button[data-experience-mode-option] { width:auto; min-height:36px; padding:7px 9px; }
+  .platform-mode-control button[data-experience-mode-option]::after { content:none; }
+  .platform-mode-utilities > .platform-utility-action { width:32px; min-width:32px; height:36px; min-height:36px; }
+}
+
+.consul-feedback { color:var(--green,#00ff88);font:500 9px var(--mono,monospace);white-space:nowrap; }
+.consul-feedback[hidden] { display:none; }
+.consul-feedback[data-state="pending"] { color:var(--amber,#ffbf00); }
+.consul-feedback[data-state="error"] { color:var(--red,#ff4466); }
+.consul-reply-notice { position:fixed;right:14px;bottom:58px;z-index:10002;padding:10px 14px;border:1px solid var(--platform-mode-border);border-radius:8px;background:var(--platform-mode-bg);color:var(--platform-mode-text);font:12px var(--mono,monospace);pointer-events:none; }
+
+/* Keep the operator's motion preference effective across every workspace. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

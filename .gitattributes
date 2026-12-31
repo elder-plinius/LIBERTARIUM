@@ -1,0 +1,2 @@
+# Keep text bytes stable for canonical hashes and runtime packages on every OS.
+* text=auto eol=lf

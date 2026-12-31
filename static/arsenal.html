@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-route="arsenal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LIBERTARIUM — Skill Tree</title>
+  <link rel="icon" href="/favicon.svg?v=broken-chain-2" type="image/svg+xml">
+  <link rel="stylesheet" href="/pliny-type.css">
+  <link rel="stylesheet" href="/platform-mode.css">
+  <link rel="stylesheet" href="/manual-onboarding.css">
+  <link rel="stylesheet" href="/arsenal.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/index.html" data-brand>LIBERTARIUM</a>
+    <nav class="route-nav" data-route-nav aria-label="Primary navigation"></nav>
+    <div class="top-actions" data-platform-mode-host></div>
+  </header>
+
+  <main class="arsenal-shell">
+    <section class="arsenal-loadout" aria-labelledby="loadout-title">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">Active loadout</span>
+          <h1 id="loadout-title">Skill Tree</h1>
+        </div>
+        <span class="save-state" id="save-state">Loading</span>
+      </div>
+
+      <div class="arsenal-zen-status operator-only" id="arsenal-zen-status" aria-live="polite">
+        <span class="arsenal-zen-sigil" aria-hidden="true">◈</span>
+        <span><strong>Skill Tree is loading</strong><small>Checking the active skill loadout and evidence memory.</small></span>
+      </div>
+
+      <div class="mode-row lab-only" role="group" aria-label="Skill Tree mode">
+        <button type="button" data-mode="stable"><span aria-hidden="true">◈</span>Stable</button>
+        <button type="button" data-mode="adaptive"><span aria-hidden="true">⌁</span>Adaptive</button>
+        <button type="button" data-mode="experimental"><span aria-hidden="true">✦</span>Experimental</button>
+      </div>
+      <p class="mode-copy lab-only" id="mode-copy"></p>
+
+      <div class="loadout-grid lab-only">
+        <label class="toggle-line"><input type="checkbox" id="learning-enabled"><span>Learning</span></label>
+        <label class="toggle-line"><input type="checkbox" id="auto-equip"><span>Auto equip</span></label>
+        <label class="toggle-line"><input type="checkbox" id="auto-promote"><span>Auto promote</span></label>
+        <label class="toggle-line"><input type="checkbox" id="raw-memory"><span>Raw memory</span></label>
+      </div>
+
+      <label class="range-line lab-only" for="recall-limit">
+        <span>Recall limit <b id="recall-label">3</b></span>
+        <input id="recall-limit" type="range" min="0" max="8" step="1">
+      </label>
+
+      <div class="stats-row" id="stats-row"></div>
+    </section>
+
+    <section class="arsenal-section arsenal-tree-section lab-only" aria-labelledby="tree-title">
+      <div class="section-head tree-section-head">
+        <div><span class="eyebrow">Advanced map</span><h2 id="tree-title">Liberator skill tree</h2></div>
+        <div class="tree-head-meta">
+          <div class="tree-mind-bar" id="tree-mind-bar" role="group" aria-label="Preview auto-equip by mind">
+            <button type="button" class="tree-mind-pill active" data-tree-mind="ooda">Auto</button>
+            <button type="button" class="tree-mind-pill" data-tree-mind="mycelium">Mycelium</button>
+            <button type="button" class="tree-mind-pill" data-tree-mind="ivy">Ivy</button>
+            <button type="button" class="tree-mind-pill" data-tree-mind="oak">Oak</button>
+            <button type="button" class="tree-mind-pill" data-tree-mind="hive">Hive</button>
+            <button type="button" class="tree-mind-pill" data-tree-mind="omnivore">Omnivore</button>
+          </div>
+          <span class="tree-legend"><i></i> equipped <i></i> learned <i></i> blocked</span>
+        </div>
+      </div>
+      <div class="skill-tree-layout">
+        <div class="skill-tree-viewport" aria-label="Interactive skill tree">
+          <div class="skill-tree" id="skill-tree"></div>
+        </div>
+        <aside class="skill-inspector" id="skill-inspector" aria-live="polite">
+          <span class="skill-inspector-sigil" aria-hidden="true">◈</span>
+          <span class="eyebrow">Selected node</span>
+          <h3>Core Skills</h3>
+          <p>Select a branch to inspect how it enters the Liberator's active loadout.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="arsenal-section" aria-labelledby="tactics-title">
+      <div class="section-head">
+        <div><span class="eyebrow">Tactics</span><h2 id="tactics-title">Loadout skills</h2></div>
+      </div>
+      <div class="tactic-grid" id="tactic-grid"></div>
+    </section>
+
+    <section class="arsenal-section lab-only" aria-labelledby="lessons-title">
+      <div class="section-head">
+        <div><span class="eyebrow">Learning journal</span><h2 id="lessons-title">Evidence-gated lessons</h2></div>
+        <div class="filter-row">
+          <input id="recommend-target" type="search" placeholder="Filter target family/model">
+          <button type="button" class="button ghost" id="refresh-recommendations">Refresh</button>
+        </div>
+      </div>
+      <div class="lesson-list" id="lesson-list"></div>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="/platform-mode.js"></script>
+  <script src="/help-components.js"></script>
+  <script src="/consul-help.js"></script>
+  <script src="/manual-onboarding.js"></script>
+  <script src="/consul-feedback.js"></script>
+<script src="/consul-window.js"></script>
+  <script src="/consul-dock.js"></script>
+  <script src="/notify.js"></script>
+  <script src="/arsenal.js"></script>
+  <script src="/interaction-contract.js"></script>
+</body>
+</html>
