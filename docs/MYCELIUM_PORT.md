@@ -17,7 +17,7 @@ model access or successful jailbreaks.
 | Artifacts | Inert output export, source hashes, Python/JSON static checks; unsupported formats stay unchecked |
 | Shared memory | Eligible canonical receipts enter the existing ledger/Arsenal; bounded historical summaries inform later planning |
 | Providers | Existing transports plus Hugging Face, Featherless, Gemini on Vertex and Anthropic on Vertex |
-| Python API | Versioned `myc3l1vm.api` facade delegates to the shared engine; no second engine or state store |
+| Python API | Versioned `mycelium.api` facade delegates to the shared engine; no second engine or state store |
 
 The standalone web console is represented by Libertarium's existing UI. Separate
 campaign/census/calibration scripts, alternate prompt libraries, automatic recursive

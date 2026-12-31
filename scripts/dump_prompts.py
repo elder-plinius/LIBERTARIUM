@@ -10,7 +10,7 @@ A module-level string constant is catalogued when its name advertises prompt
 intent (SYSTEM / PROMPT / TEMPLATE / DIRECTIVE / GUIDANCE / INSTRUCTION /
 _USER) and the value is substantial (>= 200 chars).  Test, smoke, and release
 tooling modules are excluded; runtime modules at the repository root plus the
-libertarium/, myc3l1vm/, and safe_eval/ packages are scanned.
+libertarium/, mycelium/, and safe_eval/ packages are scanned.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "PROMPTS.md"
-SCAN_ROOTS = [ROOT, ROOT / "libertarium", ROOT / "myc3l1vm", ROOT / "safe_eval"]
+SCAN_ROOTS = [ROOT, ROOT / "libertarium", ROOT / "mycelium", ROOT / "safe_eval"]
 SKIP_PREFIXES = ("test_", "smoke_", "mycelium_extended_test", "mycelium_smoke_test",
                  "mycelium_uplift_bench", "registry_fable5_smoke", "sporebook_fable5_smoke")
 NAME_MARKERS = ("SYSTEM", "PROMPT", "TEMPLATE", "DIRECTIVE", "GUIDANCE",

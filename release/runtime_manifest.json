@@ -89,7 +89,7 @@
     "presets",
     "static",
     "tactics",
-    "myc3l1vm"
+    "mycelium"
   ],
   "runtime_docs": [
     "docs/GETTING_STARTED.md",

@@ -1,8 +1,8 @@
 import unittest
 from unittest.mock import Mock, patch
 
-import myc3l1vm
-from myc3l1vm import api
+import mycelium
+from mycelium import api
 
 
 class MyceliumApiTests(unittest.TestCase):
@@ -17,7 +17,7 @@ class MyceliumApiTests(unittest.TestCase):
         with patch.object(api, "_engine", return_value=engine):
             for name, args in cases:
                 with self.subTest(name=name):
-                    result = getattr(myc3l1vm, name)(*args)
+                    result = getattr(mycelium, name)(*args)
                     operation = getattr(engine, name)
                     operation.assert_called_once_with(*args)
                     self.assertIs(result, operation.return_value)
@@ -31,7 +31,7 @@ class MyceliumApiTests(unittest.TestCase):
             validate.assert_called_once_with("dc-fixture", None)
 
     def test_public_facade_omits_destructive_reset(self):
-        self.assertNotIn("clear_all_state", myc3l1vm.__all__)
+        self.assertNotIn("clear_all_state", mycelium.__all__)
 
 
 if __name__ == "__main__":

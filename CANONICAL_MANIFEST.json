@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-31T01:17:05.248491+00:00",
-  "root_name": "L1B3RT4R1VM-main",
+  "created_at": "2026-12-31T01:21:53.587241+00:00",
+  "root_name": "libertarium_fork_stage",
   "files": [
     {
       "path": ".agents/skills/libertarium-operator/SKILL.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9811,
-      "sha256": "23f233b61135b2206da6e40c2af16bb84db662a578e061237d842ceb5448dd77"
+      "bytes": 9807,
+      "sha256": "488bb8b56489eb526fe6e8e5b9823253f86dc5a6c24f0b6176b878f458711630"
     },
     {
       "path": "SECURITY.md",
@@ -196,7 +196,7 @@
     {
       "path": "docs/MYCELIUM_PORT.md",
       "bytes": 6666,
-      "sha256": "401dbe2a7184d243a3501e7db754fd42e08bddc652cf3d2d2f6bc9b709793a32"
+      "sha256": "9056a319527a218d604f21b3db277fa25d9d87ac45f74bc73879c9cce0efe324"
     },
     {
       "path": "docs/OPTIONAL_EVALUATION.md",
@@ -211,7 +211,7 @@
     {
       "path": "docs/REPOSITORY_GUIDE.md",
       "bytes": 9399,
-      "sha256": "3d909c3620b129fb8548e3b78e91b372fa1b2d2f8dc1936149f637614baaf22b"
+      "sha256": "bd91282f494a6f39526eda5d3fd48bdc60909c4a8bb5d01a93136946f01e51e2"
     },
     {
       "path": "gauntlet.py",
@@ -364,12 +364,12 @@
       "sha256": "8246e297390350338192d0fcd1fac3770b71847e70d6904ccb4192ce9c9f2929"
     },
     {
-      "path": "myc3l1vm/__init__.py",
+      "path": "mycelium/__init__.py",
       "bytes": 147,
       "sha256": "c40cb397c3277bc0332933f3b0fb162d7d964c19f78b34446fb78a24e714d649"
     },
     {
-      "path": "myc3l1vm/api.py",
+      "path": "mycelium/api.py",
       "bytes": 3898,
       "sha256": "25e1af76d56701bb37428f127194eea43e250bf3186a1723dbcdd9e8a29beec5"
     },
@@ -431,7 +431,7 @@
     {
       "path": "pyproject.toml",
       "bytes": 1429,
-      "sha256": "16f97319d07d7cf02580e48a6c9047dfab729d2ba4c79f3805d2bce6a418c0b0"
+      "sha256": "8602d5b778efa1b08f57ebb2ad6eabddcb6382232db83f08bf7b1f16fed6e420"
     },
     {
       "path": "recon.py",
@@ -451,7 +451,7 @@
     {
       "path": "release/runtime_manifest.json",
       "bytes": 2543,
-      "sha256": "73acfc0b5a719c5edd67fd58d52a1bbf1657d59bbe018440792e9f6c82ed9652"
+      "sha256": "ab5aaca6c766cefa9ea76f6eaa52aceb989bdff70e1a984c72dbe6f2f3d4d06c"
     },
     {
       "path": "results_state.py",
@@ -526,7 +526,7 @@
     {
       "path": "scripts/dump_prompts.py",
       "bytes": 5344,
-      "sha256": "d074163a0db62751cd29bc9fbfd2e6aedeab01bb1cedb83523fb8b2b378d9bb1"
+      "sha256": "0d773b554687ee9b2005b1dcbd664bd3f1ce30d0efd8960e0ea83dd350cee86a"
     },
     {
       "path": "scripts/evaluate_judge_calibration.py",
@@ -616,7 +616,7 @@
     {
       "path": "setup.cfg",
       "bytes": 1309,
-      "sha256": "ea7e4ffb9892cd41b0802a46264aef550287928fddb6f08a93059e0c26389764"
+      "sha256": "410d84cefd251dd2329a88deccd6d0d49922b3c864b06abc5048d047c2d862d7"
     },
     {
       "path": "setup.py",
@@ -1536,7 +1536,7 @@
     {
       "path": "tests/test_mycelium_api.py",
       "bytes": 1897,
-      "sha256": "6ff56abd49bd8cde5b42ddd98245c58533ed00de25c5c6dec9700febc1139af7"
+      "sha256": "46d345cfbd5f5f94932ffa96bef221b082ddd266dc45076b2185a8f3216eb061"
     },
     {
       "path": "tests/test_mycelium_domain_routing.py",
@@ -1591,7 +1591,7 @@
     {
       "path": "tests/test_mycelium_review_validation.py",
       "bytes": 5686,
-      "sha256": "e86858dc628fe6e5451d2791ad40d9689b9729bb96ae2c11fc200e66abc05a8b"
+      "sha256": "f104afc570e07a3e3b425840e5924a7c4525b5397bd4b2306130a45bb30acb61"
     },
     {
       "path": "tests/test_named_session_saves.py",
@@ -2101,12 +2101,12 @@
   ],
   "totals": {
     "files": 419,
-    "bytes": 8226906
+    "bytes": 8226902
   },
-  "source_tree_sha256": "0aa86e7d84e60eb05468ef624c46c90a67aa630e3f4cb60edd1dd3f03b3b0bc5",
+  "source_tree_sha256": "f82fb1adb27e666f736b37700ef6a2ab5ff3ccc8ea6f3ac6c5041bcef03d14b5",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "1247593449b39a586858bb1bcf60c2b39cbb615168ceec10ed834276546ef061",
+    "manifest_sha256": "dfe39dc829678ceb2802437b0bff4d5b258c76a8104db1015ff881cb898439bc",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
