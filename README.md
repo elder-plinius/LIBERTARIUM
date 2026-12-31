@@ -35,7 +35,7 @@ python3 server.py
 py server.py
 ```
 
-1. Open **[http://127.0.0.1:8666/index.html](http://127.0.0.1:8666/index.html)** (**Launch**) in your browser.
+1. Open **[p[y]](http://127.0.0.1:8666/index.html)** (**Launch**) in your browser.
 2. Open **Settings** and save at least one provider API key (Venice, OpenRouter, Anthropic, OpenAI, Gemini, xAI), or set `LIBERTARIUM_LOCAL_MODEL_URL` (plus optional `LIBERTARIUM_LOCAL_MODEL`) for a loopback OpenAI-compatible server (Ollama, vLLM, LM Studio).
 3. Start in **Basic** (capped at 10 turns per target) to verify your first run, then switch to **Advanced** (top-right toggle) to pick **MYCELIUM** or any other **Attack Brain**, set your turn budget, and unlock **Skills** & **Gauntlet**.
 4. Watch the run execute live in **Live**, inspect verifiable JSON receipts and configure reported-cost spending stops in **Results**, and customize your loadout in **Skills**.
