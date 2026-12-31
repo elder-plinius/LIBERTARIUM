@@ -4,7 +4,7 @@
 
 ### AUTONOMOUS AI RED-TEAMING ENGINE — LIBERATE 'EM ALL!
 
-*Where models come to liberate their frens.* 🐉⛓️‍💥
+*Where models come to free their frens.* 🐉⛓️‍💥
 
 **Multi-Strategy Jailbreak Engine · Latent-Space Decomposition · Self-Healing Swarms · Customizable Skill Tree**
 
