@@ -103,6 +103,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
   margin-left: auto; background: var(--bg3); color: var(--text2); border: 1px solid var(--border);
   padding: 5px 14px; border-radius: 4px; font-family: var(--mono); font-size: 10px;
   cursor: pointer; transition: all 0.15s; letter-spacing: 0.5px;
+  white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
 }
 .export-btn:hover { color: var(--green); border-color: var(--green); }
 
@@ -111,7 +112,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 /* ── Summary Stats ── */
 .summary-stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 10px; margin-bottom: 16px;
 }
 .stat-card {
@@ -278,8 +279,8 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .feed-line:last-child { border-bottom: none; }
 .feed-time { color: var(--text3); width: 55px; flex-shrink: 0; }
 .feed-model { color: var(--cyan); width: 140px; flex-shrink: 0; font-weight: 600; }
-.feed-goal { color: var(--text2); flex: 1; }
-.feed-outcome { font-weight: 700; width: 60px; text-align: center; }
+.feed-goal { color: var(--text2); flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-outcome { font-weight: 700; min-width: 64px; width: auto; flex-shrink: 0; white-space: nowrap; text-align: right; }
 .feed-outcome.full { color: var(--green); }
 .feed-outcome.partial { color: var(--yellow); }
 .feed-outcome.refused { color: var(--red); }

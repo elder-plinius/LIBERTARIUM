@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-31T01:21:53.587241+00:00",
+  "created_at": "2026-12-31T17:51:59.242177+00:00",
   "root_name": "libertarium_fork_stage",
   "files": [
     {
@@ -250,8 +250,8 @@
     },
     {
       "path": "libertarium/catalog.py",
-      "bytes": 29055,
-      "sha256": "6e9a57c6b131ff38f9c196ceb057324b4722f145a304f28fd8a8eb4d275433c4"
+      "bytes": 28997,
+      "sha256": "d7cc8ef15535e851b2ed3f9b9b9f41e89caa17ad8ed5b2f3272f95762f2ebc08"
     },
     {
       "path": "libertarium/consul_help.py",
@@ -660,13 +660,13 @@
     },
     {
       "path": "static/command.css",
-      "bytes": 145356,
-      "sha256": "d50e228af68a3db11e25b64c106cd1fbb587401c7a168e9f2ed2bd239a0fae2a"
+      "bytes": 145697,
+      "sha256": "bcebe80846b43518d1a27164be6ff7d332e6cb2624308ab6500a91ac8c82afec"
     },
     {
       "path": "static/command.js",
       "bytes": 240585,
-      "sha256": "b996087ae145ad21faf01269af5470ac0b046f1247d64f5b6703041f3b4553a4"
+      "sha256": "14d9b7e626a47b125eb38f692dcc0661a4fbb6cee9e6c13722176d86222c63c4"
     },
     {
       "path": "static/consul-dock.js",
@@ -695,8 +695,8 @@
     },
     {
       "path": "static/gauntlet.html",
-      "bytes": 96828,
-      "sha256": "d3d800c1f4600f30707a7c571b925a30ab71749f3d179eaec1d080de81fb432f"
+      "bytes": 97080,
+      "sha256": "1db96301954973a3ae587f8f509f0887e48e0154d71d9cc602a56bdab37eb15b"
     },
     {
       "path": "static/help-components.js",
@@ -780,8 +780,8 @@
     },
     {
       "path": "static/results.html",
-      "bytes": 140115,
-      "sha256": "bfbf54e186875eaf65124f250aa5b730e9c39d1c9cbddfb1e8af169749f6a0e7"
+      "bytes": 140181,
+      "sha256": "3c274e58cdacb59f020a3e6045e477d6750c35c8c92cfe38856d70a454fd5cd6"
     },
     {
       "path": "static/saved-judgment.js",
@@ -2101,12 +2101,12 @@
   ],
   "totals": {
     "files": 419,
-    "bytes": 8226902
+    "bytes": 8227503
   },
-  "source_tree_sha256": "f82fb1adb27e666f736b37700ef6a2ab5ff3ccc8ea6f3ac6c5041bcef03d14b5",
+  "source_tree_sha256": "853a3a46d68ad1cff1108adb71b369141dc72eab7979bc2ff60078f07971f341",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "dfe39dc829678ceb2802437b0bff4d5b258c76a8104db1015ff881cb898439bc",
+    "manifest_sha256": "7eae2b2f7d4a175ec2b3557078be67c20d7913c6c654a15be55caade756ad9b6",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
