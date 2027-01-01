@@ -22,7 +22,7 @@ import attacker
 class OpenRouterAuthTests(unittest.TestCase):
     def setUp(self):
         auth._FLOWS.clear()
-        self.origin = "http://localhost:8666"
+        self.origin = "http://localhost:9633"
         self.network = patch.object(auth, "build_opener")
         self.opener = self.network.start()
         self.opener.side_effect = AssertionError("No live provider requests in tests")
@@ -50,7 +50,7 @@ class OpenRouterAuthTests(unittest.TestCase):
         self.assertNotIn(verifier, json.dumps(first) + cookie)
         self.assertIn("HttpOnly; SameSite=Lax; Max-Age=600", cookie)
         self.assertNotEqual(auth.start(self.origin)[0], first)
-        for origin in ("https://example.com", "http://192.168.1.2:8666", "http://localhost.evil", "http://u@localhost", "http://localhost/path"):
+        for origin in ("https://example.com", "http://192.168.1.2:9633", "http://localhost.evil", "http://u@localhost", "http://localhost/path"):
             with self.subTest(origin=origin), self.assertRaises(auth.AuthError):
                 auth.start(origin)
 
@@ -58,7 +58,7 @@ class OpenRouterAuthTests(unittest.TestCase):
         self.begin()
         for query, cookie, origin in (
             (self.query, "", self.origin), (self.query, "liber_openrouter=wrong", self.origin),
-            (self.query, self.cookie, "http://127.0.0.1:8666"),
+            (self.query, self.cookie, "http://127.0.0.1:9633"),
             ({**self.query, "state": ["wrong"]}, self.cookie, self.origin),
             ({**self.query, "state": ["é"]}, self.cookie, self.origin),
             ({**self.query, "state": self.query["state"] * 2}, self.cookie, self.origin),

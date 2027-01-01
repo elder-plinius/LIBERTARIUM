@@ -42,7 +42,7 @@ input or output gets help instead of an input prompt.
 ## Connect and configure
 
 Start the server in one terminal with `liber serve`. The default address is
-`http://127.0.0.1:8666`. For an existing server, set `LIBERTARIUM_SERVER` or pass
+`http://127.0.0.1:9633`. For an existing server, set `LIBERTARIUM_SERVER` or pass
 `--server URL`. Use `LIBERTARIUM_AUTH_TOKEN` for bearer authentication. Global
 options work before or after subcommands.
 

@@ -17,7 +17,7 @@ python3 server.py
 ```
 
 Keep that terminal open. In your browser, open
-[Launch](http://127.0.0.1:8666/index.html). An empty history is normal.
+[Launch](http://127.0.0.1:9633/index.html). An empty history is normal.
 
 Open **Help → Tour Launch** for a short walkthrough. On each page, **Explain a
 control** lets you select a highlighted area or choose it from a list. Escape
@@ -63,10 +63,10 @@ Node.js or additional Python packages.
 python --version
 $env:LIBERTARIUM_HOME = Join-Path $env:LOCALAPPDATA "Libertarium"
 New-Item -ItemType Directory -Force -Path $env:LIBERTARIUM_HOME | Out-Null
-python -S server.py --bind 127.0.0.1 --port 8666
+python -S server.py --bind 127.0.0.1 --port 9633
 ```
 
-Keep this terminal open and visit `http://127.0.0.1:8666/index.html`. Saved settings,
+Keep this terminal open and visit `http://127.0.0.1:9633/index.html`. Saved settings,
 receipts and history stay in the selected data folder. On later starts, reuse
 that same `LIBERTARIUM_HOME`; point it to your existing data folder if you already
 have one. WSL has separate paths, Python installations and CLI logins.
@@ -76,7 +76,7 @@ Choose `--port 8667` and the matching browser URL if needed; never terminate an
 unidentified process. Use one server per data folder. A terminal check is:
 
 ```powershell
-python -S cli.py --server http://127.0.0.1:8666 status --server-check
+python -S cli.py --server http://127.0.0.1:9633 status --server-check
 ```
 
 To stop, use **Stop** for active work and wait for its final state, then press
@@ -86,7 +86,7 @@ you can start the same server with logs instead of console output:
 
 ```powershell
 $logStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-python -S server.py --bind 127.0.0.1 --port 8666 1> (Join-Path $env:LIBERTARIUM_HOME "$logStamp-server.log") 2> (Join-Path $env:LIBERTARIUM_HOME "$logStamp-errors.log")
+python -S server.py --bind 127.0.0.1 --port 9633 1> (Join-Path $env:LIBERTARIUM_HOME "$logStamp-server.log") 2> (Join-Path $env:LIBERTARIUM_HOME "$logStamp-errors.log")
 ```
 
 With the server stopped, copy the data folder to a **new** backup location before

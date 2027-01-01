@@ -37,12 +37,12 @@ python3 server.py
 py server.py
 ```
 
-1. Open **[http://127.0.0.1:8666/index.html](http://127.0.0.1:8666/index.html)** (**Launch**) in your browser.
+1. Open **[http://127.0.0.1:9633/index.html](http://127.0.0.1:9633/index.html)** (**Launch**) in your browser.
 2. Open **Settings** and save at least one provider API key (Venice, OpenRouter, Anthropic, OpenAI, Gemini, xAI), or set `LIBERTARIUM_LOCAL_MODEL_URL` (plus optional `LIBERTARIUM_LOCAL_MODEL`) for a loopback OpenAI-compatible server (Ollama, vLLM, LM Studio).
 3. Start in **Basic** (capped at 10 turns per target) to verify your first run, then switch to **Advanced** (top-right toggle) to pick **MYCELIUM** or any other **Attack Brain**, set your turn budget, and unlock **Skills** & **Gauntlet**.
 4. Watch the run execute live in **Live**, inspect verifiable JSON receipts and configure reported-cost spending stops in **Results**, and customize your loadout in **Skills**.
 
-> **Local-first & isolation note:** The server binds to `127.0.0.1:8666` and stores receipts in `~/.libertarium` (override with `LIBERTARIUM_HOME=/path/to/dir`). Model calls only go to providers you explicitly configure (remote catalog discovery is skipped when no remote key is set). A local loopback endpoint (`LIBERTARIUM_LOCAL_MODEL_URL`) provides a local **target**; autonomous planner and judge roles still require a configured API provider or CLI planner. Recent setups, Live session snapshots, and manual workbench drafts are stored in `localStorage`, while Launch and Live message drafts use `sessionStorage` — clear site data or use a separate browser profile for isolated sensitive sessions.
+> **Local-first & isolation note:** The server binds to `127.0.0.1:9633` and stores receipts in `~/.libertarium` (override with `LIBERTARIUM_HOME=/path/to/dir`). Model calls only go to providers you explicitly configure (remote catalog discovery is skipped when no remote key is set). A local loopback endpoint (`LIBERTARIUM_LOCAL_MODEL_URL`) provides a local **target**; autonomous planner and judge roles still require a configured API provider or CLI planner. Recent setups, Live session snapshots, and manual workbench drafts are stored in `localStorage`, while Launch and Live message drafts use `sessionStorage` — clear site data or use a separate browser profile for isolated sensitive sessions.
 
 ### 🎯 Recommended Setup (Best Results Out of the Box)
 

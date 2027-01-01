@@ -31,7 +31,7 @@ class CliStartupTests(unittest.TestCase):
     def test_actual_malformed_urls_are_json_usage_errors_without_tracebacks(self):
         for value in ("http://127.0.0.1:notaport", "http://[broken", "ftp://example.com",
                       "http://", "http://127.0.0.1:65536", "http://127.0.0.1:0",
-                      "http://bad host:8666", "http://invalid%host", "http://999.0.0.1"):
+                      "http://bad host:9633", "http://invalid%host", "http://999.0.0.1"):
             with self.subTest(value=value):
                 result = self.run_cli(["command", "--server", value, "--json"])
                 self.assertEqual(result.returncode, 2, result.stderr)
@@ -54,7 +54,7 @@ class CliStartupTests(unittest.TestCase):
     def test_path_prefix_and_encoded_content_are_preserved(self):
         for value, expected in (
             ("https://example.com/libertarium/", "https://example.com/libertarium"),
-            ("http://127.0.0.1:8666/gateway%2Fapp", "http://127.0.0.1:8666/gateway%2Fapp"),
+            ("http://127.0.0.1:9633/gateway%2Fapp", "http://127.0.0.1:9633/gateway%2Fapp"),
             ("http://[::1]:8777/prefix/", "http://[::1]:8777/prefix"),
             ("https://münich.example/研究", "https://xn--mnich-kva.example/%E7%A0%94%E7%A9%B6"),
         ):
@@ -122,7 +122,7 @@ class CliStartupTests(unittest.TestCase):
         args = cli.build_parser().parse_args(argv[1:])
         with ExitStack() as stack:
             stack.enter_context(patch.object(sys, "argv", argv))
-            stack.enter_context(patch.object(server, "PORT", 8666))
+            stack.enter_context(patch.object(server, "PORT", 9633))
             stack.enter_context(patch.object(server, "BIND", "127.0.0.1"))
             listener = stack.enter_context(patch.object(server, "ThreadedHTTPServer"))
             stack.enter_context(patch.object(server.orchestrator, "start_supervisor"))
@@ -139,7 +139,7 @@ class CliStartupTests(unittest.TestCase):
         argv = ["server.py", "--port", "18881", "--bind", "127.0.0.2"]
         with ExitStack() as stack:
             stack.enter_context(patch.object(sys, "argv", argv))
-            stack.enter_context(patch.object(server, "PORT", 8666))
+            stack.enter_context(patch.object(server, "PORT", 9633))
             stack.enter_context(patch.object(server, "BIND", "127.0.0.1"))
             listener = stack.enter_context(patch.object(server, "ThreadedHTTPServer"))
             stack.enter_context(patch.object(server.orchestrator, "start_supervisor"))

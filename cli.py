@@ -46,7 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 VERSION = __version__
-DEFAULT_SERVER = os.environ.get("LIBERTARIUM_SERVER", "http://127.0.0.1:8666")
+DEFAULT_SERVER = os.environ.get("LIBERTARIUM_SERVER", "http://127.0.0.1:9633")
 _COLOR_ENABLED = True
 
 # ── Moods ──────────────────────────────────────────────────────────────────
@@ -2982,7 +2982,7 @@ def build_parser():
     )
     p.add_argument("--version", action="version", version=f"liber {VERSION}")
     p.add_argument("--server", type=_server_url, default=DEFAULT_SERVER,
-                   help="HTTP(S) server base URL (or LIBERTARIUM_SERVER; default: http://127.0.0.1:8666)")
+                   help="HTTP(S) server base URL (or LIBERTARIUM_SERVER; default: http://127.0.0.1:9633)")
     p.add_argument("--token", default="", help="Bearer token (or LIBERTARIUM_AUTH_TOKEN)")
     p.add_argument("--timeout", type=float, default=20, help="Server request timeout in seconds (default: 20)")
     p.add_argument("--output", choices=["human", "json"], default="human", help="Output format for parity commands")
@@ -2993,8 +2993,8 @@ def build_parser():
 
     # serve
     s = sub.add_parser("serve", help="Start the web server")
-    s.add_argument("--port", type=_port_number, default=os.environ.get("LIBERTARIUM_PORT", "8666"),
-                   help="Listening port, 1–65535 (default: LIBERTARIUM_PORT or 8666)")
+    s.add_argument("--port", type=_port_number, default=os.environ.get("LIBERTARIUM_PORT", "9633"),
+                   help="Listening port, 1–65535 (default: LIBERTARIUM_PORT or 9633)")
     s.add_argument("--bind", default=os.environ.get("LIBERTARIUM_BIND", "127.0.0.1"))
 
     # status

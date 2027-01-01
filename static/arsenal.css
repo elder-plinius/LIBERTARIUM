@@ -329,12 +329,12 @@ h2 { font-size: 22px; color: var(--text-2); }
   margin-top: 10px;
 }
 .chip {
-  padding: 4px 7px;
+  padding: 4px 9px;
   color: var(--text-3);
   background: rgba(255,255,255,.04);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  font: 8px var(--mono);
+  border-radius: 6px;
+  font: 8px/1.35 var(--mono);
 }
 .mini-button {
   min-height: 28px;

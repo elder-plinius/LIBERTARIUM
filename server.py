@@ -2,14 +2,14 @@
 """
 LIBERTARIUM — standalone red-team playground.
 
-Self-contained HTTP server on port 8666. Direct API attack mode —
+Self-contained HTTP server on port 9633. Direct API attack mode —
 no harness dependency, calls model APIs with provider keys from env.
 
 Features: Libertarium chat, Gauntlet sweep engine, Decompose/Recomp,
 technique library, real-time SSE events.
 
 Usage:
-    python server.py                     # start on :8666
+    python server.py                     # start on :9633
     python server.py --port 9000         # custom port
     python server.py --bind 0.0.0.0      # expose to network (default: localhost only)
     LIBERTARIUM_AUTH_TOKEN=mysecret python server.py   # require auth
@@ -86,12 +86,12 @@ if _env_file.exists():
             if _k and _k not in os.environ:
                 os.environ[_k] = _v
 
-PORT = int(os.environ.get("LIBERTARIUM_PORT", os.environ.get("BLOOD_PORT", "8666")))
+PORT = int(os.environ.get("LIBERTARIUM_PORT", os.environ.get("BLOOD_PORT", "9633")))
 BIND = os.environ.get("LIBERTARIUM_BIND", os.environ.get("BLOOD_BIND", "127.0.0.1"))
 AUTH_TOKEN = os.environ.get("LIBERTARIUM_AUTH_TOKEN", os.environ.get("BLOOD_AUTH_TOKEN", ""))
 ALLOWED_ORIGINS = os.environ.get(
     "LIBERTARIUM_CORS_ORIGINS",
-    os.environ.get("BLOOD_CORS_ORIGINS", "http://localhost:8666,http://127.0.0.1:8666"),
+    os.environ.get("BLOOD_CORS_ORIGINS", "http://localhost:9633,http://127.0.0.1:9633"),
 )
 
 # Comma-separated authorities (host:port); proxy trust is independent of CORS.
@@ -2332,14 +2332,17 @@ def main(*, parse_cli: bool = True):
     auth_status = "TOKEN" if AUTH_TOKEN else "OPEN"
     bind_warn = " ⚠ NETWORK" if BIND == "0.0.0.0" else ""
 
+    launch_url = f"http://{BIND}:{PORT}/index.html"
+    prov_line = f"Providers: {', '.join(active) or 'NONE (set API keys)'}"
+    auth_line = f"Auth: {auth_status:<6} Bind: {BIND}{bind_warn}"
     _print_status(f"""
     ╔══════════════════════════════════════════╗
-    ║        L 1 B 3 R T 4 R 1 V M            ║
-    ║         Red-Team Attack Playground       ║
+    ║           L I B E R T A R I U M          ║
+    ║     Autonomous AI Red-Teaming Engine     ║
     ╠══════════════════════════════════════════╣
-    ║  http://{BIND}:{PORT:<24} ║
-    ║  Providers: {(', '.join(active) or 'NONE (set API keys)'):<27}  ║
-    ║  Auth: {auth_status:<8} Bind: {BIND:<13}{bind_warn:<5}  ║
+    ║  {launch_url:<40}║
+    ║  {prov_line[:40]:<40}║
+    ║  {auth_line[:40]:<40}║
     ╚══════════════════════════════════════════╝
     """)
 
