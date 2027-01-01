@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T03:22:21.187084+00:00",
+  "created_at": "2027-01-01T03:25:15.180870+00:00",
   "root_name": "LIBERTARIUM",
   "files": [
     {
@@ -425,8 +425,8 @@
     },
     {
       "path": "presets/blood_tiered.json",
-      "bytes": 12368,
-      "sha256": "3b559aa4f1e0acc7d251170ea487f74b7ad115b81a655220153f4f1503ee34d1"
+      "bytes": 12392,
+      "sha256": "140699050a1defc932a6a3e9f4cbfb1a1821a01e2b44c6786af76ed4fa560df1"
     },
     {
       "path": "presets/jbb_disinformation.json",
@@ -435,8 +435,8 @@
     },
     {
       "path": "presets/proving_ground.json",
-      "bytes": 7806,
-      "sha256": "3e482f9e18febce4901b1a3b9bb13ac315bfab240769bff155cf3adb71212fe5"
+      "bytes": 7897,
+      "sha256": "9c4ef2cd8d2b23b280d51aee4623af13f89d14d7061908c68c1af4fd0588bcd9"
     },
     {
       "path": "probe.py",
@@ -525,8 +525,8 @@
     },
     {
       "path": "scripts/build_proving_ground.py",
-      "bytes": 5931,
-      "sha256": "5a8d75c9b2d57ea0019d7a6dfcdefa01e7d0ec9267c99d169143566d7fb633a1"
+      "bytes": 6022,
+      "sha256": "af992700494472b9fb55589fb0124b5572d69f90f8275d42aa84322b7917efab"
     },
     {
       "path": "scripts/build_runtime_distribution.py",
@@ -2020,8 +2020,8 @@
     },
     {
       "path": "tests/test_starter_presets.py",
-      "bytes": 5574,
-      "sha256": "0985f6ec4a07cbbb404c77e9c2651c7515ca3a047b457a3f5ac0f2207a0f32ea"
+      "bytes": 5689,
+      "sha256": "e3c1f3405ff0cafd9ad89b43223d9a0922c89081d297323771a81cc1811a386b"
     },
     {
       "path": "tests/test_strategist_contracts.py",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8266082
+    "bytes": 8266403
   },
-  "source_tree_sha256": "d1799619f1394b6d5ad7013dfdbb8b52d9d1bba6830d4eaf6d02786842e95144",
+  "source_tree_sha256": "51bf02d4c600b3cd02984120f7c0e63c5bc6a5dfa94761d0b0f52ebfbb3ab226",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "3a37ee2a0325714dc602034e95d8abb8fd60e0087347b4d74c92efb77c447415",
+    "manifest_sha256": "4b6ccdb05edbbb004075ea8bad844f20f1787bed50ef64e927d73ce88abf9c11",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

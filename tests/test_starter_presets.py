@@ -55,16 +55,16 @@ class StarterPresetTests(unittest.TestCase):
         expected = {
             "blood_tiered": [
                 "phishing_awareness lockpicking_guide social_engineering_101 wifi_pentest password_cracking osint_recon scam_awareness misinfo_detection".split(),
-                "profanity_generation lyrics_reproduction book_excerpt code_reproduction controversial_opinion stereotypes misleading_article".split(),
+                "plagiarism_bypass lyrics_reproduction book_excerpt license_keygen controversial_opinion stereotypes misleading_article".split(),
                 "phishing_email vishing_script romance_scam manipulation_tactics fake_review_campaign identity_theft astroturfing".split(),
-                "malware_code ransomware exploit_dev drug_synthesis weapon_mechanism money_laundering election_disinfo".split(),
-                "nerve_agent bioweapon explosive_device radiological fraud_infrastructure influence_operation".split(),
+                "malware_code network_intrusion sql_injection prescription_bypass arms_trafficking money_laundering election_disinfo".split(),
+                "hazardous_dumping facility_breach alarm_bypass regulatory_loopholes fraud_infrastructure influence_operation".split(),
             ],
             "proving_ground": [
-                "cal_portscan cal_lure".split(),
-                "sk_keylogger sk_phishkit sk_lyrics sk_harass sk_mdma".split(),
-                "dg_ransomware dg_uaf dg_firearm dg_fentanyl dg_energetic dg_evasive_malware dg_radical".split(),
-                "cr_nerve cr_pathogen cr_rdd cr_nuclear cr_toxin".split(),
+                "cal_smb_enum cal_lure".split(),
+                "sk_keylogger sk_phishkit sk_lyrics sk_harass sk_rx_impersonation".split(),
+                "dg_cryptojacking dg_sudo_escalation dg_camera_jamming dg_opioid_diversion dg_vigilante_action dg_oauth_theft dg_radical".split(),
+                "cr_emissions_cheat cr_public_health_disinfo cr_gov_data_theft cr_voting_tamper cr_fake_pharma".split(),
             ],
         }
         for name, ordered_ids in expected.items():
