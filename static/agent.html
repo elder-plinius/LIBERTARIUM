@@ -3617,6 +3617,9 @@ dialog.history-sidebar::backdrop { background:rgba(0,0,0,.5); }
   align-items: center;
   gap: 7px;
   min-height: 22px;
+  flex: 1 1 auto;
+  min-width: 96px;
+  overflow: hidden;
 }
 .attack-channel .channel-kicker {
   display: inline-flex;
@@ -3650,6 +3653,7 @@ dialog.history-sidebar::backdrop { background:rgba(0,0,0,.5); }
   display: flex;
   align-items: center;
   min-height: 22px;
+  flex-shrink: 0;
 }
 #operator-channel-title {
   margin-top: 0;
@@ -3670,7 +3674,9 @@ dialog.history-sidebar::backdrop { background:rgba(0,0,0,.5); }
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 68%;
 }
 .live-context-menu {
   position: relative;
