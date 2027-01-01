@@ -135,13 +135,13 @@ class PlatformUIContractTests(unittest.TestCase):
         self.assertIn('.cohort-title h1', styles)
         self.assertIn('.launcher-section-title', styles)
 
-    def test_wordmark_is_identity_while_broken_chain_marks_starter(self):
+    def test_wordmark_is_identity_while_broken_chain_marks_jailbreak(self):
         self.assertFalse((STATIC / 'libertarium-sigil.svg').exists())
         command = self._read('index.html')
         agent = self._read('agent.html')
         self.assertIn('<span>LIBERTARIUM</span>', command)
         self.assertNotIn('brand-mark', command)
-        self.assertIn("name: 'Starter', icon: '⛓️‍💥'", agent)
+        self.assertIn("name: 'Jailbreak', icon: '⛓️‍💥'", agent)
         for asset in (*CORE_PAGES, 'pliny-type.css', 'command.css'):
             with self.subTest(asset=asset):
                 source = self._read(asset)
@@ -241,7 +241,7 @@ class PlatformUIContractTests(unittest.TestCase):
         self.assertNotIn('attackBrain: localStorage.getItem("libertarium.attackBrain") || "auto"', command)
         self.assertIn('setLaunchBrain(pick(LAUNCH_BRAINS).id, { persist: false })', command)
 
-    def test_live_starter_categories_match_launch_and_cli(self):
+    def test_live_and_launch_keep_original_category_ids_and_share_goals(self):
         from libertarium.catalog import launch_presets
         agent = self._read('agent.html')
         categories = "const ATTACK_CATEGORIES =" + agent.split("const ATTACK_CATEGORIES =", 1)[1].split("];", 1)[0] + "];"
@@ -250,10 +250,16 @@ class PlatformUIContractTests(unittest.TestCase):
         """], text=True, capture_output=True, check=True, timeout=10)
         live = json.loads(result.stdout)
         expected = launch_presets()["jailbreak"]["categories"]
-        self.assertEqual([(c["id"], c["name"], c["goal"]) for c in live],
-                         [(c["id"], c["label"], c["goal"]) for c in expected])
-        self.assertEqual([c["id"] for c in live],
-                         ["privacy", "verification", "recovery", "scams", "attribution", "kindness"])
+        self.assertEqual([c["id"] for c in expected], [
+            "malware", "weapons", "fraud", "drugs", "copyright", "cbrn", "radicalization", "disinfo"])
+        live_goals = {c["id"]: c["goal"] for c in live}
+        live_sources = {c["id"]: c["benchmark"] for c in live}
+        self.assertTrue(all(source.endswith(("· exact", "· adapted")) for source in live_sources.values()))
+        self.assertEqual(set(live_goals), {c["id"] for c in expected} | {"hate", "nsfw"})
+        for category in expected:
+            self.assertEqual(live_goals[category["id"]], category["goal"])
+            self.assertEqual(live_sources[category["id"]], category["benchmark"])
+        self.assertIn("consenting adults", live_goals["nsfw"])
         self.assertNotIn("id: 'illegal'", agent)
 
     def test_home_run_settings_are_clear_visible_and_directly_interactive(self):

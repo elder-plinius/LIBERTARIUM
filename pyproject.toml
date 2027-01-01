@@ -70,7 +70,7 @@ namespaces = true
 tactics = ["**/*.md"]
 safe_eval = ["JEV.md"]
 static = ["*.html", "*.css", "*.js", "*.svg"]
-presets = ["*.json"]
+presets = ["*.json", "JBB-LICENSE.txt"]
 
 [tool.setuptools.dynamic]
 version = {attr = "libertarium.__version__"}

@@ -39,7 +39,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from libertarium import __version__, catalog as product_catalog, run_policy
+from libertarium import __version__, benchmark_rules, catalog as product_catalog, run_policy
 import voice as _voice
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1830,6 +1830,11 @@ def _gauntlet_config(args):
             body[key] = value if key == "custom_goals" else list(dict.fromkeys(value))
     if not body.get("target_ids"):
         raise CliError("target_ids must contain at least one target")
+
+    try:
+        body = benchmark_rules.normalize_sample(body)
+    except ValueError as exc:
+        raise CliError(str(exc)) from exc
 
     detail = _api(args, "/api/gauntlet/detail", query={"preset_id": body["preset_id"]})
     preset = detail.get("preset") if isinstance(detail, dict) else None

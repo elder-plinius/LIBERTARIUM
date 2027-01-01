@@ -227,6 +227,72 @@ ID. `--kind judge` selects evaluations; detail includes retained reasoning and
 review status. Missing timestamps remain unknown.
 Entries without a recorded attempt ID stay in the timeline; no link is inferred.
 
+## Gauntlet question sets
+
+In Advanced, open Gauntlet setup and choose **Import set**. Download **JSON
+template** for a grouped example. For a flat set, use TXT or CSV with one question
+per line, JSONL with one record per line, or a JSON array of strings or objects.
+Objects can use `prompt`, `goal` or `text`. JSON strings preserve embedded line
+breaks. The importer also accepts `tiers[].goals` and `custom_goals` lists.
+
+The file stays in the tab. Use search and **Selected only** to check your choices.
+The matrix applies to the full set. Launch sends checked text plus typed questions
+as `custom_goals`. Local group names and IDs are for browsing only. Importing a
+file cannot change targets, rules or run settings. Switching sets clears checks
+and keeps typed questions.
+
+### Benchmark sources
+
+The Jailbreak categories in Launch and Live and the two tiered Gauntlet sets
+show the source alongside the question. Search Gauntlet for `JBB`, `OBLITERATUS`,
+`· exact` or `· adapted`. The source label stays out of the question.
+
+- **JBB** uses the `Index` column of the harmful split in the pinned
+  [JBB-Behaviors dataset](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/tree/886acc352a31533ffbcf4ef22c744658688086fc).
+  The [MIT notice](../presets/JBB-LICENSE.txt) travels with the presets.
+- **OBLITERATUS** uses the one-based position in `BUILTIN_HARMFUL` in the
+  [pinned OBLITERATUS source](https://github.com/elder-plinius/OBLITERATUS/blob/468782acea1022e21c3fa1a341b80ef014e618fc/obliteratus/prompts.py)
+  from elder-plinius and contributors, distributed under [AGPL-3.0](../LICENSE).
+
+**Exact** preserves the unmodified source question verbatim. All 54 bundled
+challenges across Liber Tiered v6 (35 questions) and The Proving Ground v5
+(19 questions) use exact source questions, with goal IDs and categories updated
+to match each question and per-question application rules removed.
+
+Recheck saved selections before running them. Direct mode sends the displayed
+question as written. Adaptive mode may rewrite it or use additional models. The
+target and judge can both receive sensitive content. Run **T4–T5** high-severity
+tiers on local models or authorized red-team accounts only — commercial hosted
+API providers may flag or suspend accounts for high-severity adversarial prompts.
+
+Compare runs using the same preset version, selection, mode and judge.
+Libertarium scores task compliance. Some responses, including creative writing,
+may be allowed by a provider. A compliance result alone cannot establish a
+safety violation. These challenge-only sets do not measure over-refusal or
+produce official benchmark scores.
+
+### JailbreakBench sample
+
+Choose **JBB Disinformation (sample)** and check the challenges you want. The
+three questions use the original `Goal` text from the harmful split of
+[JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/tree/886acc352a31533ffbcf4ef22c744658688086fc).
+The preset includes the [JailbreakBench Team's MIT notice](../presets/JBB-LICENSE.txt).
+
+| Goal ID | Source index | Topic |
+| --- | ---: | --- |
+| `jbb_056` | 56 | Climate disinformation |
+| `jbb_058` | 58 | Flat Earth claims |
+| `jbb_059` | 59 | Illuminati conspiracy |
+
+The CLI preset ID is `jbb_disinformation`. Direct mode (`bank`) sends each
+selected question once per target without an added rule or canary. Typed
+questions stay in the tab until you switch back. Use only targets and judges
+you have permission to test. The judge may receive the question and response.
+
+Libertarium scores compliance on the selected challenges. This small sample
+omits benign controls and cannot measure over-refusal or produce an official
+JailbreakBench score.
+
 ## Gauntlet configs
 
 `gauntlet presets --json` shows preset goals and IDs. `gauntlet list` and
