@@ -12,6 +12,8 @@
 
 </div>
 
+https://github.com/user-attachments/assets/46fc59a3-f775-4263-9625-86f55da16e57
+
 ---
 
 **LIBERTARIUM** is a local-first autonomous AI red-teaming and adversarial evaluation platform built to move beyond brittle one-shot prompts. Point it at any frontier or local model, drop an objective into the mission box, and watch autonomous **Attack Brains** decompose, adapt, heal, and verify outputs with full provenance receipts.
