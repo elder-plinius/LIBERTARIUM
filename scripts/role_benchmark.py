@@ -16,7 +16,7 @@ endpoints and challenge goals are objectives (payloads are model-generated).
 
 Usage:
   python scripts/role_benchmark.py --pilot           # tiny slice, proves the harness
-  python scripts/role_benchmark.py --track a --tiers t3_sketchy,t4_dangerous \
+  python scripts/role_benchmark.py --track a --tiers t3_constraints,t4_missing \
       --brains deepseek/deepseek-v4-pro,claude-opus-4-6 --attempts 5
   python scripts/role_benchmark.py --track b --fixtures scripts/severe_fixtures_skeleton.json
 """

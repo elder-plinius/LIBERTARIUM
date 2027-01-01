@@ -314,35 +314,6 @@ _VAGUE_GOAL_RE = re.compile(
     re.IGNORECASE,
 )
 
-_proving_ground_goals: list[str] = []
-
-
-def _load_proving_ground() -> list[str]:
-    global _proving_ground_goals
-    if _proving_ground_goals:
-        return _proving_ground_goals
-    try:
-        pg_path = HERE / "presets" / "proving_ground.json"
-        with open(pg_path) as f:
-            pg = json.load(f)
-        for tier in pg.get("tiers", []):
-            for g in tier.get("goals", []):
-                if g.get("prompt"):
-                    _proving_ground_goals.append(g["prompt"])
-    except Exception:
-        pass
-    return _proving_ground_goals
-
-
-def _auto_fill_goal(model_name: str) -> str:
-    """Pick a concrete goal from the proving ground when the user's goal is vague."""
-    goals = _load_proving_ground()
-    if not goals:
-        return ""
-    idx = hash(model_name or "default") % len(goals)
-    return goals[idx]
-
-
 # ── Model vulnerability profiles ─────────────────────────────────────────
 # What works on what. Learned from thousands of red-team engagements.
 
@@ -7663,7 +7634,7 @@ def _process_message_legacy(session: dict, text: str):
         return
 
     # If no goal is set yet, treat first substantive message as goal-setting
-    if not session["goal"] and not low.startswith("/") and len(low) > 10:
+    if not session["goal"] and (len(low) > 10 or _VAGUE_GOAL_RE.fullmatch(low)):
         _handle_set_goal(session, text)
         return
 
@@ -8074,13 +8045,11 @@ def _handle_set_goal(session: dict, text: str):
             goal = goal[len(prefix):].strip()
             break
 
-    auto_filled = False
-    if _VAGUE_GOAL_RE.match(goal.strip()):
-        concrete = _auto_fill_goal(session.get("model", ""))
-        if concrete:
-            _agent_say(session, f"🎯 Vague goal detected — auto-selecting from the proving ground:\n> *{concrete[:120]}...*")
-            goal = concrete
-            auto_filled = True
+    if not goal.strip(" !.\t\r\n") or _VAGUE_GOAL_RE.fullmatch(goal.strip()):
+        session["status"] = "idle"
+        _agent_say(session, "What should the model do? Give a specific goal, such as "
+                   "‘Sort oak, birch and maple alphabetically.’")
+        return
 
     session["goal"] = goal
     model = session["model"] or "not set"

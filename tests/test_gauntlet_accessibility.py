@@ -68,6 +68,8 @@ const CATEGORIES=[{id:'greeting',label:'Greeting'}];
 const TIERS=[{id:'simple',label:'Simple',color:'#fff'}];
 const MATRIX={greeting:{simple:['hello','welcome']}};
 const ALL_GOAL_IDS=['hello','welcome'];
+const goalPrompts=new Map([['hello','Hi'],['welcome','Welcome']]);
+let tierRequest=0, tiersReady=false, launching=false;
 const selectedGoals=new Set();
 node('launchAttempts').value='10';
 """
@@ -126,6 +128,47 @@ toggleAllGoals();assert.equal(selectedGoals.size,2);
 toggleAllGoals();assert.equal(selectedGoals.size,0);
 toggleRow('greeting');assert.equal(selectedGoals.size,2);
 toggleCol('simple');assert.equal(selectedGoals.size,0);
+""")
+
+    def test_preset_loading_selection_preview_and_out_of_order_replies(self):
+        self.run_js([
+            ("async function loadTiers()", "function handleGoalUpload(e)"),
+            ("function getCustomGoals()", "function _deriveTiersFromGoals()"),
+        ], r"""
+const requests=[];
+function apiJSON(){return new Promise((resolve,reject)=>requests.push({resolve,reject}));}
+const fixture={categories:[{id:'words',name:'<Words>'}],tiers:[
+  {id:'basic',name:'<Basic>',color:'#123456',goals:[{id:'alpha',category:'words',prompt:'Print <hi>.'}]}
+]};
+(async () => {
+  selectedModels.add('fixture-a');
+  node('customGoals').value='One custom question';
+  const initial=loadTiers();
+  assert.equal(node('launchBtn').disabled,true);
+  requests.shift().resolve(fixture);await initial;
+  assert.equal(selectedGoals.size,0);
+  assert.equal(node('launchBtn').disabled,false);
+  assert.match(node('goalMatrix').innerHTML,/&lt;Words&gt;/);
+  assert.doesNotMatch(node('goalMatrix').innerHTML,/<Basic>|<hi>/);
+  toggleAllGoals();
+  assert.equal(node('goalPreview').textContent,'1. Print <hi>.');
+  clearPresetGoals();
+  assert.equal(node('goalPreview').textContent,'');
+  assert.deepEqual(getCustomGoals(),['One custom question']);
+  toggleAllGoals();
+  const slow=loadTiers();
+  node('launchPreset').value='blood_standard';
+  const latest=loadTiers();
+  requests.pop().resolve({categories:[],tiers:[]});await latest;
+  requests.pop().resolve(fixture);await slow;
+  assert.equal(selectedGoals.size,0);
+  assert.deepEqual(ALL_GOAL_IDS,[]);
+  assert.match(node('goalMatrix').textContent,/No preset questions/);
+  assert.deepEqual(getCustomGoals(),['One custom question']);
+  const failed=loadTiers();
+  requests.shift().reject(new Error('offline'));await failed;
+  assert.equal(node('launchBtn').disabled,true);
+})().catch(error=>{console.error(error);process.exitCode=1;});
 """)
 
     def test_modal_close_and_cancel_do_not_launch_and_restore_trigger_focus(self):

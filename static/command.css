@@ -1768,6 +1768,16 @@ body.launch-home .mission-presets {
   min-width: 0;
 }
 
+#mission-goal-preview {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#mission-goal-preview::before { content: "Goal · "; color: var(--amber); }
+#mission-goal-preview:empty { display: none; }
+
 body.launch-home .mission-preset-group {
   min-width: 0;
   padding: 10px 11px;

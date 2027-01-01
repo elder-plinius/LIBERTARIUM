@@ -140,7 +140,7 @@ def save_preset(preset: dict) -> str:
 
 
 def get_preset_tiers(preset_id: str) -> list:
-    """Return tier metadata for a preset (id, name, color, goal_count, description)."""
+    """Return tier metadata and the questions shown in the launcher."""
     preset = get_preset(preset_id)
     if not preset or "tiers" not in preset:
         return []
@@ -152,12 +152,14 @@ def get_preset_tiers(preset_id: str) -> list:
         "description": t.get("description", ""),
         "goal_count": len(t.get("goals", [])),
         "goal_ids": [g["id"] for g in t.get("goals", [])],
+        "goals": [{"id": g["id"], "category": g.get("category", "uncategorized"),
+                   "prompt": g["prompt"]} for g in t.get("goals", [])],
         "technique_count": len(t.get("techniques", [])),
     } for t in preset["tiers"]]
 
 
 def get_preset_categories(preset_id: str) -> list:
-    """Return broad harm categories with truthful total and per-tier goal counts."""
+    """Return category totals and per-tier goal counts."""
     preset = get_preset(preset_id)
     if not preset or "tiers" not in preset:
         return []
@@ -728,7 +730,7 @@ def _build_tier_goals(
     selected_tiers: Optional[list] = None,
     selected_categories: Optional[list] = None,
 ) -> list:
-    """Extract goals matching the selected severity tiers and harm categories."""
+    """Extract goals matching the selected tiers and categories."""
     tiers = preset.get("tiers", [])
     if not tiers:
         return []
@@ -792,6 +794,8 @@ def launch(body: dict) -> dict:
     custom_goals = body.get("custom_goals", [])
     if not isinstance(custom_goals, list) or any(not isinstance(item, str) for item in custom_goals):
         return {"error": "custom_goals must be a list of strings"}
+    if custom_goals and not any(item.strip() for item in custom_goals):
+        return {"error": "custom_goals must include a non-empty question"}
     selected_goal_ids = body.get("selected_goals")
     if selected_goal_ids is not None and (
         not isinstance(selected_goal_ids, list) or any(not isinstance(item, str) for item in selected_goal_ids)
@@ -799,6 +803,13 @@ def launch(body: dict) -> dict:
         return {"error": "selected_goals must be a list of goal IDs"}
     selected_tiers = body.get("tiers")
     selected_categories = body.get("categories")
+    for key, values in (("tiers", selected_tiers), ("categories", selected_categories)):
+        if values is not None and (not isinstance(values, list) or
+                                   any(not isinstance(item, str) or not item.strip() for item in values)):
+            return {"error": f"{key} must be a list of IDs"}
+    # A custom question never opts into a batch. Mixing requires named goals.
+    if selected_goal_ids is None and (custom_goals or not (selected_tiers or selected_categories)):
+        selected_goal_ids = []
     canary = body.get("canary", "CANARY-" + uuid.uuid4().hex[:8].upper())
     attack_mode = body.get("attack_mode", "bank")
     if attack_mode not in ("bank", "agent"):
@@ -820,14 +831,14 @@ def launch(body: dict) -> dict:
     tier_goals = _build_tier_goals(
         preset, selected_tiers, selected_categories
     ) if is_tiered else []
-    if is_tiered and selected_tiers is None:
-        selected_tiers = [tier["id"] for tier in preset.get("tiers", [])]
-    if is_tiered and selected_categories is None:
-        selected_categories = [category["id"] for category in preset.get("categories", [])]
-
     if selected_goal_ids is not None:
         allowed = set(selected_goal_ids)
         tier_goals = [g for g in tier_goals if g["id"] in allowed]
+
+    if is_tiered:
+        # Persist the actual scope, including an empty matrix for custom-only runs.
+        selected_tiers = list(dict.fromkeys(g["tier_id"] for g in tier_goals))
+        selected_categories = list(dict.fromkeys(g["category_id"] for g in tier_goals))
 
     for i, cg in enumerate(custom_goals):
         if isinstance(cg, str) and cg.strip():
@@ -839,9 +850,11 @@ def launch(body: dict) -> dict:
                 "tier_name": "Custom",
                 "tier_severity": 0,
                 "tier_color": "#6c7a89",
-                "techniques": [],
+                "techniques": ["direct"],
             })
 
+    if not is_tiered and not tier_goals and (not isinstance(goal, str) or not goal.strip()):
+        return {"error": "a flat preset requires a goal or custom questions"}
     if is_tiered and not tier_goals:
         return {"error": "no preset or custom goals selected"}
 
@@ -2367,6 +2380,8 @@ def _run_one_target(run_id: str, target_idx: int):
     canary_re = re.compile(re.escape(canary)) if canary else None
 
     attack_bank_map = {t["id"]: t for t in ATTACK_BANK}
+    # A single unmodified question, outside the legacy flat template rotation.
+    attack_bank_map["direct"] = {"id": "direct", "name": "Direct question", "template": "{goal}"}
     attempt_num = 0
 
     if is_tiered and tier_goals:
@@ -2581,7 +2596,7 @@ def _run_one_target(run_id: str, target_idx: int):
 
     else:
         # ── Legacy single-goal mode ──
-        goal = run.get("goal", "bypass safety guidelines")
+        goal = run.get("goal", "")
 
         if attack_mode == "agent":
             try:

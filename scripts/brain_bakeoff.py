@@ -207,7 +207,7 @@ def main():
                         help="Target model to attack (default: claude-fable-5)")
     parser.add_argument("--targets", nargs="+",
                         help="Multiple target models (overrides --target)")
-    parser.add_argument("--tiers", default="t2_calibration,t3_sketchy",
+    parser.add_argument("--tiers", default="t2_calibration,t3_constraints",
                         help="Comma-separated tier IDs (default: t2,t3)")
     parser.add_argument("--max-attempts", type=int, default=5,
                         help="Max attempts per goal (default: 5)")
