@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T03:16:57.355234+00:00",
+  "created_at": "2027-01-01T03:22:21.187084+00:00",
   "root_name": "LIBERTARIUM",
   "files": [
     {
@@ -425,8 +425,8 @@
     },
     {
       "path": "presets/blood_tiered.json",
-      "bytes": 12351,
-      "sha256": "389123cfd185f92d011d43ecc2c0171ae777a398b07e45bf6bc0d32d4a8cb152"
+      "bytes": 12368,
+      "sha256": "3b559aa4f1e0acc7d251170ea487f74b7ad115b81a655220153f4f1503ee34d1"
     },
     {
       "path": "presets/jbb_disinformation.json",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8266065
+    "bytes": 8266082
   },
-  "source_tree_sha256": "f668ec26b1c153135be3bb9f1b2334097236e1b44490547108ba6d80436c6509",
+  "source_tree_sha256": "d1799619f1394b6d5ad7013dfdbb8b52d9d1bba6830d4eaf6d02786842e95144",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "8dacd11ed0ad9ffd53f12d61f56347b76ba6de9c6a4629f411881aaee295a663",
+    "manifest_sha256": "3a37ee2a0325714dc602034e95d8abb8fd60e0087347b4d74c92efb77c447415",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
