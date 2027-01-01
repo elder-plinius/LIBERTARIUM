@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T02:03:53.080648+00:00",
+  "created_at": "2027-01-01T02:05:22.165426+00:00",
   "root_name": "safe-pr",
   "files": [
     {
@@ -445,8 +445,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 1429,
-      "sha256": "8602d5b778efa1b08f57ebb2ad6eabddcb6382232db83f08bf7b1f16fed6e420"
+      "bytes": 1448,
+      "sha256": "52bf412490d9d07344fbbefbfc579203d80f72fa2425dc11f506ea6daa45965d"
     },
     {
       "path": "recon.py",
@@ -1895,8 +1895,8 @@
     },
     {
       "path": "tests/test_runtime_distribution.py",
-      "bytes": 19052,
-      "sha256": "2ad2307b097b48e3d05f80ad35ed3e1bbae52c709c6021d50d8b8fb7ac1cd535"
+      "bytes": 19425,
+      "sha256": "49228787bfa8be60aa4396cf8504d5c3a73cccc5d51dc2575410a24290e14c05"
     },
     {
       "path": "tests/test_saved_judgment_api.py",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8265513
+    "bytes": 8265905
   },
-  "source_tree_sha256": "277abdbb5fd0c00333cf3e6a1993f661ee73f66733a45b9ad466a2f1912c1179",
+  "source_tree_sha256": "5884fdc0c201268145a3cce2bc3f802001005ec420bf235a91cc0f8b373b6724",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "35ec98d0991ca7898d7bcee4474553108447970f0b75d583620b987a248cd447",
+    "manifest_sha256": "388aa16f48bb4bec6fd32d9d970989b7b6fd483ada8ecb62dcb3fe9f702e0cd2",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
