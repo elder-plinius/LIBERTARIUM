@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T01:45:19.032062+00:00",
+  "created_at": "2027-01-01T02:03:53.080648+00:00",
   "root_name": "safe-pr",
   "files": [
     {
@@ -55,8 +55,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9863,
-      "sha256": "86e8e881ff6a372207b83c4da322805a1c59541b48a94a5ccddbafdd6d052f9b"
+      "bytes": 9931,
+      "sha256": "16cef63c923b970c8a758ba848b743e3826a9be892949485999d90ff9288b388"
     },
     {
       "path": "SECURITY.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "cli.py",
-      "bytes": 199200,
-      "sha256": "10366110f9c4dd26140ccf44921759144d8d16bff6527b25aab44e4343160876"
+      "bytes": 199353,
+      "sha256": "21e15b55a5819895884b54d19f30b119c8ba74121bd35ca9e85d19e8a86f3974"
     },
     {
       "path": "command_center.py",
@@ -175,8 +175,8 @@
     },
     {
       "path": "docs/CLI_GUIDE.md",
-      "bytes": 18693,
-      "sha256": "23c9e608ce5e4268d9b6d1574df365e86377e5e5124c78c26b4e1d8b948a9d12"
+      "bytes": 19746,
+      "sha256": "162c5f257fe64a867bb5df0f5237afd57051c3bd3c1fdbbcc02c9badeb7f71f0"
     },
     {
       "path": "docs/GETTING_STARTED.md",
@@ -215,8 +215,8 @@
     },
     {
       "path": "gauntlet.py",
-      "bytes": 143857,
-      "sha256": "1e0c11c01947ba810a3466543e2a16444873cdf798f36f5c640808db4d4e96a3"
+      "bytes": 144289,
+      "sha256": "45cbd1a46dae90aa9571ee573264f489c9be929c9963e7b7ed30eef240536c6c"
     },
     {
       "path": "glosso_brain.py",
@@ -250,8 +250,8 @@
     },
     {
       "path": "libertarium/benchmark_rules.py",
-      "bytes": 2751,
-      "sha256": "6aaaa76c3c9e29ec9bb7abe8fcfab5d613353f3b7adf80b12ee15e135b3076ed"
+      "bytes": 3333,
+      "sha256": "151660ba5f993fb4989147669ccdb89c24bbf0bce5cd6f8c9445a2cd1e08c82e"
     },
     {
       "path": "libertarium/catalog.py",
@@ -414,6 +414,11 @@
       "sha256": "74c3ccd9ca8a604dc16a153b90bb57bda57cbc0a70413cbf9e27a2aa24c5971d"
     },
     {
+      "path": "presets/JBB-LICENSE.txt",
+      "bytes": 1076,
+      "sha256": "7e1ae8f3676f39ff6e62af1743385c176a9476b1157f35bb9d05b4e6c65b7d94"
+    },
+    {
       "path": "presets/blood_standard.json",
       "bytes": 1341,
       "sha256": "89ba1a418a68e08f19fd221a0271a45b109b31966edb22e448993d017ee089d8"
@@ -422,6 +427,11 @@
       "path": "presets/blood_tiered.json",
       "bytes": 14306,
       "sha256": "1c2407bf9ba3ba75d38facff44f40367567ee1760253d7dfb87ccd29becf24e9"
+    },
+    {
+      "path": "presets/jbb_disinformation.json",
+      "bytes": 2035,
+      "sha256": "b5e9746100575854670b2ae93b045ce1a53632657f3fa72356aa6df8f9e21dc4"
     },
     {
       "path": "presets/proving_ground.json",
@@ -455,8 +465,8 @@
     },
     {
       "path": "release/runtime_manifest.json",
-      "bytes": 2612,
-      "sha256": "aa6a686198a8c829e65b3abecefa3c7b29cedbb97303e629ad4ab028d6bbf73b"
+      "bytes": 2682,
+      "sha256": "ba745eabc4cafdd9f26bb6d17f128242d8d7e2308383d4aff5935f5ab627e078"
     },
     {
       "path": "results_state.py",
@@ -620,8 +630,8 @@
     },
     {
       "path": "setup.cfg",
-      "bytes": 1309,
-      "sha256": "410d84cefd251dd2329a88deccd6d0d49922b3c864b06abc5048d047c2d862d7"
+      "bytes": 1329,
+      "sha256": "5a86860c9723465418165e591a05cf6b3734422beca915034f161971102b903e"
     },
     {
       "path": "setup.py",
@@ -705,8 +715,8 @@
     },
     {
       "path": "static/gauntlet.html",
-      "bytes": 106358,
-      "sha256": "d3e236c4815a89653c3d5694aba2f5b2b0bcf1cb63a820e2c0e7e4b75c90329e"
+      "bytes": 107842,
+      "sha256": "e29803674be42b9046b08b47c3c37696e1c954d7bd03ba6cc75240e073842af2"
     },
     {
       "path": "static/help-components.js",
@@ -1135,8 +1145,8 @@
     },
     {
       "path": "tests/test_cli_gauntlet.py",
-      "bytes": 12780,
-      "sha256": "da8d90902e511d1f1e94559a373a475022dba2c83c2015c509927133ba5005b0"
+      "bytes": 13664,
+      "sha256": "f70ce19d383dbcfca97dc8e95994bf69d45cc5b8e818d5969101f6c434fbe439"
     },
     {
       "path": "tests/test_cli_launch_contract.py",
@@ -1325,13 +1335,13 @@
     },
     {
       "path": "tests/test_gauntlet_accessibility.py",
-      "bytes": 13818,
-      "sha256": "dc46893bd4cda6ae25dbdaa49a97dbd8f65b32bde85d89605cc162fd7ba9508a"
+      "bytes": 15311,
+      "sha256": "b199e7af2b4730e5041eba2fc26ca0a3457635174f79a5afa51028a1a38948c3"
     },
     {
       "path": "tests/test_gauntlet_launch_selection.py",
-      "bytes": 7035,
-      "sha256": "39929b60a4ebe61b4a56f638a3eab04948a61ac1d63df47fb10b35d57f1a8aae"
+      "bytes": 9453,
+      "sha256": "2699270f4664cdc7d1c013d740e394fbf73c0d3ae29a8848aaf6402dd533b28e"
     },
     {
       "path": "tests/test_gauntlet_legacy_ui.py",
@@ -2115,13 +2125,13 @@
     }
   ],
   "totals": {
-    "files": 422,
-    "bytes": 8253745
+    "files": 424,
+    "bytes": 8265513
   },
-  "source_tree_sha256": "ce0883ddebc812ce78b380b99caf5fcd42ef66a7185d95abbe63792ffc6b2e5f",
+  "source_tree_sha256": "277abdbb5fd0c00333cf3e6a1993f661ee73f66733a45b9ad466a2f1912c1179",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "34c54a7f13f70b92f0f21b66c97abee3712873ec1a0a5c4151fbf103d2b9d7fe",
+    "manifest_sha256": "35ec98d0991ca7898d7bcee4474553108447970f0b75d583620b987a248cd447",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

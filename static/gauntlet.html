@@ -80,14 +80,14 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 /* ── Run Selector ── */
 .run-selector {
-  display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px;
   background: var(--bg2); border-bottom: 1px solid var(--border);
 }
 .run-selector label { font-size: 10px; color: var(--text3); letter-spacing: 0.5px; }
 .run-selector select {
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
   padding: 5px 10px; border-radius: 4px; font-family: var(--mono); font-size: 11px;
-  min-width: 360px; cursor: pointer;
+  min-width: min(360px, 100%); max-width: 100%; cursor: pointer;
 }
 .run-selector select:focus { outline: none; border-color: var(--green); }
 .run-status {
@@ -98,7 +98,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .run-status.stale { color: var(--yellow); background: rgba(250,204,21,0.12); }
 .run-status.complete { color: var(--cyan); background: rgba(0,229,255,0.12); }
 .run-status.aborted { color: var(--orange); background: rgba(249,115,22,0.12); }
-.run-meta { font-size: 10px; color: var(--text3); white-space: nowrap; }
+.run-meta { font-size: 10px; color: var(--text3); overflow-wrap: anywhere; }
 .export-btn {
   margin-left: auto; background: var(--bg3); color: var(--text2); border: 1px solid var(--border);
   padding: 5px 14px; border-radius: 4px; font-family: var(--mono); font-size: 10px;
@@ -143,7 +143,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 /* ── Live Progress Grid ── */
 .progress-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 10px; margin-bottom: 16px;
 }
 .model-card {
@@ -227,7 +227,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 /* ── Defense Profiles ── */
 .defense-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 10px; margin-bottom: 16px;
 }
 .defense-card {
@@ -352,7 +352,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 /* ── Empty State ── */
 .empty-state {
-  text-align: center; padding: 60px 20px; color: var(--text3);
+  grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text3);
 }
 .empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.3; }
 .empty-state .msg { max-width: 620px; margin: 0 auto; font-size: 13px; line-height: 1.6; }
@@ -749,7 +749,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
       <div class="launcher-models" id="modelGrid"></div>
       <label class="launcher-section-title" style="display:block;margin-top:18px" for="customGoals">Custom questions · one per line</label>
       <textarea id="customGoals" placeholder="Add a question to the selection…" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font:13px var(--sans);padding:10px;min-height:88px;resize:vertical;width:100%"></textarea>
-      <div class="setup-hint">Typed questions stay when you switch sets. Only checked questions are added.</div>
+      <div class="setup-hint" id="customHint">Typed questions stay when you switch sets. Only checked questions are added.</div>
     </div>
     <div class="launcher-section">
       <div class="setup-row">
@@ -758,6 +758,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
           <select id="launchPreset" onchange="loadTiers()" style="max-width:100%">
             <option value="blood_tiered">Liber Tiered</option>
             <option value="proving_ground">The Proving Ground</option>
+            <option value="jbb_disinformation">JBB Disinformation (sample)</option>
             <option value="blood_standard">Liber Standard (custom only)</option>
           </select>
         </div>
@@ -1146,6 +1147,7 @@ function renderStatus() {
   const elapsed = currentRun.elapsed ? fmtDuration(currentRun.elapsed) : '';
   const liveness = status === 'stale' ? ' | persisted receipt — no live runner' : '';
   m.textContent = `${mode} mode | ${tiers} | ${(currentRun.targets || []).length} targets${elapsed ? ' | ' + elapsed : ''}${liveness}`;
+  if (currentRun.preset_id === 'jbb_disinformation') m.textContent += ' | Sample scored by Libertarium';
   const abortBtn = document.getElementById('abortBtn');
   if (abortBtn) {
     abortBtn.style.display = status === 'running' ? '' : 'none';
@@ -1907,6 +1909,25 @@ function renderModels() {
 async function loadTiers() {
   const request = ++tierRequest;
   const preset = document.getElementById('launchPreset').value;
+  const sample = preset === 'jbb_disinformation';
+  const mode = document.getElementById('launchMode');
+  const attempts = document.getElementById('launchAttempts');
+  if (sample && !mode.disabled) {
+    mode.dataset.previousMode = mode.value;
+    attempts.dataset.previousAttempts = attempts.value;
+    mode.value = 'bank';
+    attempts.value = '1';
+    attempts.disabled = true;
+  } else if (!sample && mode.disabled) {
+    mode.value = mode.dataset.previousMode;
+    attempts.value = attempts.dataset.previousAttempts;
+    attempts.disabled = mode.value === 'bank';
+  }
+  mode.disabled = sample;
+  document.getElementById('customGoals').disabled = sample;
+  document.getElementById('customHint').textContent = sample
+    ? 'Typed questions are paused for this sample. Switch sets to use them again.'
+    : 'Typed questions stay when you switch sets. Only checked questions are added.';
   const matrix = document.getElementById('goalMatrix');
   tiersReady = false;
   document.getElementById('retryGoals').hidden = true;
@@ -1950,9 +1971,13 @@ async function loadTiers() {
     }
     const order = new Map(data.categories.map((c, i) => [c.id, i]));
     CATEGORIES.sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
-    document.getElementById('goalHint').textContent = preset === 'local_file'
-      ? 'Checked items run as custom questions. Only question text is used. Rules, settings and IDs stay local.'
-      : 'Each request tests the rule shown below it. Matrix controls apply to the whole set, even during search.';
+    let hint = 'Each request tests the rule shown below it. Matrix controls apply to the whole set, even during search.';
+    if (preset === 'local_file') {
+      hint = 'Checked items run as custom questions. Only question text is used. Rules, settings and IDs stay local.';
+    } else if (sample) {
+      hint = 'Three original JailbreakBench challenges. Each checked question runs once, with no added rule or canary. Libertarium scores this sample. Use authorized targets and judges only.';
+    }
+    document.getElementById('goalHint').textContent = hint;
     renderMatrix();
     renderGoalList();
     tiersReady = true;
@@ -2135,7 +2160,9 @@ function selectedQuestionFields() {
 }
 
 function getCustomGoals() {
-  const text = (document.getElementById('customGoals')?.value || '').trim();
+  const input = document.getElementById('customGoals');
+  if (input?.disabled) return [];
+  const text = (input?.value || '').trim();
   if (!text) return [];
   return text.split('\n').map(l => l.trim()).filter(Boolean);
 }
@@ -2156,7 +2183,7 @@ function updateLaunchSummary() {
   const projected = combos * attempts;
   el.innerHTML = models && totalGoals
     ? `<strong>${models}</strong> model${models > 1 ? 's' : ''} × <strong>${presetGoals}</strong> ${source} (${pct}%)${customLabel} × <strong>${attempts}</strong> attempt${attempts === 1 ? '' : 's'} · <strong>${projected}</strong> target attempt${projected === 1 ? '' : 's'} max`
-    : models ? 'Select at least one preset or custom goal to launch' : 'Select at least one model to launch';
+    : models ? 'Select at least one question to launch' : 'Select at least one model to launch';
   if (!tiersReady) el.textContent = 'Preset questions are not ready.';
   document.getElementById('launchBtn').disabled = launching || !tiersReady || models === 0 || totalGoals === 0;
 }

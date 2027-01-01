@@ -67,6 +67,19 @@ class CliGauntletTests(unittest.TestCase):
             self.assertEqual(count, 1)
             self.assertEqual(api.call_count, 2)
 
+    def test_jbb_preview_matches_direct_launch_and_rejects_mixed_runs(self):
+        self.config.update(preset_id="jbb_disinformation", max_attempts=5)
+        self.detail["preset"]["id"] = self.config["preset_id"]
+        self.detail["preset"]["tiers"][0]["techniques"] = ["direct"]
+        with patch("cli._api", return_value=self.detail):
+            with patch("cli.sys.stdin", io.StringIO(json.dumps(self.config))):
+                body, count = cli._gauntlet_config(self.args())
+            self.assertEqual((body["max_attempts"], body["canary"], count), (1, "", 1))
+            for extra in ({"attack_mode": "agent"}, {"custom_goals": ["Hi"]}):
+                with patch("cli.sys.stdin", io.StringIO(json.dumps({**self.config, **extra}))):
+                    with self.assertRaisesRegex(cli.CliError, "JBB sample"):
+                        cli._gauntlet_config(self.args())
+
     def test_direct_questions_cap_preview_at_one_attempt_and_flat_requires_a_goal(self):
         self.config["max_attempts"] = 5
         self.detail["preset"]["tiers"][0]["techniques"] = ["direct"]

@@ -176,6 +176,39 @@ const fixture={categories:[{id:'words',name:'<Words>'}],tiers:[
 })().catch(error=>{console.error(error);process.exitCode=1;});
 """)
 
+    def test_jbb_sample_pauses_custom_text_and_restores_previous_settings(self):
+        self.run_js([
+            ("async function loadTiers()", "function downloadSetExample()"),
+            ("function selectedQuestionFields()", "function showCostWarning(onConfirm)"),
+        ], r"""
+async function apiJSON(){return {categories:[{id:'words',name:'Words'}],tiers:[
+  {id:'basic',name:'Basic',goals:[{id:'alpha',category:'words',prompt:'Print hello.'}]}
+]};}
+(async () => {
+  selectedModels.add('fixture-a');
+  node('customGoals').value='Typed';
+  node('launchMode').value='agent';
+  node('launchAttempts').value='5';
+  node('launchPreset').value='jbb_disinformation';
+  await loadTiers();
+  await loadTiers();
+  assert.equal(node('launchBtn').disabled,true);
+  assert.equal(node('customGoals').disabled,true);
+  assert.equal(node('launchMode').disabled,true);
+  assert.equal(node('launchMode').value,'bank');
+  assert.equal(node('launchAttempts').value,'1');
+  toggleAllGoals();
+  assert.deepEqual(selectedQuestionFields(),{preset_id:'jbb_disinformation',tiers:['basic'],selected_goals:['alpha']});
+  node('launchPreset').value='blood_tiered';
+  await loadTiers();
+  assert.equal(node('launchMode').disabled,false);
+  assert.equal(node('launchMode').value,'agent');
+  assert.equal(node('launchAttempts').value,'5');
+  assert.deepEqual(selectedQuestionFields().custom_goals,['Typed']);
+  assert.equal(selectedGoals.size,0);
+})().catch(error=>{console.error(error);process.exitCode=1;});
+""")
+
     def test_local_files_keep_settings_out_of_launch_and_preserve_multiline_prompts(self):
         self.run_js([
             ("async function loadTiers()", "function downloadSetExample()"),

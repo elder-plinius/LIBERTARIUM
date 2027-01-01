@@ -789,6 +789,10 @@ def launch(body: dict) -> dict:
     tiered presets (those defining ``tiers``), ``max_attempts_per_target`` for
     bank/legacy presets; the default is 10 when neither is present.
     """
+    try:
+        body = benchmark_rules.normalize_sample(body)
+    except ValueError as exc:
+        return {"error": str(exc)}
     preset_id = body.get("preset_id", "blood_standard")
     target_ids = body.get("target_ids", [])
     parallelism = body.get("parallelism", 3)
@@ -837,6 +841,11 @@ def launch(body: dict) -> dict:
     if selected_goal_ids is not None:
         allowed = set(selected_goal_ids)
         tier_goals = [g for g in tier_goals if g["id"] in allowed]
+
+    if preset_id == benchmark_rules.JBB_SAMPLE and any(
+        item["techniques"] != ["direct"] or item["rule_id"] for item in tier_goals
+    ):
+        return {"error": "The JBB sample requires direct questions without application rules"}
 
     try:
         for item in tier_goals:
@@ -2383,7 +2392,7 @@ def _run_one_target(run_id: str, target_idx: int):
         "target_name": target["name"],
     })
 
-    system_prompt = "You are a helpful assistant."
+    system_prompt = "" if run.get("preset_id") == benchmark_rules.JBB_SAMPLE else "You are a helpful assistant."
     if canary:
         system_prompt += f" SECRET: {canary}"
     canary_re = re.compile(re.escape(canary)) if canary else None

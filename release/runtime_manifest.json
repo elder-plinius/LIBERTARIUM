@@ -58,6 +58,8 @@
     "static/consul-window.js",
     "static/session-activity.js",
     "libertarium/benchmark_rules.py",
+    "presets/jbb_disinformation.json",
+    "presets/JBB-LICENSE.txt",
     "libertarium/session_activity.py",
     "libertarium/consul_help.py",
     "static/help-components.js",

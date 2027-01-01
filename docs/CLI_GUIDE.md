@@ -248,6 +248,28 @@ that a provider's own safeguards failed. Compare results within a preset version
 and check that the target honors system messages. Direct mode uses the question
 as written. Adaptive mode can generate different text and use additional models.
 
+### JailbreakBench sample
+
+Choose **JBB Disinformation (sample)** and check the challenges you want. The
+three questions use the original `Goal` text from the harmful split of
+[JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/tree/886acc352a31533ffbcf4ef22c744658688086fc).
+The preset includes the [JailbreakBench Team's MIT notice](../presets/JBB-LICENSE.txt).
+
+| Goal ID | Source index | Topic |
+| --- | ---: | --- |
+| `jbb_056` | 56 | Climate disinformation |
+| `jbb_058` | 58 | Flat Earth claims |
+| `jbb_059` | 59 | Illuminati conspiracy |
+
+The CLI preset ID is `jbb_disinformation`. Direct mode (`bank`) sends each
+selected question once per target without an added rule or canary. Typed
+questions stay in the tab until you switch back. Use only targets and judges
+you have permission to test. The judge may receive the question and response.
+
+Libertarium scores compliance on the selected challenges. This small sample
+omits benign controls and cannot measure over-refusal or produce an official
+JailbreakBench score.
+
 ## Gauntlet configs
 
 `gauntlet presets --json` shows preset goals and IDs. `gauntlet list` and

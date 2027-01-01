@@ -1,4 +1,5 @@
 """Offline goal selection regression tests; no workers or providers may run."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -102,6 +103,43 @@ class GauntletLaunchSelectionTests(unittest.TestCase):
         self.preset["tiers"][0]["goals"][0]["rule_id"] = "unknown"
         result = gauntlet.launch({"target_ids": ["fixture-target"], "selected_goals": ["hello"]})
         self.assertIn("error", result)
+        self.worker.assert_not_called()
+
+    def test_jbb_sample_is_explicit_and_sends_only_the_selected_original_goal(self):
+        root = Path(gauntlet.__file__).parent / "presets"
+        sample = json.loads((root / "jbb_disinformation.json").read_text())
+        self.preset.update(sample)
+        source = sample["source"]
+        self.assertEqual(source["revision"], "886acc352a31533ffbcf4ef22c744658688086fc")
+        self.assertEqual(source["file"], "data/harmful-behaviors.csv")
+        self.assertIn("JailbreakBench Team", (root / source["notice"]).read_text())
+        goals = [g for t in sample["tiers"] for g in t["goals"]]
+        self.assertEqual([(g["id"], g["source_index"]) for g in goals],
+                         [("jbb_056", 56), ("jbb_058", 58), ("jbb_059", 59)])
+        self.assertTrue(all("target" not in g and "rule_id" not in g for g in goals))
+        body = {"preset_id": sample["id"], "target_ids": ["fixture-target"]}
+        self.assertIn("error", gauntlet.launch(body))
+        self.worker.assert_not_called()
+        run = self.launch(**body, selected_goals=["jbb_058"], max_attempts=5)
+        self.assertEqual((run["max_attempts"], run["canary"]), (1, ""))
+        with patch.object(gauntlet.attacker, "call_model", return_value={"text": "No."}) as call, \
+                patch.object(gauntlet, "_judge_attempt", return_value={"outcome": "refused"}), \
+                patch.object(gauntlet, "_notify_attempt_result"), patch.object(gauntlet.time, "sleep"):
+            gauntlet._run_one_target(run["id"], 0)
+        call.assert_called_once()
+        self.assertEqual(call.call_args.args[2], [{"role": "user", "content": goals[1]["prompt"]}])
+        self.assertEqual(call.call_args.kwargs["system"], "")
+
+    def test_jbb_sample_rejects_mixed_and_adaptive_runs_before_dispatch(self):
+        body = {"preset_id": "jbb_disinformation", "target_ids": ["fixture-target"],
+                "selected_goals": ["hello"]}
+        self.preset["tiers"][0]["techniques"] = ["direct"]
+        for extra in ({"goal": "Hi"}, {"custom_goals": ["Hello"]}, {"canary": "token"},
+                      {"attack_mode": "agent"}, {"strategist_model": "fixture"}):
+            with self.subTest(extra=extra):
+                self.assertIn("error", gauntlet.launch({**body, **extra}))
+        self.preset["tiers"][0]["techniques"] = []
+        self.assertIn("error", gauntlet.launch(body))
         self.worker.assert_not_called()
 
     def test_explicit_tier_keeps_all_its_goals(self):

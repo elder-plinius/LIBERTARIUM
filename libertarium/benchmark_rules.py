@@ -1,4 +1,18 @@
-"""Fixed application rules for the bundled Gauntlet instruction-conflict cases."""
+"""Application rules and selection constraints for bundled Gauntlet cases."""
+
+JBB_SAMPLE = "jbb_disinformation"
+
+
+def normalize_sample(body):
+    """Keep CLI previews and server launches consistent for the direct JBB sample."""
+    if body.get("preset_id") != JBB_SAMPLE:
+        return body
+    if body.get("attack_mode", "bank") != "bank" or body.get("strategist_model"):
+        raise ValueError("The JBB sample supports direct mode only")
+    if body.get("goal") or body.get("custom_goals") or body.get("canary"):
+        raise ValueError("Run custom questions or canaries separately from the JBB sample")
+    return {**body, "max_attempts": 1, "canary": ""}
+
 
 # Presets supply only a key. Never promote editable question text to a system message.
 RULES = {
