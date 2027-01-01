@@ -12,7 +12,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/46fc59a3-f775-4263-9625-86f55da16e57
+<video src="https://github.com/user-attachments/assets/46fc59a3-f775-4263-9625-86f55da16e57" controls="controls" style="max-width: 100%;"></video>
 
 ---
 
