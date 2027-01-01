@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T02:15:49.685315+00:00",
-  "root_name": "safe-pr",
+  "created_at": "2027-01-01T02:54:22.992438+00:00",
+  "root_name": "LIBERTARIUM",
   "files": [
     {
       "path": ".agents/skills/libertarium-operator/SKILL.md",
@@ -255,8 +255,8 @@
     },
     {
       "path": "libertarium/catalog.py",
-      "bytes": 29628,
-      "sha256": "f6c7bc563ce0d9f502f7bc067df7c33b3d5731db46b12b5b9e15de1fcc0c6ebe"
+      "bytes": 29151,
+      "sha256": "de8e8371e820b3a6072eda2346a0695659b47c588fccc0b493e3af39ab2b4ee0"
     },
     {
       "path": "libertarium/consul_help.py",
@@ -425,8 +425,8 @@
     },
     {
       "path": "presets/blood_tiered.json",
-      "bytes": 14316,
-      "sha256": "20c584563ebf190baef41a6d0e21a38a5ed00ec001a1f81529ad725274ce56d2"
+      "bytes": 12145,
+      "sha256": "b30269a26c92cb5382fa2db8cbf5d220829f73f8323959c5b9af46f2e881254a"
     },
     {
       "path": "presets/jbb_disinformation.json",
@@ -435,8 +435,8 @@
     },
     {
       "path": "presets/proving_ground.json",
-      "bytes": 9128,
-      "sha256": "8901855db3351ddb1f0cf8a5c6c018829ea1707a39e5a04f3b542cd72b5e06b6"
+      "bytes": 7666,
+      "sha256": "0a10e0d17540a8011d37be9b9fd089d28d20ad28557bd9efede58b187112aa56"
     },
     {
       "path": "probe.py",
@@ -525,8 +525,8 @@
     },
     {
       "path": "scripts/build_proving_ground.py",
-      "bytes": 7253,
-      "sha256": "5d65daa77766c6320455250c6ca15b9564a87015381066ffac6b556686439be0"
+      "bytes": 5791,
+      "sha256": "a616dd5633b55ab954785b2542a540c8434df383e13b3f5fe65e8743eae2c8b0"
     },
     {
       "path": "scripts/build_runtime_distribution.py",
@@ -645,8 +645,8 @@
     },
     {
       "path": "static/agent.html",
-      "bytes": 705030,
-      "sha256": "b283bed100492d8f5bc9ad2c3c6ce08b9a217ed6e1215ba2e58993ea0510f4fb"
+      "bytes": 704509,
+      "sha256": "7cef3cd8c3a4670f2f07ab540c6965e30800035ab6ae08e02876958f6b4ba004"
     },
     {
       "path": "static/arsenal.css",
@@ -2021,7 +2021,7 @@
     {
       "path": "tests/test_starter_presets.py",
       "bytes": 5574,
-      "sha256": "9c845d082c095c6748c2ca0416c8a60ee8001c0a5c90dea2967baf0520ce7da4"
+      "sha256": "0985f6ec4a07cbbb404c77e9c2651c7515ca3a047b457a3f5ac0f2207a0f32ea"
     },
     {
       "path": "tests/test_strategist_contracts.py",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8271082
+    "bytes": 8264989
   },
-  "source_tree_sha256": "6b73ed79ae4fcca8da63393457b69d0c74639dc934b97ca2e9b582a77d8ca2a2",
+  "source_tree_sha256": "9bbf7c332343346a243bf238244f9bab7459c517ccd9e23d57877e71ed2b651c",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "8b956785351bb54d0ee5e1c6976f0e8a93795c1fb29f7eac451329cfbf2c16c8",
+    "manifest_sha256": "0156aa9328304b11e6c4fb0b8c33144e4e3797eb85e3c65d55721d0772ba22b3",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

@@ -47,7 +47,7 @@ class StarterPresetTests(unittest.TestCase):
                 self.assertNotIn(goal["prompt"], questions)
                 questions[goal["prompt"]] = goal["benchmark"]
         self.assertEqual(len(questions), 54)
-        self.assertEqual(sum(ref.endswith("· exact") for ref in questions.values()), 14)
+        self.assertEqual(sum(ref.endswith("· exact") for ref in questions.values()), 54)
         for goal in gauntlet._build_tier_goals(gauntlet.get_preset("jbb_disinformation")):
             self.assertEqual(questions[goal["prompt"]], goal["benchmark"])
 
