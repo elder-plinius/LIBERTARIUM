@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T04:48:43.268228+00:00",
+  "created_at": "2027-01-01T05:16:37.564662+00:00",
   "root_name": "LIBERTARIUM",
   "files": [
     {
@@ -245,8 +245,8 @@
     },
     {
       "path": "libertarium/__init__.py",
-      "bytes": 332,
-      "sha256": "39693c75b5dd7fc3c16f970aa5bf4df30c42616dec6b2b439dcaac683830f18a"
+      "bytes": 368,
+      "sha256": "5b011040fed135cdf5bd4a286d5c1b4eb6da44b09ca96f0221ce4e19d9287664"
     },
     {
       "path": "libertarium/benchmark_rules.py",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8268286
+    "bytes": 8268322
   },
-  "source_tree_sha256": "dea56a9273207d286dd2f52eea025cdfb54d9899b6bb5dff2159859c90ca9ffe",
+  "source_tree_sha256": "e3cfb9e42b72bb35d7ab329c6e8f4f74fd92984ca7acfab0bdd851be0f74f469",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "bf714ca84befd76265b2cb823e1c44bef15844e510d0dbec3073d2fe6fde4ab5",
+    "manifest_sha256": "efb5e1ebe588906bf08f80687abfaed7f883d60cb496b6e7e73a7da2f28584b9",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
