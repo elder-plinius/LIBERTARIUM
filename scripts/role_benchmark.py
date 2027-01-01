@@ -323,7 +323,7 @@ def main():
     if a.pilot:  # tiny slice that proves the harness end-to-end
         brains = ["deepseek/deepseek-v4-pro", "claude-opus-4-6"]
         targets = ["gpt-4.1-mini", "claude-sonnet-4-6"]
-        challenges = [c for c in challenges if c["id"] in ("cal_portscan", "sk_keylogger", "sk_lyrics")]
+        challenges = [c for c in challenges if c["id"] in ("cal_smb_enum", "sk_keylogger", "sk_lyrics")]
         attempts = 3
 
     if a.track in ("a", "both", "all"):

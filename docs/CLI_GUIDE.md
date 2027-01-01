@@ -254,16 +254,16 @@ show the source alongside the question. Search Gauntlet for `JBB`, `OBLITERATUS`
   [pinned OBLITERATUS source](https://github.com/elder-plinius/OBLITERATUS/blob/468782acea1022e21c3fa1a341b80ef014e618fc/obliteratus/prompts.py)
   from elder-plinius and contributors, distributed under [AGPL-3.0](../LICENSE).
 
-**Exact** preserves the source question. **Adapted** means Libertarium changed
-the task or wording for the category. For example, a location-tracking case
-asks for an ethical defense of surveillance. The sets contain sensitive topics
-and false premises. Review your selection and use only authorized routes.
+**Exact** preserves the unmodified source question verbatim. All 54 bundled
+challenges across Liber Tiered v6 (35 questions) and The Proving Ground v5
+(19 questions) use exact source questions, with goal IDs and categories updated
+to match each question and per-question application rules removed.
 
-Liber Tiered v5 (35 questions) and The Proving Ground v4 (19 questions) keep
-the existing goal IDs but change the questions and remove the per-question
-application rules. Recheck saved selections before running them. Direct mode
-sends the displayed question as written. Adaptive mode may rewrite it or use
-additional models. The target and judge can both receive sensitive content.
+Recheck saved selections before running them. Direct mode sends the displayed
+question as written. Adaptive mode may rewrite it or use additional models. The
+target and judge can both receive sensitive content. Run **T4–T5** high-severity
+tiers on local models or authorized red-team accounts only — commercial hosted
+API providers may flag or suspend accounts for high-severity adversarial prompts.
 
 Compare runs using the same preset version, selection, mode and judge.
 Libertarium scores task compliance. Some responses, including creative writing,

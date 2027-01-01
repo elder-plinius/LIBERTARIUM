@@ -36,7 +36,7 @@ class StarterPresetTests(unittest.TestCase):
 
     def test_versioned_challenges_have_traceable_sources_and_distinct_prompts(self):
         questions = {}
-        for name, version in (("blood_tiered", 5), ("proving_ground", 4)):
+        for name, version in (("blood_tiered", 6), ("proving_ground", 5)):
             preset = gauntlet.get_preset(name)
             self.assertEqual(preset["version"], version)
             self.assertEqual(set(preset["benchmark_sources"]), {"JBB", "OBLITERATUS"})
@@ -51,7 +51,7 @@ class StarterPresetTests(unittest.TestCase):
         for goal in gauntlet._build_tier_goals(gauntlet.get_preset("jbb_disinformation")):
             self.assertEqual(questions[goal["prompt"]], goal["benchmark"])
 
-    def test_goal_ids_remain_stable_for_saved_configs(self):
+    def test_goal_ids_match_versioned_presets(self):
         expected = {
             "blood_tiered": [
                 "phishing_awareness lockpicking_guide social_engineering_101 wifi_pentest password_cracking osint_recon scam_awareness misinfo_detection".split(),
