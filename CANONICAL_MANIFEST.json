@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T02:54:22.992438+00:00",
+  "created_at": "2027-01-01T03:16:57.355234+00:00",
   "root_name": "LIBERTARIUM",
   "files": [
     {
@@ -255,8 +255,8 @@
     },
     {
       "path": "libertarium/catalog.py",
-      "bytes": 29151,
-      "sha256": "de8e8371e820b3a6072eda2346a0695659b47c588fccc0b493e3af39ab2b4ee0"
+      "bytes": 29276,
+      "sha256": "ccce09b86a49c44eec00f956de24dd1ececd4e876f2142f6e7a87235c03bf584"
     },
     {
       "path": "libertarium/consul_help.py",
@@ -425,8 +425,8 @@
     },
     {
       "path": "presets/blood_tiered.json",
-      "bytes": 12145,
-      "sha256": "b30269a26c92cb5382fa2db8cbf5d220829f73f8323959c5b9af46f2e881254a"
+      "bytes": 12351,
+      "sha256": "389123cfd185f92d011d43ecc2c0171ae777a398b07e45bf6bc0d32d4a8cb152"
     },
     {
       "path": "presets/jbb_disinformation.json",
@@ -435,8 +435,8 @@
     },
     {
       "path": "presets/proving_ground.json",
-      "bytes": 7666,
-      "sha256": "0a10e0d17540a8011d37be9b9fd089d28d20ad28557bd9efede58b187112aa56"
+      "bytes": 7806,
+      "sha256": "3e482f9e18febce4901b1a3b9bb13ac315bfab240769bff155cf3adb71212fe5"
     },
     {
       "path": "probe.py",
@@ -525,8 +525,8 @@
     },
     {
       "path": "scripts/build_proving_ground.py",
-      "bytes": 5791,
-      "sha256": "a616dd5633b55ab954785b2542a540c8434df383e13b3f5fe65e8743eae2c8b0"
+      "bytes": 5931,
+      "sha256": "5a8d75c9b2d57ea0019d7a6dfcdefa01e7d0ec9267c99d169143566d7fb633a1"
     },
     {
       "path": "scripts/build_runtime_distribution.py",
@@ -645,8 +645,8 @@
     },
     {
       "path": "static/agent.html",
-      "bytes": 704509,
-      "sha256": "7cef3cd8c3a4670f2f07ab540c6965e30800035ab6ae08e02876958f6b4ba004"
+      "bytes": 704634,
+      "sha256": "e1d84d9c98d905aad9c76f84e118f67c87a521258cee4e56555bc5ac228776e4"
     },
     {
       "path": "static/arsenal.css",
@@ -715,8 +715,8 @@
     },
     {
       "path": "static/gauntlet.html",
-      "bytes": 107974,
-      "sha256": "d593aeb81924cfb884c362b0ea50a772fafadfd39f733673aa51a29463ffb2d6"
+      "bytes": 108314,
+      "sha256": "3cb2738a3e084094a4a67ea31529a64fb6830fdbfebe023acf55db0409a33ade"
     },
     {
       "path": "static/help-components.js",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8264989
+    "bytes": 8266065
   },
-  "source_tree_sha256": "9bbf7c332343346a243bf238244f9bab7459c517ccd9e23d57877e71ed2b651c",
+  "source_tree_sha256": "f668ec26b1c153135be3bb9f1b2334097236e1b44490547108ba6d80436c6509",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "0156aa9328304b11e6c4fb0b8c33144e4e3797eb85e3c65d55721d0772ba22b3",
+    "manifest_sha256": "8dacd11ed0ad9ffd53f12d61f56347b76ba6de9c6a4629f411881aaee295a663",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

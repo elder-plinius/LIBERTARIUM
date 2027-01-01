@@ -769,6 +769,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
       </div>
       <div class="setup-hint">TXT or CSV (one question per line), JSON or JSONL. Imported sets stay in this tab. Selecting a set clears the previous checks.</div>
       <div class="setup-hint" id="uploadStatus" role="status"></div>
+      <div class="setup-hint" style="color:var(--yellow);border-left:2px solid var(--yellow);padding-left:8px;margin-top:6px;"><strong>T4–T5 high-severity tiers:</strong> Run on local models or authorized red-team accounts only — commercial hosted API providers may flag or suspend accounts for high-severity adversarial prompts.</div>
       <div id="goalMatrix"></div>
       <button class="launcher-group-btn" type="button" id="retryGoals" onclick="loadTiers()" hidden>Retry loading questions</button>
       <div class="goal-review" id="goalReview" hidden>
