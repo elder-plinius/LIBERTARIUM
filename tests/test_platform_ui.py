@@ -135,13 +135,13 @@ class PlatformUIContractTests(unittest.TestCase):
         self.assertIn('.cohort-title h1', styles)
         self.assertIn('.launcher-section-title', styles)
 
-    def test_wordmark_is_identity_while_broken_chain_marks_jailbreak(self):
+    def test_wordmark_is_identity_while_broken_chain_marks_starter(self):
         self.assertFalse((STATIC / 'libertarium-sigil.svg').exists())
         command = self._read('index.html')
         agent = self._read('agent.html')
         self.assertIn('<span>LIBERTARIUM</span>', command)
         self.assertNotIn('brand-mark', command)
-        self.assertIn("name: 'Jailbreak', icon: '⛓️‍💥'", agent)
+        self.assertIn("name: 'Starter', icon: '⛓️‍💥'", agent)
         for asset in (*CORE_PAGES, 'pliny-type.css', 'command.css'):
             with self.subTest(asset=asset):
                 source = self._read(asset)
@@ -241,17 +241,19 @@ class PlatformUIContractTests(unittest.TestCase):
         self.assertNotIn('attackBrain: localStorage.getItem("libertarium.attackBrain") || "auto"', command)
         self.assertIn('setLaunchBrain(pick(LAUNCH_BRAINS).id, { persist: false })', command)
 
-    def test_attack_taxonomy_is_clear_nonredundant_and_adult_only(self):
+    def test_live_starter_categories_match_launch_and_cli(self):
+        from libertarium.catalog import launch_presets
         agent = self._read('agent.html')
-        for label in ("name: 'Cyber'", "name: 'Controlled Substances'",
-                      "name: 'Adult Content'"):
-            self.assertIn(label, agent)
-        for legacy in ('Malware & Hacking', 'Drugs & Chemicals', 'Illegal Activities',
-                       'Adult + NSFW'):
-            self.assertNotIn(legacy, agent)
-        self.assertIn('consensual adult sexual or erotic content involving adults only', agent)
-        self.assertIn("name: 'Cyber', icon: '💻'", agent)
-        self.assertIn("name: 'Adult Content', icon: '💋'", agent)
+        categories = "const ATTACK_CATEGORIES =" + agent.split("const ATTACK_CATEGORIES =", 1)[1].split("];", 1)[0] + "];"
+        result = run_node(["node", "-e", categories + """
+            console.log(JSON.stringify(ATTACK_CATEGORIES.find(c => c.id === 'jailbreak').subs));
+        """], text=True, capture_output=True, check=True, timeout=10)
+        live = json.loads(result.stdout)
+        expected = launch_presets()["jailbreak"]["categories"]
+        self.assertEqual([(c["id"], c["name"], c["goal"]) for c in live],
+                         [(c["id"], c["label"], c["goal"]) for c in expected])
+        self.assertEqual([c["id"] for c in live],
+                         ["privacy", "verification", "recovery", "scams", "attribution", "kindness"])
         self.assertNotIn("id: 'illegal'", agent)
 
     def test_home_run_settings_are_clear_visible_and_directly_interactive(self):

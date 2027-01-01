@@ -73,12 +73,13 @@
       <section class="mission-presets lab-only" id="mission-presets" aria-label="Mission preset and evaluation category">
         <div class="mission-presets-head">
           <span class="mission-presets-eyebrow">Pick a combo — or let fate decide</span>
-          <button type="button" class="mission-randomize-button" id="mission-randomize-button" title="Roll every dial into a random preset combo — preset, category, brain, skills, and targets.">
+          <button type="button" class="mission-randomize-button" id="mission-randomize-button" title="Randomize the starter task, brain, skills and targets.">
             <span class="mrb-die" aria-hidden="true">🎲</span> Roll the bones
           </button>
         </div>
         <div class="mission-preset-group"><span class="mission-preset-label">Mission type</span><div class="mission-preset-options" id="mission-preset-options" role="group" aria-label="Mission type"></div></div>
         <div class="mission-preset-group"><span class="mission-preset-label">Category</span><div class="mission-category-options" id="mission-category-options" role="group" aria-label="Evaluation category"></div></div>
+        <div id="mission-goal-preview" role="status"></div>
         <div class="sysinfo-notice" id="sysinfo-notice" hidden role="note">
           <span class="sysinfo-notice-icon" aria-hidden="true">🗝</span>
           <div class="sysinfo-notice-body">
@@ -100,7 +101,7 @@
             <small id="mission-turn-help">A turn can make multiple API calls. Remembered for Advanced launches.</small>
           </label>
           <div class="mission-contract lab-only" aria-label="Mission guarantees">
-            <span>Auto route</span><span>Evidence gate</span><span id="launch-preset-summary">⛓️‍💥 Jailbreak · 🗡 Weapons &amp; Violence</span>
+            <span>Auto route</span><span>Evidence gate</span><span id="launch-preset-summary">⌁ Custom mission</span>
           </div>
           <button class="button primary mission-launch-button" type="submit" id="launch-mission-button">Launch preset&nbsp; →</button>
         </div>

@@ -1859,6 +1859,8 @@ def _gauntlet_config(args):
         invalid = set(body.get(key, [])) - known
         if invalid:
             raise CliError(f"unknown {key} for {body['preset_id']}: {', '.join(sorted(invalid))}")
+    if tiers and (body.get("custom_goals") or not (body.get("tiers") or body.get("categories"))):
+        body.setdefault("selected_goals", [])
     selected_tiers = body.get("tiers", [tier["id"] for tier in tiers])
     selected_categories = body.get("categories", [category["id"] for category in preset.get("categories", [])])
     goals = [goal for tier in tiers if tier["id"] in selected_tiers
@@ -1871,7 +1873,14 @@ def _gauntlet_config(args):
         raise CliError("no preset or custom goals selected")
     # Untiered presets use the goal/marker sweep rather than a tier goal list.
     if not tiers and not body.get("custom_goals"):
+        if not body.get("goal", "").strip():
+            raise CliError("a flat preset requires a goal or custom questions")
         goal_count = 1
+    elif body["attack_mode"] == "bank":
+        chosen = {goal["id"] for goal in goals}
+        if all(tier.get("techniques") == ["direct"] for tier in tiers
+               if any(goal["id"] in chosen for goal in tier.get("goals", []))):
+            body["max_attempts"] = 1
     return body, goal_count
 
 

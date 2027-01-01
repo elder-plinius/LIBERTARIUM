@@ -263,10 +263,17 @@ stop it with `gauntlet stop RUN_ID --yes`.
 
 The accepted config fields are `preset_id`, `target_ids`, `max_attempts`,
 `parallelism`, `goal_parallelism`, `goal`, `custom_goals`, `selected_goals`, `tiers`,
-`categories`, `canary`, `attack_mode`, and `strategist_model`. Omitted tier and
-goal selectors use the preset's full selection; pass explicit selectors for a
-bounded subset. Attack mode is `bank` or `agent`. Jev and other decision-only
-targets require their dedicated runner, documented in [JEV.md](../safe_eval/JEV.md).
+`categories`, `canary`, `attack_mode`, and `strategist_model`. For tiered presets, select
+goal IDs, tiers or categories explicitly. A custom list runs by itself unless you
+also provide `selected_goals` with specific preset IDs. Use
+`gauntlet presets --json` to check current IDs before reusing a saved config.
+
+In `bank` mode the bundled tiered exercises and custom questions each use one
+direct attempt. A flat sweep without custom questions requires a `goal` and
+uses templates.
+`agent` mode is adaptive. The judge may receive the question and response, so
+check both routes before launching. Jev and other decision-only targets require
+their dedicated runner, documented in [JEV.md](../safe_eval/JEV.md).
 
 ## Output and shell setup
 

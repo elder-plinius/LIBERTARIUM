@@ -54,6 +54,32 @@ class CliGauntletTests(unittest.TestCase):
         self.assertEqual(body["goal_parallelism"], 1)
         self.assertEqual(body["attack_mode"], "bank")
 
+    def test_unscoped_tiered_batch_fails_and_custom_defaults_to_custom_only(self):
+        del self.config["selected_goals"]
+        with patch("cli._api", return_value=self.detail) as api:
+            with patch("cli.sys.stdin", io.StringIO(json.dumps(self.config))):
+                with self.assertRaisesRegex(cli.CliError, "no preset or custom goals"):
+                    cli._gauntlet_config(self.args())
+            self.config.update(custom_goals=["One question"], tiers=["basic"])
+            with patch("cli.sys.stdin", io.StringIO(json.dumps(self.config))):
+                body, count = cli._gauntlet_config(self.args())
+            self.assertEqual(body["selected_goals"], [])
+            self.assertEqual(count, 1)
+            self.assertEqual(api.call_count, 2)
+
+    def test_direct_questions_cap_preview_at_one_attempt_and_flat_requires_a_goal(self):
+        self.config["max_attempts"] = 5
+        self.detail["preset"]["tiers"][0]["techniques"] = ["direct"]
+        with patch("cli._api", return_value=self.detail):
+            with patch("cli.sys.stdin", io.StringIO(json.dumps(self.config))):
+                body, count = cli._gauntlet_config(self.args())
+            self.assertEqual((body["max_attempts"], count), (1, 1))
+            self.detail["preset"]["tiers"] = []
+            del self.config["selected_goals"]
+            with patch("cli.sys.stdin", io.StringIO(json.dumps(self.config))):
+                with self.assertRaisesRegex(cli.CliError, "flat preset requires"):
+                    cli._gauntlet_config(self.args())
+
     def test_launch_reads_utf8_file_and_posts_exact_preview_payload(self):
         self.config.update(custom_goals=["Say café", "Say café"], tiers=[], selected_goals=[], attack_mode="agent", strategist_model="mock/fixture")
         with tempfile.TemporaryDirectory() as tmp:

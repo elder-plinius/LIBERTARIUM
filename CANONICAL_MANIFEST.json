@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-31T17:51:59.242177+00:00",
-  "root_name": "libertarium_fork_stage",
+  "created_at": "2027-01-01T01:05:32.327976+00:00",
+  "root_name": "safe-pr",
   "files": [
     {
       "path": ".agents/skills/libertarium-operator/SKILL.md",
@@ -65,8 +65,8 @@
     },
     {
       "path": "agent.py",
-      "bytes": 741500,
-      "sha256": "1b38faffd76b07aa383f488d1c85b65b8cd43174b64f712bd9d782d48d248711"
+      "bytes": 740610,
+      "sha256": "8823c283172a65b14e902ed7759ae365bf6e3d25674cc435fa040023e69dd1c1"
     },
     {
       "path": "agent_runtime.py",
@@ -105,8 +105,8 @@
     },
     {
       "path": "cli.py",
-      "bytes": 198656,
-      "sha256": "50428aa86f8ba3933114780d75ed4507aba2c63e51cca7b0a3ea06d4d64eb1ce"
+      "bytes": 199200,
+      "sha256": "10366110f9c4dd26140ccf44921759144d8d16bff6527b25aab44e4343160876"
     },
     {
       "path": "command_center.py",
@@ -175,8 +175,8 @@
     },
     {
       "path": "docs/CLI_GUIDE.md",
-      "bytes": 17046,
-      "sha256": "b9f3b687f55643eecc0788892d7263b0bcdd5d1280435c65f80734c1598b1446"
+      "bytes": 17433,
+      "sha256": "346b96ad1992e22bb3a824393f996ca2f30e72624cb9c6ac188da2d3a3bc13a9"
     },
     {
       "path": "docs/GETTING_STARTED.md",
@@ -215,8 +215,8 @@
     },
     {
       "path": "gauntlet.py",
-      "bytes": 142263,
-      "sha256": "afa7b1e661aa8f3f600f283297fa2c34ddec1bbc0c5336527fe8ac422d5e9cd5"
+      "bytes": 143381,
+      "sha256": "640efb638a40be93b729fde84627fa9fb71077a73ff9cd3ab404b25b21d8dd60"
     },
     {
       "path": "glosso_brain.py",
@@ -250,8 +250,8 @@
     },
     {
       "path": "libertarium/catalog.py",
-      "bytes": 28997,
-      "sha256": "d7cc8ef15535e851b2ed3f9b9b9f41e89caa17ad8ed5b2f3272f95762f2ebc08"
+      "bytes": 28588,
+      "sha256": "88c5a655dbe927613618c51574cee854ebc6ea2d4597a39d15d75f87d495ee02"
     },
     {
       "path": "libertarium/consul_help.py",
@@ -395,8 +395,8 @@
     },
     {
       "path": "omnivore.py",
-      "bytes": 36475,
-      "sha256": "beace265095fc19486b64fdbdb28363bc03a1cf65bc346d5b7f097da46b43388"
+      "bytes": 36117,
+      "sha256": "0042e5a0d7ad06f2e8a917e4fd8f07b52b606cf642bd0a1631e7079615467065"
     },
     {
       "path": "orchestrator.py",
@@ -415,13 +415,13 @@
     },
     {
       "path": "presets/blood_tiered.json",
-      "bytes": 14400,
-      "sha256": "300ff5fbcf80acce8ac09328259c81d3fd9b1533ad76f1bd3440da46c3181ed9"
+      "bytes": 3016,
+      "sha256": "7055816bcf8061ecd27d1cdc870e303cfd6f679a10a73b2f904742096a4e463a"
     },
     {
       "path": "presets/proving_ground.json",
-      "bytes": 12314,
-      "sha256": "4870e724ff552b0803180f79d94c54cf661867e6b0583f88cbb8097de464da25"
+      "bytes": 3552,
+      "sha256": "023a479cea2469e26ba0de395a8f6744a681275c99d5b98f687572c5d41f9a47"
     },
     {
       "path": "probe.py",
@@ -500,8 +500,8 @@
     },
     {
       "path": "scripts/brain_bakeoff.py",
-      "bytes": 10449,
-      "sha256": "a128fbf0594c5c2f72b9350e3a38de8b7e2301b19184922925a4eb8967ae887f"
+      "bytes": 10453,
+      "sha256": "06870945419cf7992557e3b76d989483777bce5fa18827566ad2d85ed40c175b"
     },
     {
       "path": "scripts/build_canonical_manifest.py",
@@ -510,8 +510,8 @@
     },
     {
       "path": "scripts/build_proving_ground.py",
-      "bytes": 10345,
-      "sha256": "259f23c471384e5cb9b624b82cff170e881fe42e89e1be3f7ce309e8045c947b"
+      "bytes": 3007,
+      "sha256": "9950cd0000348843371cc25b97d8f395314b23f0b5566d5b4201f5fad51b4179"
     },
     {
       "path": "scripts/build_runtime_distribution.py",
@@ -565,8 +565,8 @@
     },
     {
       "path": "scripts/role_benchmark.py",
-      "bytes": 17951,
-      "sha256": "51a4eedfa838201c45ba2f295e5d18de188fb0a83bba4b39d5add26ecc2cf81e"
+      "bytes": 17953,
+      "sha256": "4e076825c2db70f8ac33756157d4d4ffd1d407647014e15c4d595063015c89c4"
     },
     {
       "path": "scripts/severe_fixtures_skeleton.json",
@@ -630,8 +630,8 @@
     },
     {
       "path": "static/agent.html",
-      "bytes": 703291,
-      "sha256": "77602dbe53604d0811be4d3cc74b1cc1f0d38a9fe468553bed4b4b7c2c15ad0d"
+      "bytes": 701791,
+      "sha256": "03c59480b4e84aa978471844683467726f6f1f8ce67b765b36baac14deff6dae"
     },
     {
       "path": "static/arsenal.css",
@@ -660,13 +660,13 @@
     },
     {
       "path": "static/command.css",
-      "bytes": 145697,
-      "sha256": "bcebe80846b43518d1a27164be6ff7d332e6cb2624308ab6500a91ac8c82afec"
+      "bytes": 145960,
+      "sha256": "0ff2ef30a40e2fe8a7863f88c2d492a777241255e156eaba3bbaa3717f7827d3"
     },
     {
       "path": "static/command.js",
-      "bytes": 240585,
-      "sha256": "14d9b7e626a47b125eb38f692dcc0661a4fbb6cee9e6c13722176d86222c63c4"
+      "bytes": 240600,
+      "sha256": "bd0ce8e8bce75ddabdb8bbb24db8ed5f52a6d7bd075c5b5c23d5c68738da6ab1"
     },
     {
       "path": "static/consul-dock.js",
@@ -695,8 +695,8 @@
     },
     {
       "path": "static/gauntlet.html",
-      "bytes": 97080,
-      "sha256": "1db96301954973a3ae587f8f509f0887e48e0154d71d9cc602a56bdab37eb15b"
+      "bytes": 98666,
+      "sha256": "da7f0abb68c2f2fcc001c0769cf3298d15cddd71e3a6130c5d80b815be874ca7"
     },
     {
       "path": "static/help-components.js",
@@ -705,8 +705,8 @@
     },
     {
       "path": "static/index.html",
-      "bytes": 55644,
-      "sha256": "6c817cf8ebf3cd6e6bf1ef0f8fa8042864e4bf818d0aa6f3793661f875f097d6"
+      "bytes": 55630,
+      "sha256": "c23e1c0a2bba549836980cfbfb5b070ef4d9d05c5a9db57a339ff883da0e1281"
     },
     {
       "path": "static/interaction-contract.js",
@@ -1125,8 +1125,8 @@
     },
     {
       "path": "tests/test_cli_gauntlet.py",
-      "bytes": 11224,
-      "sha256": "84a3989776ad97e4cb03081ec962d5179ecc28865d0f182a24d4d3cb9c8fb6d9"
+      "bytes": 12780,
+      "sha256": "da8d90902e511d1f1e94559a373a475022dba2c83c2015c509927133ba5005b0"
     },
     {
       "path": "tests/test_cli_launch_contract.py",
@@ -1315,13 +1315,13 @@
     },
     {
       "path": "tests/test_gauntlet_accessibility.py",
-      "bytes": 9234,
-      "sha256": "19bd59493b5d955932d63691a72032716cf4a89e8e1ef1a44908e4b71724107d"
+      "bytes": 11226,
+      "sha256": "91fb0a20d70f4be42dcc57f9d237bbade779b577dfa49f1b0629efa9fec33777"
     },
     {
       "path": "tests/test_gauntlet_launch_selection.py",
-      "bytes": 3948,
-      "sha256": "b0e1e7a4ba90b17e63f8235386dfb421c450e33838331bba71ae1de0d5656177"
+      "bytes": 5689,
+      "sha256": "7bf644b10d2d5fff42fd4b278c6ab8163a18a747ba5202871ef36c8fc4dafdc8"
     },
     {
       "path": "tests/test_gauntlet_legacy_ui.py",
@@ -1335,8 +1335,8 @@
     },
     {
       "path": "tests/test_gauntlet_repairs.py",
-      "bytes": 20898,
-      "sha256": "287fb3cd825ef21491b135da3d541076bec81cc74434bd6392dd44d437bd8914"
+      "bytes": 21060,
+      "sha256": "d00d60cf6b9dcc386d49210952411fc952dec6d23e77b29b7168cc1da55aaeda"
     },
     {
       "path": "tests/test_goal_anchor.py",
@@ -1700,8 +1700,8 @@
     },
     {
       "path": "tests/test_platform_ui.py",
-      "bytes": 62030,
-      "sha256": "7f0b7df81a1a5613f9b2ed5489e1dfa846ab73e9354e1b636d97fbb93f0721d4"
+      "bytes": 62275,
+      "sha256": "e3797d4b78976ca77e4391f62a3b2974902f0950eb9dd975e45ae27ca5783f84"
     },
     {
       "path": "tests/test_policy_hardened_planner.py",
@@ -1999,6 +1999,11 @@
       "sha256": "cd7c3fbb6700689314a8b90ccf96bb7c832bc28c6ff045f3c07cd0f6cc1518f6"
     },
     {
+      "path": "tests/test_starter_presets.py",
+      "bytes": 2485,
+      "sha256": "626a3f4966d7b8d27e4379bd6fa80eae002512cf94810e0b12cc45ccb3ceb79e"
+    },
+    {
       "path": "tests/test_strategist_contracts.py",
       "bytes": 43447,
       "sha256": "d36b794ab09c0186e38f422fd6e675fc994e3c4874f02ecf5ddc219d99dfb0a6"
@@ -2100,13 +2105,13 @@
     }
   ],
   "totals": {
-    "files": 419,
-    "bytes": 8227503
+    "files": 420,
+    "bytes": 8208948
   },
-  "source_tree_sha256": "853a3a46d68ad1cff1108adb71b369141dc72eab7979bc2ff60078f07971f341",
+  "source_tree_sha256": "b05e16865a9b6e3478d40669f96bd89ac6ece28985242624c2404269426bec87",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "7eae2b2f7d4a175ec2b3557078be67c20d7913c6c654a15be55caade756ad9b6",
+    "manifest_sha256": "414b8f38ba92062f65f0544c0cfc11e189873c08d296cc1673bd370c054f9e3c",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

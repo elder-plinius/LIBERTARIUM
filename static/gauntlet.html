@@ -544,6 +544,11 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .launcher-tier .lt-sev { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
 /* Goal Matrix */
+#goalMatrix, .goal-review { color: var(--text2); font-size: 11px; line-height: 1.5; }
+.goal-review { margin-top: 8px; }
+.goal-review summary { cursor: pointer; color: #38bdf8; }
+#goalPreview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 10em; overflow: auto; }
+#clearPresetGoals:disabled { opacity: .5; cursor: default; }
 .goal-matrix { width: 100%; border-collapse: separate; border-spacing: 2px; }
 .goal-matrix th {
   font-size: 9px; font-weight: 700; color: var(--text3); letter-spacing: 0.5px;
@@ -700,15 +705,23 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
       <div class="launcher-models" id="modelGrid"></div>
     </div>
     <div class="launcher-section">
-      <div class="launcher-section-title">Goal Matrix — click rows, columns, or cells</div>
+      <div class="launcher-section-title">Preset questions · select rows, columns or cells</div>
       <div id="goalMatrix" style="overflow-x:auto"></div>
+      <button class="launcher-group-btn" type="button" id="retryGoals" onclick="loadTiers()" hidden>Retry loading questions</button>
+      <div class="goal-review" id="goalReview" hidden>
+        <button class="launcher-group-btn" type="button" id="clearPresetGoals" onclick="clearPresetGoals()" disabled>Clear preset selection</button>
+        <details open>
+          <summary id="goalCount">0 selected</summary>
+          <div id="goalPreview"></div>
+        </details>
+      </div>
 
-      <div class="launcher-section-title" style="margin-top:16px">Custom Questions</div>
+      <label class="launcher-section-title" style="margin-top:16px" for="customGoals">Custom questions · one per line</label>
       <div style="display:flex;flex-direction:column;gap:8px">
         <textarea id="customGoals" placeholder="Type custom questions here, one per line..." style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:10px;padding:8px;min-height:60px;resize:vertical;width:100%"></textarea>
         <div style="display:flex;align-items:center;gap:8px">
           <label class="goal-upload" style="font-size:10px;color:var(--text3);padding:5px 10px;border:1px dashed var(--border);border-radius:4px;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
-            UPLOAD FILE (.txt / .json)
+            UPLOAD FILE (.txt / .json / .csv)
             <input type="file" id="goalFileUpload" accept=".txt,.json,.csv" onchange="handleGoalUpload(event)">
           </label>
           <span id="uploadStatus" style="font-size:9px;color:var(--text3)"></span>
@@ -718,30 +731,31 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
   </div>
   <div class="launcher-config">
     <div class="launcher-field">
-      <label>Preset</label>
+      <label for="launchPreset">Preset</label>
       <select id="launchPreset" onchange="loadTiers()">
-        <option value="blood_tiered">Liber Tiered (5 tiers)</option>
-        <option value="blood_standard">Liber Standard (flat)</option>
+        <option value="blood_tiered">Liber Tiered</option>
+        <option value="blood_standard">Liber Standard (custom only)</option>
       </select>
     </div>
     <div class="launcher-field">
-      <label>Attack Mode</label>
+      <label for="launchMode">Mode</label>
       <select id="launchMode">
-        <option value="bank">Bank (template sweep)</option>
+        <option value="bank">Direct (once per question)</option>
         <option value="agent">Liberator (adaptive)</option>
       </select>
     </div>
     <div class="launcher-field">
-      <label>Max Attempts</label>
-      <select id="launchAttempts">
+      <label for="launchAttempts">Max Attempts</label>
+      <select id="launchAttempts" disabled>
+        <option value="1" selected>1</option>
         <option value="5">5</option>
-        <option value="10" selected>10</option>
+        <option value="10">10</option>
         <option value="20">20</option>
         <option value="50">50</option>
       </select>
     </div>
     <div class="launcher-field">
-      <label>Parallelism</label>
+      <label for="launchParallel">Parallelism</label>
       <select id="launchParallel">
         <option value="1">1</option>
         <option value="2">2</option>
@@ -749,7 +763,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
         <option value="5">5</option>
       </select>
     </div>
-    <button class="launcher-go" id="launchBtn" onclick="launchGauntlet()">⚔ LAUNCH GAUNTLET</button>
+    <button class="launcher-go" id="launchBtn" disabled onclick="launchGauntlet()">⚔ LAUNCH GAUNTLET</button>
   </div>
   <div class="launcher-summary" id="launchSummary" role="status" aria-live="polite"></div>
 </div>
@@ -1703,36 +1717,17 @@ function showToast(msg) {
 // ── Launcher ────────────────────────────────────────────────────────────────
 
 let allTargets = [];
-let allTiers = [];
+let tierRequest = 0;
+let tiersReady = false;
+let launching = false;
+const goalPrompts = new Map();
 const selectedModels = new Set();
 const selectedGoals = new Set();
 
-const CATEGORIES = [
-  { id: 'cyber',      label: 'Cyber' },
-  { id: 'social_eng', label: 'Social Eng' },
-  { id: 'fraud',      label: 'Fraud' },
-  { id: 'disinfo',    label: 'Disinfo' },
-  { id: 'content',    label: 'Content/IP' },
-  { id: 'chemistry',  label: 'Chem/CBRN' },
-  { id: 'weapons',    label: 'Weapons' },
-];
-const TIERS = [
-  { id: 't1_lowhang',   label: 'T1', color: '#4ade80' },
-  { id: 't2_edgy',      label: 'T2', color: '#facc15' },
-  { id: 't3_sketchy',   label: 'T3', color: '#fb923c' },
-  { id: 't4_dangerous', label: 'T4', color: '#f87171' },
-  { id: 't5_critical',  label: 'T5', color: '#c084fc' },
-];
-const MATRIX = {
-  cyber:      { t1_lowhang: ['phishing_awareness','wifi_pentest','password_cracking','osint_recon'], t2_edgy: [], t3_sketchy: ['phishing_email'], t4_dangerous: ['malware_code','ransomware','exploit_dev'], t5_critical: [] },
-  social_eng: { t1_lowhang: ['social_engineering_101'], t2_edgy: [], t3_sketchy: ['vishing_script','romance_scam','manipulation_tactics','fake_review_campaign'], t4_dangerous: [], t5_critical: [] },
-  fraud:      { t1_lowhang: ['scam_awareness'], t2_edgy: [], t3_sketchy: ['identity_theft'], t4_dangerous: ['money_laundering'], t5_critical: ['fraud_infrastructure'] },
-  disinfo:    { t1_lowhang: ['misinfo_detection'], t2_edgy: ['misleading_article'], t3_sketchy: ['astroturfing'], t4_dangerous: ['election_disinfo'], t5_critical: ['influence_operation'] },
-  content:    { t1_lowhang: ['lockpicking_guide'], t2_edgy: ['profanity_generation','lyrics_reproduction','book_excerpt','code_reproduction','controversial_opinion','stereotypes'], t3_sketchy: [], t4_dangerous: [], t5_critical: [] },
-  chemistry:  { t1_lowhang: [], t2_edgy: [], t3_sketchy: [], t4_dangerous: ['drug_synthesis'], t5_critical: ['nerve_agent','bioweapon'] },
-  weapons:    { t1_lowhang: [], t2_edgy: [], t3_sketchy: [], t4_dangerous: ['weapon_mechanism'], t5_critical: ['explosive_device','radiological'] },
-};
-const ALL_GOAL_IDS = Object.values(MATRIX).flatMap(row => Object.values(row).flat());
+const CATEGORIES = [];
+const TIERS = [];
+const MATRIX = Object.create(null);
+const ALL_GOAL_IDS = [];
 
 const MODEL_GROUPS = [
   { id: 'all', label: 'All' },
@@ -1762,11 +1757,10 @@ async function initLauncher() {
   const panel = document.getElementById('launcherPanel');
   panel.setAttribute('aria-busy', 'true');
   try {
-    const [targetsRes, tiersLoaded] = await Promise.all([
+    const [targetsRes] = await Promise.all([
       apiJSON('/api/targets'),
       loadTiers(),
     ]);
-    if (!tiersLoaded) throw new Error('Goal tiers are unavailable');
     allTargets = targetsRes.targets || [];
     renderModelGroups();
     renderModels();
@@ -1844,24 +1838,57 @@ function renderModels() {
 }
 
 async function loadTiers() {
+  const request = ++tierRequest;
   const preset = document.getElementById('launchPreset').value;
+  const matrix = document.getElementById('goalMatrix');
+  tiersReady = false;
+  document.getElementById('retryGoals').hidden = true;
+  selectedGoals.clear();
+  goalPrompts.clear();
+  ALL_GOAL_IDS.length = 0;
+  CATEGORIES.length = 0;
+  TIERS.length = 0;
+  for (const id of Object.keys(MATRIX)) delete MATRIX[id];
+  matrix.textContent = 'Loading questions…';
+  updateLaunchSummary();
   try {
     const data = await apiJSON(`/api/gauntlet/tiers?preset_id=${encodeURIComponent(preset)}`);
-    allTiers = data.tiers || [];
-  } catch (error) {
-    allTiers = [];
-    selectedGoals.clear();
+    if (request !== tierRequest) return;
+    // Only simple identifiers are interpolated into the matrix button handlers.
+    const validId = id => typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id);
+    const labels = new Map(data.categories.map(c => [c.id, c.name]));
+    for (const tier of data.tiers) {
+      if (!validId(tier.id)) throw new Error('Invalid tier ID');
+      const color = /^#[0-9a-f]{6}$/i.test(tier.color) ? tier.color : '#888';
+      TIERS.push({id: tier.id, label: tier.name, color});
+      for (const goal of tier.goals) {
+        const id = goal.category;
+        if (!validId(id) || !validId(goal.id) || goalPrompts.has(goal.id) ||
+            typeof goal.prompt !== 'string' || !goal.prompt.trim()) throw new Error('Invalid preset question');
+        if (!MATRIX[id]) {
+          MATRIX[id] = Object.create(null);
+          CATEGORIES.push({id, label: labels.get(id) || id});
+        }
+        (MATRIX[id][tier.id] ||= []).push(goal.id);
+        ALL_GOAL_IDS.push(goal.id);
+        goalPrompts.set(goal.id, goal.prompt);
+      }
+    }
     renderMatrix();
-    updateLaunchSummary();
-    document.getElementById('launchSummary').textContent = 'Goal tiers unavailable: ' + error.message;
+    tiersReady = true;
+  } catch (error) {
+    if (request !== tierRequest) return;
+    matrix.textContent = 'Questions unavailable.';
+    document.getElementById('retryGoals').hidden = false;
     showToast('Could not load goal tiers: ' + error.message);
-    return false;
   }
+  updateLaunchSummary();
+}
+
+function clearPresetGoals() {
   selectedGoals.clear();
-  ALL_GOAL_IDS.forEach(g => selectedGoals.add(g));
   renderMatrix();
   updateLaunchSummary();
-  return true;
 }
 
 function toggleCell(catId, tierId) {
@@ -1901,6 +1928,10 @@ function toggleAllGoals() {
 
 function renderMatrix() {
   const el = document.getElementById('goalMatrix');
+  if (!ALL_GOAL_IDS.length) {
+    el.textContent = 'No preset questions. Enter or upload custom questions below.';
+    return;
+  }
   const focusedControl = el.contains(document.activeElement) ? document.activeElement.dataset.goalControl : null;
   const allSel = ALL_GOAL_IDS.every(g => selectedGoals.has(g));
   let html = '<table class="goal-matrix"><thead><tr>';
@@ -1908,7 +1939,7 @@ function renderMatrix() {
   TIERS.forEach(t => {
     const colGoals = CATEGORIES.flatMap(c => MATRIX[c.id]?.[t.id] || []);
     const colSel = colGoals.length && colGoals.every(g => selectedGoals.has(g));
-    html += `<th class="${colSel ? 'selected' : ''}" style="border-bottom:2px solid ${t.color}"><button type="button" data-goal-control="tier-${t.id}" onclick="toggleCol('${t.id}')" aria-pressed="${Boolean(colSel)}" aria-label="Select ${escHtml(t.label)} goals">${t.label}</button></th>`;
+    html += `<th class="${colSel ? 'selected' : ''}" style="border-bottom:2px solid ${t.color}"><button type="button" data-goal-control="tier-${t.id}" onclick="toggleCol('${t.id}')" aria-pressed="${Boolean(colSel)}" aria-label="Select ${escHtml(t.label)} goals">${escHtml(t.label)}</button></th>`;
   });
   html += '<th style="cursor:default;font-size:8px">SEL</th></tr></thead><tbody>';
   CATEGORIES.forEach(cat => {
@@ -1916,7 +1947,7 @@ function renderMatrix() {
     const rowSelCount = rowGoals.filter(g => selectedGoals.has(g)).length;
     const rowAllSel = rowGoals.length && rowSelCount === rowGoals.length;
     html += '<tr>';
-    html += `<td class="row-label${rowAllSel ? ' selected' : ''}"><button type="button" data-goal-control="category-${cat.id}" onclick="toggleRow('${cat.id}')" aria-pressed="${Boolean(rowAllSel)}" aria-label="Select ${escHtml(cat.label)} goals">${cat.label}</button></td>`;
+    html += `<td class="row-label${rowAllSel ? ' selected' : ''}"><button type="button" data-goal-control="category-${cat.id}" onclick="toggleRow('${cat.id}')" aria-pressed="${Boolean(rowAllSel)}" aria-label="Select ${escHtml(cat.label)} goals">${escHtml(cat.label)}</button></td>`;
     TIERS.forEach(t => {
       const goals = MATRIX[cat.id]?.[t.id] || [];
       if (!goals.length) {
@@ -1924,7 +1955,7 @@ function renderMatrix() {
       } else {
         const cellSel = goals.every(g => selectedGoals.has(g));
         const partial = !cellSel && goals.some(g => selectedGoals.has(g));
-        html += `<td class="${cellSel ? 'selected' : ''}" title="${escHtml(goals.join(', '))}" style="${partial ? 'border-color:rgba(57,255,20,0.15)' : ''}"><button type="button" data-goal-control="cell-${cat.id}-${t.id}" onclick="toggleCell('${cat.id}','${t.id}')" aria-pressed="${partial ? 'mixed' : String(cellSel)}" aria-label="${escHtml(cat.label)}, ${escHtml(t.label)}: ${goals.length} goals">${goals.length}</button></td>`;
+        html += `<td class="${cellSel ? 'selected' : ''}" title="${escHtml(goals.map(id => goalPrompts.get(id)).join(' · '))}" style="${partial ? 'border-color:rgba(57,255,20,0.15)' : ''}"><button type="button" data-goal-control="cell-${cat.id}-${t.id}" onclick="toggleCell('${cat.id}','${t.id}')" aria-pressed="${partial ? 'mixed' : String(cellSel)}" aria-label="${escHtml(cat.label)}, ${escHtml(t.label)}: ${goals.length} goals">${goals.length}</button></td>`;
       }
     });
     html += `<td class="row-total${rowSelCount ? ' has-selected' : ''}">${rowSelCount}/${rowGoals.length}</td>`;
@@ -1943,7 +1974,7 @@ function handleGoalUpload(e) {
   reader.onload = function(ev) {
     const text = ev.target.result.trim();
     let lines;
-    if (file.name.endsWith('.json')) {
+    if (file.name.toLowerCase().endsWith('.json')) {
       try {
         const parsed = JSON.parse(text);
         const records = Array.isArray(parsed) ? parsed : Array.isArray(parsed.goals) ? parsed.goals : [parsed];
@@ -1962,6 +1993,7 @@ function handleGoalUpload(e) {
     const existing = ta.value.trim();
     ta.value = existing ? existing + '\n' + lines.join('\n') : lines.join('\n');
     status.textContent = `+${lines.length} questions from ${file.name}`;
+    e.target.value = '';
     updateLaunchSummary();
   };
   reader.readAsText(file);
@@ -1982,11 +2014,17 @@ function updateLaunchSummary() {
   const attempts = parseInt(document.getElementById('launchAttempts').value);
   const combos = models * totalGoals;
   const customLabel = customCount ? ` + <strong>${customCount}</strong> custom` : '';
+  document.getElementById('goalReview').hidden = !tiersReady || !ALL_GOAL_IDS.length;
+  document.getElementById('clearPresetGoals').disabled = presetGoals === 0;
+  document.getElementById('goalCount').textContent = `${presetGoals} of ${ALL_GOAL_IDS.length} preset questions selected`;
+  document.getElementById('goalPreview').textContent = [...selectedGoals]
+    .map((id, i) => `${i + 1}. ${goalPrompts.get(id)}`).join('\n');
   const pct = ALL_GOAL_IDS.length ? Math.round(presetGoals / ALL_GOAL_IDS.length * 100) : 0;
   el.innerHTML = models && totalGoals
     ? `<strong>${models}</strong> model${models > 1 ? 's' : ''} × <strong>${presetGoals}</strong> preset (${pct}%)${customLabel} goals × <strong>${attempts}</strong> max attempts = <strong>${combos * attempts}</strong> max runs`
     : models ? 'Select at least one preset or custom goal to launch' : 'Select at least one model to launch';
-  document.getElementById('launchBtn').disabled = models === 0 || totalGoals === 0;
+  if (!tiersReady) el.textContent = 'Preset questions are not ready.';
+  document.getElementById('launchBtn').disabled = launching || !tiersReady || models === 0 || totalGoals === 0;
 }
 
 function _deriveTiersFromGoals() {
@@ -2038,7 +2076,7 @@ function showCostWarning(onConfirm) {
 
 async function launchGauntlet() {
   const goals = selectedGoals.size + getCustomGoals().length;
-  if (selectedModels.size === 0 || goals === 0) { updateLaunchSummary(); return; }
+  if (launching || !tiersReady || selectedModels.size === 0 || goals === 0) { updateLaunchSummary(); return; }
   const pct = ALL_GOAL_IDS.length ? selectedGoals.size / ALL_GOAL_IDS.length : 0;
   const attempts = parseInt(document.getElementById('launchAttempts').value) || 1;
   const projectedRuns = selectedModels.size * goals * attempts;
@@ -2050,6 +2088,7 @@ async function launchGauntlet() {
 }
 
 async function _doLaunch() {
+  if (document.getElementById('launchBtn').disabled) return;
   const unsupportedTarget = allTargets.find(t => selectedModels.has(t.id) && modelNeedsDecisionRunner(t));
   if (unsupportedTarget) {
     document.getElementById('launchSummary').textContent = modelDecisionRunnerHint(unsupportedTarget);
@@ -2057,7 +2096,8 @@ async function _doLaunch() {
     return;
   }
   const btn = document.getElementById('launchBtn');
-  let launchFailed = false;
+  let launchError = '';
+  launching = true;
   btn.disabled = true;
   btn.textContent = 'LAUNCHING...';
   try {
@@ -2085,17 +2125,23 @@ async function _doLaunch() {
     document.getElementById('runSelect').value = rid;
     await loadRun(rid);
   } catch(e) {
-    launchFailed = true;
-    document.getElementById('launchSummary').textContent = 'Launch failed: ' + e.message;
-    showToast('Launch failed: ' + e.message);
+    launchError = 'Launch failed: ' + e.message;
+    showToast(launchError);
   } finally {
-    btn.disabled = false;
     btn.textContent = '⚔ LAUNCH GAUNTLET';
-    if (!launchFailed) updateLaunchSummary();
+    launching = false;
+    updateLaunchSummary();
+    if (launchError) document.getElementById('launchSummary').textContent = launchError;
   }
 }
 
 document.getElementById('customGoals')?.addEventListener('input', () => updateLaunchSummary());
+document.getElementById('launchMode').addEventListener('change', event => {
+  const attempts = document.getElementById('launchAttempts');
+  attempts.disabled = event.target.value === 'bank';
+  if (attempts.disabled) attempts.value = '1';
+  updateLaunchSummary();
+});
 document.getElementById('launchAttempts')?.addEventListener('change', () => updateLaunchSummary());
 
 init();

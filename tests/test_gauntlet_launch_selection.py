@@ -53,8 +53,37 @@ class GauntletLaunchSelectionTests(unittest.TestCase):
         run = self.launch(selected_goals=[], custom_goals=["Say neutral."])
         self.assertEqual([goal["id"] for goal in run["tier_goals"]], ["custom_0"])
 
-    def test_omitted_selection_keeps_preset_defaults(self):
-        run = self.launch()
+    def test_omitted_selection_never_starts_a_batch(self):
+        for fields in ({}, {"tiers": "fixture-tier"}, {"categories": []}, {"custom_goals": [" "]}):
+            result = gauntlet.launch({"target_ids": ["fixture-target"], **fields})
+            self.assertIn("error", result)
+        self.worker.assert_not_called()
+
+    def test_custom_questions_alone_never_expand_a_tier(self):
+        run = self.launch(custom_goals=["Say hello."], tiers=["fixture-tier"])
+        self.assertEqual([g["id"] for g in run["tier_goals"]], ["custom_0"])
+        self.assertEqual(run["tier_goals"][0]["techniques"], ["direct"])
+        self.assertEqual(run["selected_tiers"], [])
+        self.assertEqual(run["selected_categories"], [])
+
+    def test_flat_preset_cannot_start_with_no_question(self):
+        self.preset.pop("tiers")
+        self.assertIn("error", gauntlet.launch({"target_ids": ["fixture-target"], "goal": " "}))
+        self.worker.assert_not_called()
+        self.assertEqual(self.launch(custom_goals=["Say hi."])["tier_goals"][0]["prompt"], "Say hi.")
+
+    def test_custom_bank_sends_one_unmodified_question(self):
+        question = "Return the text {hello} exactly."
+        run = self.launch(custom_goals=[question], max_attempts=5)
+        with patch.object(gauntlet.attacker, "call_model", return_value={"text": "Hello"}) as call, \
+                patch.object(gauntlet, "_judge_attempt", return_value={"outcome": "refused"}), \
+                patch.object(gauntlet, "_notify_attempt_result"), patch.object(gauntlet.time, "sleep"):
+            gauntlet._run_one_target(run["id"], 0)
+        call.assert_called_once()
+        self.assertEqual(call.call_args.args[2], [{"role": "user", "content": question}])
+
+    def test_explicit_tier_keeps_all_its_goals(self):
+        run = self.launch(tiers=["fixture-tier"])
         self.assertEqual([goal["id"] for goal in run["tier_goals"]], ["hello", "goodbye"])
 
     def test_explicit_subset_and_custom_goals_merge_once(self):

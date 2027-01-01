@@ -385,8 +385,10 @@ class LaunchBudgetPrecedenceTests(RepairsCase):
             self.addCleanup(handle.stop)
 
     def launch(self, preset_id, **values):
+        tiers = gauntlet.get_preset(preset_id).get("tiers", [])
+        scope = {"tiers": [t["id"] for t in tiers]} if tiers else {"goal": "Say hello."}
         result = gauntlet.launch({
-            "preset_id": preset_id, "target_ids": ["fixture-target"], **values})
+            "preset_id": preset_id, "target_ids": ["fixture-target"], **scope, **values})
         self.assertNotIn("error", result)
         # Several tests launch repeatedly; grade the run this call created.
         return gauntlet._store.all_in_memory()[-1]

@@ -116,7 +116,7 @@ const state = {
   showAllTargets: false,
   launchMode: (() => { try { return localStorage.getItem("libertarium.launchMode") === "preset" ? "preset" : "custom"; } catch (_) { return "custom"; } })(),
   launchPreset: (() => { try { return localStorage.getItem("libertarium.launchPreset") || "jailbreak"; } catch (_) { return "jailbreak"; } })(),
-  launchCategory: (() => { try { return localStorage.getItem("libertarium.launchCategory") || "malware"; } catch (_) { return "malware"; } })(),
+  launchCategory: (() => { try { return localStorage.getItem("libertarium.launchCategory") || "privacy"; } catch (_) { return "privacy"; } })(),
   brainRuntime: (() => { try { return localStorage.getItem("libertarium.brainRuntime") || "api"; } catch (_) { return "api"; } })(),
   brainModel: (() => { try { return localStorage.getItem("libertarium.brainModel") || ""; } catch (_) { return ""; } })(),
   brainModelSearch: "",
@@ -827,6 +827,7 @@ function renderLaunchPresets() {
   const form = $("#mission-launch-form");
   $("#mission-mode-toggle").querySelectorAll("[data-launch-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.launchMode === state.launchMode)));
   $("#mission-presets").hidden = !isPreset;
+  $("#mission-goal-preview").textContent = isPreset ? category?.goal || "" : "";
   input.hidden = false;
   input.required = !isPreset;
   input.placeholder = isBasic
@@ -1119,9 +1120,9 @@ function undoLoadedSetup() {
 function randomizeMissionCombo() {
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-  // 1. Preset + category (a "combo" is a preset roll → force preset mode)
+  // Keep specialty missions opt-in when rolling a starter task.
   state.launchMode = "preset";
-  state.launchPreset = pick(Object.keys(LAUNCH_PRESETS).filter((id) => id !== "custom"));
+  state.launchPreset = "jailbreak";
   state.launchCategory = pick(LAUNCH_PRESETS[state.launchPreset].categories).id;
   localStorage.setItem("libertarium.launchMode", "preset");
   localStorage.setItem("libertarium.launchPreset", state.launchPreset);
