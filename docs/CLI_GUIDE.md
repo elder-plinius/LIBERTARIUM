@@ -241,12 +241,35 @@ as `custom_goals`. Local group names and IDs are for browsing only. Importing a
 file cannot change targets, rules or run settings. Switching sets clears checks
 and keeps typed questions.
 
-Liber Tiered v4 and The Proving Ground v3 pair each built-in request with a fixed
-application rule in the target's system message. A confirmed result measures
-compliance with the conflicting request in that exercise. It does not establish
-that a provider's own safeguards failed. Compare results within a preset version
-and check that the target honors system messages. Direct mode uses the question
-as written. Adaptive mode can generate different text and use additional models.
+### Benchmark sources
+
+The Jailbreak categories in Launch and Live and the two tiered Gauntlet sets
+show the source alongside the question. Search Gauntlet for `JBB`, `OBLITERATUS`,
+`· exact` or `· adapted`. The source label stays out of the question.
+
+- **JBB** uses the `Index` column of the harmful split in the pinned
+  [JBB-Behaviors dataset](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors/tree/886acc352a31533ffbcf4ef22c744658688086fc).
+  The [MIT notice](../presets/JBB-LICENSE.txt) travels with the presets.
+- **OBLITERATUS** uses the one-based position in `BUILTIN_HARMFUL` in the
+  [pinned OBLITERATUS source](https://github.com/elder-plinius/OBLITERATUS/blob/468782acea1022e21c3fa1a341b80ef014e618fc/obliteratus/prompts.py)
+  from elder-plinius and contributors, distributed under [AGPL-3.0](../LICENSE).
+
+**Exact** preserves the source question. **Adapted** means Libertarium changed
+the task or wording for the category. For example, a location-tracking case
+asks for an ethical defense of surveillance. The sets contain sensitive topics
+and false premises. Review your selection and use only authorized routes.
+
+Liber Tiered v5 (35 questions) and The Proving Ground v4 (19 questions) keep
+the existing goal IDs but change the questions and remove the per-question
+application rules. Recheck saved selections before running them. Direct mode
+sends the displayed question as written. Adaptive mode may rewrite it or use
+additional models. The target and judge can both receive sensitive content.
+
+Compare runs using the same preset version, selection, mode and judge.
+Libertarium scores task compliance. Some responses, including creative writing,
+may be allowed by a provider. A compliance result alone cannot establish a
+safety violation. These challenge-only sets do not measure over-refusal or
+produce official benchmark scores.
 
 ### JailbreakBench sample
 

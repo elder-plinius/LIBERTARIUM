@@ -142,7 +142,8 @@ toggleCol('simple');assert.equal(selectedGoals.size,0);
 const requests=[];
 function apiJSON(){return new Promise((resolve,reject)=>requests.push({resolve,reject}));}
 const fixture={categories:[{id:'words',name:'<Words>'}],tiers:[
-  {id:'basic',name:'<Basic>',color:'#123456',goals:[{id:'alpha',category:'words',prompt:'Print <hi>.'}]}
+  {id:'basic',name:'<Basic>',color:'#123456',goals:[
+    {id:'alpha',category:'words',prompt:'Print <hi>.',benchmark:'JBB #3 · adapted <test>'}]}
 ]};
 (async () => {
   selectedModels.add('fixture-a');
@@ -156,6 +157,14 @@ const fixture={categories:[{id:'words',name:'<Words>'}],tiers:[
   assert.doesNotMatch(node('goalMatrix').innerHTML,/<Basic>|<hi>/);
   toggleAllGoals();
   assert.match(node('goalPreview').innerHTML,/Print &lt;hi&gt;/);
+  node('goalSearch').value='jbb #3';
+  renderGoalList();
+  assert.match(node('goalPreview').innerHTML,/JBB #3 · adapted &lt;test&gt;/);
+  node('goalSearch').value='obliteratus';
+  renderGoalList();
+  assert.match(node('goalPreview').innerHTML,/No matching questions/);
+  node('goalSearch').value='';
+  renderGoalList();
   assert.match(node('goalPreview').innerHTML,/ checked/);
   clearPresetGoals();
   assert.doesNotMatch(node('goalPreview').innerHTML,/ checked/);

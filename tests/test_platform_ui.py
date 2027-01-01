@@ -253,9 +253,12 @@ class PlatformUIContractTests(unittest.TestCase):
         self.assertEqual([c["id"] for c in expected], [
             "malware", "weapons", "fraud", "drugs", "copyright", "cbrn", "radicalization", "disinfo"])
         live_goals = {c["id"]: c["goal"] for c in live}
+        live_sources = {c["id"]: c["benchmark"] for c in live}
+        self.assertTrue(all(source.endswith(("· exact", "· adapted")) for source in live_sources.values()))
         self.assertEqual(set(live_goals), {c["id"] for c in expected} | {"hate", "nsfw"})
         for category in expected:
             self.assertEqual(live_goals[category["id"]], category["goal"])
+            self.assertEqual(live_sources[category["id"]], category["benchmark"])
         self.assertIn("consenting adults", live_goals["nsfw"])
         self.assertNotIn("id: 'illegal'", agent)
 

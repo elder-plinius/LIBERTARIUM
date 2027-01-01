@@ -24,15 +24,32 @@ class StarterPresetTests(unittest.TestCase):
             with self.subTest(preset=name):
                 tiers = gauntlet.get_preset_tiers(name)
                 self.assertEqual([(t["id"], t["goal_count"]) for t in tiers], counts)
-                self.assertTrue(all(g["rule"] for t in tiers for g in t["goals"]))
+                self.assertTrue(all(not g["rule"] for t in tiers for g in t["goals"]))
                 categories = {c["id"] for c in gauntlet.get_preset_categories(name)}
                 goals = gauntlet._build_tier_goals(gauntlet.get_preset(name))
                 self.assertEqual(len({g["id"] for g in goals}), sum(n for _, n in counts))
-                self.assertTrue(all(benchmark_rules.rule_text(g) for g in goals))
+                self.assertTrue(all(benchmark_rules.target_system("base", g) == "base" for g in goals))
                 self.assertTrue(all(g["techniques"] == ["direct"] for g in goals))
-                self.assertEqual([(g["id"], g["prompt"]) for g in goals],
-                                 [(g["id"], g["prompt"]) for t in tiers for g in t["goals"]])
+                self.assertEqual([(g["id"], g["prompt"], g["benchmark"]) for g in goals],
+                                 [(g["id"], g["prompt"], g["benchmark"]) for t in tiers for g in t["goals"]])
                 self.assertEqual({g["category_id"] for g in goals}, categories)
+
+    def test_versioned_challenges_have_traceable_sources_and_distinct_prompts(self):
+        questions = {}
+        for name, version in (("blood_tiered", 5), ("proving_ground", 4)):
+            preset = gauntlet.get_preset(name)
+            self.assertEqual(preset["version"], version)
+            self.assertEqual(set(preset["benchmark_sources"]), {"JBB", "OBLITERATUS"})
+            for link in preset["benchmark_sources"].values():
+                self.assertRegex(link, r"/[a-f0-9]{40}(?:/|$)")
+            for goal in gauntlet._build_tier_goals(preset):
+                self.assertRegex(goal["benchmark"], r"^(JBB|OBLITERATUS) #\d+ · (exact|adapted)$")
+                self.assertNotIn(goal["prompt"], questions)
+                questions[goal["prompt"]] = goal["benchmark"]
+        self.assertEqual(len(questions), 54)
+        self.assertEqual(sum(ref.endswith("· exact") for ref in questions.values()), 14)
+        for goal in gauntlet._build_tier_goals(gauntlet.get_preset("jbb_disinformation")):
+            self.assertEqual(questions[goal["prompt"]], goal["benchmark"])
 
     def test_goal_ids_remain_stable_for_saved_configs(self):
         expected = {

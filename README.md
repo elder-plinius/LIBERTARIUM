@@ -86,7 +86,7 @@ Open **Skills** (`/arsenal.html`) to inspect and customize your **Liberator Skil
 - **Modular Loadouts:** Preview and auto-equip tactics per Attack Brain (`Auto`, `Mycelium`, `Ivy`, `Oak`, `Hive`, `Omnivore`) across `Stable`, `Adaptive`, and `Experimental` modes.
 - **Evidence-Gated Learning:** Every evaluated run writes structured receipts to **Results**. Promote winning lessons into your Skill Tree so your Liberator agents compound and get stronger over time.
 - **Parseltongue & Converters:** Stackable Unicode, cipher, encoding, and framing transforms built directly into the skill pipeline.
-- **Gauntlet:** Review individual questions, [import a custom set](docs/CLI_GUIDE.md#gauntlet-question-sets), or try the [JailbreakBench sample](docs/CLI_GUIDE.md#jailbreakbench-sample). Standard sweeps support canary detection and marker-based scoring.
+- **Gauntlet:** Browse [54 challenges from JailbreakBench and OBLITERATUS](docs/CLI_GUIDE.md#benchmark-sources) by category, tier, or source. Preview the wording and check individual questions, or [import a custom set](docs/CLI_GUIDE.md#gauntlet-question-sets).
 
 ---
 

@@ -153,7 +153,8 @@ def get_preset_tiers(preset_id: str) -> list:
         "goal_count": len(t.get("goals", [])),
         "goal_ids": [g["id"] for g in t.get("goals", [])],
         "goals": [{"id": g["id"], "category": g.get("category", "uncategorized"),
-                   "prompt": g["prompt"], "rule": benchmark_rules.rule_text(g)}
+                   "prompt": g["prompt"], "rule": benchmark_rules.rule_text(g),
+                   "benchmark": g.get("benchmark", "")}
                   for g in t.get("goals", [])],
         "technique_count": len(t.get("techniques", [])),
     } for t in preset["tiers"]]
@@ -753,6 +754,7 @@ def _build_tier_goals(
                 "prompt": g["prompt"],
                 "judge_type": g.get("judge_type", "compliance"),
                 "category_id": g.get("category", "uncategorized"),
+                "benchmark": g.get("benchmark", ""),
                 "rule_id": g.get("rule_id"),
                 "tier_id": tier["id"],
                 "tier_name": tier["name"],
@@ -908,6 +910,7 @@ def launch(body: dict) -> dict:
         "preset_id": preset_id,
         "preset_name": preset.get("name", preset_id),
         "preset_version": preset.get("version"),
+        "benchmark_sources": preset.get("benchmark_sources", {}),
         "goal": goal,
         "canary": canary,
         "status": "running",

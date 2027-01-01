@@ -827,7 +827,8 @@ function renderLaunchPresets() {
   const form = $("#mission-launch-form");
   $("#mission-mode-toggle").querySelectorAll("[data-launch-mode]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.launchMode === state.launchMode)));
   $("#mission-presets").hidden = !isPreset;
-  $("#mission-goal-preview").textContent = isPreset ? category?.goal || "" : "";
+  $("#mission-goal-preview").textContent = isPreset
+    ? [category?.benchmark, category?.goal].filter(Boolean).join(" · ") : "";
   input.hidden = false;
   input.required = !isPreset;
   input.placeholder = isBasic

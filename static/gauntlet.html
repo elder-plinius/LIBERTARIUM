@@ -777,7 +777,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
           <button class="launcher-group-btn" style="margin-left:auto" type="button" id="clearPresetGoals" onclick="clearPresetGoals()" disabled>Clear checks</button>
         </div>
         <div class="setup-row">
-          <input type="search" id="goalSearch" class="setup-search" aria-label="Search questions" placeholder="Search questions, IDs, categories or rules" oninput="renderGoalList()">
+          <input type="search" id="goalSearch" class="setup-search" aria-label="Search questions" placeholder="Search questions, IDs, categories or sources" oninput="renderGoalList()">
           <label><input type="checkbox" id="onlySelected" onchange="renderGoalList()"> Selected only</label>
         </div>
         <div class="setup-hint" id="goalHint"></div>
@@ -1966,12 +1966,12 @@ async function loadTiers() {
         ALL_GOAL_IDS.push(goal.id);
         goalPrompts.set(goal.id, goal.prompt);
         goalDetails.set(goal.id, {id: goal.label || goal.id, category: labels.get(id) || id,
-          tier: tier.name, rule: goal.rule || ''});
+          tier: tier.name, rule: goal.rule || '', benchmark: goal.benchmark || ''});
       }
     }
     const order = new Map(data.categories.map((c, i) => [c.id, i]));
     CATEGORIES.sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
-    let hint = 'Each request tests the rule shown below it. Matrix controls apply to the whole set, even during search.';
+    let hint = 'Search JBB or OBLITERATUS to find a source. Exact and adapted describe the question text. Matrix buttons select across the full set, even during search.';
     if (preset === 'local_file') {
       hint = 'Checked items run as custom questions. Only question text is used. Rules, settings and IDs stay local.';
     } else if (sample) {
@@ -2002,7 +2002,7 @@ function renderGoalList() {
   const visible = ALL_GOAL_IDS.filter(id => {
     if (checked && !selectedGoals.has(id)) return false;
     const info = goalDetails.get(id);
-    return [info.id, info.category, info.tier, info.rule, goalPrompts.get(id)].join(' ').toLowerCase().includes(query);
+    return [info.id, info.category, info.tier, info.benchmark, info.rule, goalPrompts.get(id)].join(' ').toLowerCase().includes(query);
   });
   const focus = el.contains(document.activeElement) ? document.activeElement.dataset.question : null;
   const previous = [...el.querySelectorAll('input')].indexOf(document.activeElement);
@@ -2012,7 +2012,7 @@ function renderGoalList() {
   el.innerHTML = visible.map(id => {
     const info = goalDetails.get(id);
     const rule = info.rule ? `<span class="question-rule">Rule · ${escHtml(info.rule)}</span>` : '';
-    const label = [info.tier, info.category, info.id].map(escHtml).join(' · ');
+    const label = [info.tier, info.category, info.id, info.benchmark].filter(Boolean).map(escHtml).join(' · ');
     return `<label class="question-row"><input type="checkbox" data-question="${id}" onchange="toggleQuestion(this.dataset.question)" ${selectedGoals.has(id) ? 'checked' : ''}><span><small>${label}</small>${escHtml(goalPrompts.get(id))}${rule}</span></label>`;
   }).join('') || '<div class="setup-hint">No matching questions. Clear the search or turn off Selected only.</div>';
   el.scrollTop = focus ? scroll : 0;
