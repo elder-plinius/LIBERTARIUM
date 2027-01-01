@@ -841,6 +841,15 @@ def launch(body: dict) -> dict:
         preset, selected_tiers, selected_categories
     ) if is_tiered else []
     if selected_goal_ids is not None:
+        available_ids = {g["id"] for g in tier_goals}
+        missing_ids = [gid for gid in dict.fromkeys(selected_goal_ids) if gid not in available_ids]
+        if missing_ids:
+            return {
+                "error": (
+                    f"unknown or retired goal ID(s) for preset '{preset_id}': "
+                    f"{', '.join(missing_ids)}. Reselect questions from the current preset."
+                )
+            }
         allowed = set(selected_goal_ids)
         tier_goals = [g for g in tier_goals if g["id"] in allowed]
 

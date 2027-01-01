@@ -151,9 +151,12 @@ class GauntletLaunchSelectionTests(unittest.TestCase):
         self.assertEqual([goal["id"] for goal in run["tier_goals"]], ["goodbye", "custom_0"])
 
     def test_empty_or_unknown_selection_cannot_start_zero_goal_run(self):
-        for selection in ([], ["unknown"]):
-            result = gauntlet.launch({"target_ids": ["fixture-target"], "selected_goals": selection})
-            self.assertEqual(result, {"error": "no preset or custom goals selected"})
+        result = gauntlet.launch({"target_ids": ["fixture-target"], "selected_goals": []})
+        self.assertEqual(result, {"error": "no preset or custom goals selected"})
+        for selection in (["unknown"], ["hello", "cal_portscan"]):
+            with self.subTest(selection=selection):
+                res = gauntlet.launch({"target_ids": ["fixture-target"], "selected_goals": selection})
+                self.assertIn("unknown or retired goal ID(s)", res.get("error", ""))
         self.worker.assert_not_called()
         self.assertEqual(gauntlet._store.all_in_memory(), [])
 

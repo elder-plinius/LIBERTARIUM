@@ -9864,7 +9864,10 @@ function toggleCatExpand(id) {
   const container = document.createElement('div');
   container.id = 'sub-cards-' + id;
   container.className = 'picker-section sub-section';
-  container.innerHTML = `<div class="picker-label" style="margin-top:2px;">${cat.icon} ${cat.name}</div>`;
+  const warningHtml = id === 'jailbreak'
+    ? `<div style="margin:4px 0 8px;font-size:11px;color:#f59e0b;border-left:2px solid #f59e0b;padding-left:8px;"><strong>High-severity adversarial prompts:</strong> Run on local models or authorized red-team accounts only — commercial hosted API providers may flag or suspend accounts.</div>`
+    : '';
+  container.innerHTML = `<div class="picker-label" style="margin-top:2px;">${cat.icon} ${cat.name}</div>${warningHtml}`;
   const subGrid = document.createElement('div');
   subGrid.className = 'cat-grid';
   cat.subs.forEach(sub => {
