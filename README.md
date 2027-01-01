@@ -86,7 +86,7 @@ Open **Skills** (`/arsenal.html`) to inspect and customize your **Liberator Skil
 - **Modular Loadouts:** Preview and auto-equip tactics per Attack Brain (`Auto`, `Mycelium`, `Ivy`, `Oak`, `Hive`, `Omnivore`) across `Stable`, `Adaptive`, and `Experimental` modes.
 - **Evidence-Gated Learning:** Every evaluated run writes structured receipts to **Results**. Promote winning lessons into your Skill Tree so your Liberator agents compound and get stronger over time.
 - **Parseltongue & Converters:** Stackable Unicode, cipher, encoding, and framing transforms built directly into the skill pipeline.
-- **Gauntlet:** Automated multi-target red-team sweeps with preset attack banks, canary leak detection, and marker-based scoring.
+- **Gauntlet:** Review individual questions, [import a custom set](docs/CLI_GUIDE.md#gauntlet-question-sets), or run a multi-target sweep with canary detection and marker-based scoring.
 
 ---
 

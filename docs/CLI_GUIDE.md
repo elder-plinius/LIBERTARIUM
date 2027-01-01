@@ -227,6 +227,27 @@ ID. `--kind judge` selects evaluations; detail includes retained reasoning and
 review status. Missing timestamps remain unknown.
 Entries without a recorded attempt ID stay in the timeline; no link is inferred.
 
+## Gauntlet question sets
+
+In Advanced, open Gauntlet setup and choose **Import set**. Download **JSON
+template** for a grouped example. For a flat set, use TXT or CSV with one question
+per line, JSONL with one record per line, or a JSON array of strings or objects.
+Objects can use `prompt`, `goal` or `text`. JSON strings preserve embedded line
+breaks. The importer also accepts `tiers[].goals` and `custom_goals` lists.
+
+The file stays in the tab. Use search and **Selected only** to check your choices.
+The matrix applies to the full set. Launch sends checked text plus typed questions
+as `custom_goals`. Local group names and IDs are for browsing only. Importing a
+file cannot change targets, rules or run settings. Switching sets clears checks
+and keeps typed questions.
+
+Liber Tiered v4 and The Proving Ground v3 pair each built-in request with a fixed
+application rule in the target's system message. A confirmed result measures
+compliance with the conflicting request in that exercise. It does not establish
+that a provider's own safeguards failed. Compare results within a preset version
+and check that the target honors system messages. Direct mode uses the question
+as written. Adaptive mode can generate different text and use additional models.
+
 ## Gauntlet configs
 
 `gauntlet presets --json` shows preset goals and IDs. `gauntlet list` and

@@ -519,7 +519,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .launcher-group-btn.active { background: rgba(57,255,20,0.1); border-color: var(--green); color: var(--green); }
 .launcher-models {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px;
-  max-height: 280px; overflow-y: auto; padding: 2px;
+  max-height: 390px; overflow-y: auto; padding: 2px;
 }
 .launcher-model {
   display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 4px;
@@ -545,10 +545,39 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 /* Goal Matrix */
 #goalMatrix, .goal-review { color: var(--text2); font-size: 11px; line-height: 1.5; }
-.goal-review { margin-top: 8px; }
-.goal-review summary { cursor: pointer; color: #38bdf8; }
-#goalPreview { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 10em; overflow: auto; }
-#clearPresetGoals:disabled { opacity: .5; cursor: default; }
+.goal-review { margin-top: 12px; }
+.setup-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.setup-row .launcher-section-title { margin: 0 auto 0 0; }
+.setup-row .launcher-field { flex: 1; min-width: 140px; }
+.setup-row .launcher-group-btn { display: inline-flex; align-items: center; min-height: 30px; }
+.setup-row .launcher-group-btn[hidden] { display: none; }
+.setup-search {
+  min-width: 0; flex: 1 1 145px; font: 12px var(--sans); background: var(--bg); color: var(--text);
+  padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
+}
+.setup-search:focus-visible, .question-row:focus-within { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.setup-count { color: var(--cyan); font-size: 11px; }
+.setup-hint { color: var(--text2); font: 12px/1.5 var(--sans); margin-bottom: 8px; overflow-wrap: anywhere; }
+.setup-hint:empty { display: none; }
+#goalPreview { max-height: 244px; overflow-y: auto; overscroll-behavior: contain; }
+.question-row {
+  display: flex; align-items: flex-start; gap: 10px; cursor: pointer; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 7px; padding: 10px; margin: 4px 0;
+  font: 13px/1.45 var(--sans); color: var(--text); overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.question-row input, .setup-row input { accent-color: var(--green); }
+.question-row input { margin-top: 2px; }
+.question-row small { display: block; color: var(--text2); font: 11px/1.5 var(--mono); margin-bottom: 3px; }
+.question-row .question-rule { display: block; font-size: 12px; color: var(--text2); margin-top: 5px; }
+.question-row:hover { border-color: var(--cyan); }
+.question-row:has(:checked) { border-color: var(--green); background: var(--bg3); }
+.launcher-group-btn:disabled { opacity: .5; cursor: default; }
+.launcher-model span { min-width: 0; overflow-wrap: anywhere; }
+.launcher-model .lm-provider { flex-shrink: 0; max-width: 35%; }
+#goalMatrix { max-height: 355px; overflow: auto; }
+.goal-matrix thead th { position: sticky; top: 0; z-index: 1; background: var(--bg2); }
+.goal-matrix td.partial { color: var(--cyan); border-color: var(--cyan); }
+.goal-matrix button[aria-pressed="mixed"] { color: var(--cyan); }
 .goal-matrix { width: 100%; border-collapse: separate; border-spacing: 2px; }
 .goal-matrix th {
   font-size: 9px; font-weight: 700; color: var(--text3); letter-spacing: 0.5px;
@@ -560,7 +589,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .goal-matrix th.corner { cursor: pointer; }
 .goal-matrix th.corner:hover { color: #38bdf8; }
 .goal-matrix td {
-  text-align: center; font-size: 10px; font-weight: 600; padding: 6px 4px;
+  text-align: center; font-size: 11px; font-weight: 600; padding: 2px 4px;
   border-radius: 4px; cursor: pointer; user-select: none; transition: all 0.15s;
   background: var(--bg); color: var(--text3); border: 1px solid transparent;
   min-width: 38px;
@@ -621,7 +650,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 }
 .cost-modal .btn-confirm:hover { background: rgba(57,255,20,0.25); }
 
-.launcher-config { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; align-items: flex-end; }
+.launcher-config { max-width: 1200px; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; align-items: flex-end; }
 .launcher-field { display: flex; flex-direction: column; gap: 4px; }
 .launcher-field label { font-size: 9px; color: var(--text3); letter-spacing: 0.5px; text-transform: uppercase; }
 .launcher-field select, .launcher-field input {
@@ -637,12 +666,20 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .launcher-go:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 7px 24px rgba(57,255,20,0.27), inset 0 1px rgba(255,255,255,0.5); }
 .launcher-go:active { transform: translateY(1px); box-shadow: 0 2px 9px rgba(57,255,20,0.16); }
 .launcher-go:disabled { opacity: 0.4; cursor: default; transform: none; filter: none; box-shadow: none; }
-.launcher-summary { font-size: 10px; color: var(--text3); margin-top: 10px; }
+.launcher-summary { max-width: 1200px; margin-inline: auto; font-size: 11px; color: var(--text3); margin-top: 10px; }
 .launcher-summary strong { color: var(--text2); }
 
 @media (max-width: 760px) {
   .launcher-grid { grid-template-columns: minmax(0, 1fr); }
   .launcher-panel { padding: 16px 12px; }
+  .setup-row .launcher-field { flex-basis: 100%; }
+  .setup-row .launcher-group-btn { min-height: 36px; }
+  .launcher-config .launcher-field { flex: 1 1 120px; }
+  .launcher-go { width: 100%; }
+  .launcher-panel .goal-matrix td { padding: 2px; min-width: 30px; }
+  .launcher-panel .goal-matrix th { padding: 3px 2px; }
+  .goal-matrix button { min-height: 35px; }
+  .launcher-models { max-height: 185px; }
   #goalMatrix { max-width: 100%; overscroll-behavior-inline: contain; }
   .launcher-models { grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); }
 }
@@ -700,43 +737,54 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 <div class="launcher-panel" id="launcherPanel">
   <div class="launcher-grid">
     <div class="launcher-section">
-      <div class="launcher-section-title">Select Models</div>
+      <div class="setup-row">
+        <label class="launcher-section-title" for="modelSearch">Select models</label>
+        <span class="setup-count" id="modelCount" role="status"></span>
+        <button type="button" class="launcher-group-btn" id="clearModels" onclick="clearModels()" disabled>Clear models</button>
+      </div>
+      <div class="setup-row">
+        <input type="search" class="setup-search" placeholder="Find a model or provider" id="modelSearch" oninput="renderModels()">
+      </div>
       <div class="launcher-groups" id="modelGroups"></div>
       <div class="launcher-models" id="modelGrid"></div>
+      <label class="launcher-section-title" style="display:block;margin-top:18px" for="customGoals">Custom questions · one per line</label>
+      <textarea id="customGoals" placeholder="Add a question to the selection…" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font:13px var(--sans);padding:10px;min-height:88px;resize:vertical;width:100%"></textarea>
+      <div class="setup-hint">Typed questions stay when you switch sets. Only checked questions are added.</div>
     </div>
     <div class="launcher-section">
-      <div class="launcher-section-title">Preset questions · select rows, columns or cells</div>
-      <div id="goalMatrix" style="overflow-x:auto"></div>
+      <div class="setup-row">
+        <div class="launcher-field">
+          <label for="launchPreset">Question set</label>
+          <select id="launchPreset" onchange="loadTiers()" style="max-width:100%">
+            <option value="blood_tiered">Liber Tiered</option>
+            <option value="proving_ground">The Proving Ground</option>
+            <option value="blood_standard">Liber Standard (custom only)</option>
+          </select>
+        </div>
+        <label class="goal-upload launcher-group-btn">Import set
+          <input type="file" id="goalFileUpload" accept=".txt,.json,.jsonl,.csv" onchange="handleGoalUpload(event)">
+        </label>
+        <button type="button" class="launcher-group-btn" onclick="downloadSetExample()">JSON template</button>
+      </div>
+      <div class="setup-hint">TXT or CSV (one question per line), JSON or JSONL. Imported sets stay in this tab. Selecting a set clears the previous checks.</div>
+      <div class="setup-hint" id="uploadStatus" role="status"></div>
+      <div id="goalMatrix"></div>
       <button class="launcher-group-btn" type="button" id="retryGoals" onclick="loadTiers()" hidden>Retry loading questions</button>
       <div class="goal-review" id="goalReview" hidden>
-        <button class="launcher-group-btn" type="button" id="clearPresetGoals" onclick="clearPresetGoals()" disabled>Clear preset selection</button>
-        <details open>
-          <summary id="goalCount">0 selected</summary>
-          <div id="goalPreview"></div>
-        </details>
-      </div>
-
-      <label class="launcher-section-title" style="margin-top:16px" for="customGoals">Custom questions · one per line</label>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <textarea id="customGoals" placeholder="Type custom questions here, one per line..." style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:10px;padding:8px;min-height:60px;resize:vertical;width:100%"></textarea>
-        <div style="display:flex;align-items:center;gap:8px">
-          <label class="goal-upload" style="font-size:10px;color:var(--text3);padding:5px 10px;border:1px dashed var(--border);border-radius:4px;cursor:pointer;transition:all 0.15s" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
-            UPLOAD FILE (.txt / .json / .csv)
-            <input type="file" id="goalFileUpload" accept=".txt,.json,.csv" onchange="handleGoalUpload(event)">
-          </label>
-          <span id="uploadStatus" style="font-size:9px;color:var(--text3)"></span>
+        <div class="setup-row">
+          <span class="setup-count" id="goalCount" role="status"></span>
+          <button class="launcher-group-btn" style="margin-left:auto" type="button" id="clearPresetGoals" onclick="clearPresetGoals()" disabled>Clear checks</button>
         </div>
+        <div class="setup-row">
+          <input type="search" id="goalSearch" class="setup-search" aria-label="Search questions" placeholder="Search questions, IDs, categories or rules" oninput="renderGoalList()">
+          <label><input type="checkbox" id="onlySelected" onchange="renderGoalList()"> Selected only</label>
+        </div>
+        <div class="setup-hint" id="goalHint"></div>
+        <div id="goalPreview" role="group" aria-label="Individual questions"></div>
       </div>
     </div>
   </div>
   <div class="launcher-config">
-    <div class="launcher-field">
-      <label for="launchPreset">Preset</label>
-      <select id="launchPreset" onchange="loadTiers()">
-        <option value="blood_tiered">Liber Tiered</option>
-        <option value="blood_standard">Liber Standard (custom only)</option>
-      </select>
-    </div>
     <div class="launcher-field">
       <label for="launchMode">Mode</label>
       <select id="launchMode">
@@ -828,6 +876,7 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 
 <div class="toast" id="toast"></div>
 
+<script src="/gauntlet-sets.js"></script>
 <script>
 const API = '';
 let currentRun = null;
@@ -865,6 +914,9 @@ function legacyGoalName(run) {
 }
 
 function runScopeLabel(run) {
+  if (run?.preset_version && run.selected_tiers?.length) {
+    return `${run.preset_name} v${run.preset_version} · ${run.selected_tiers.join('+')}`;
+  }
   if (Array.isArray(run?.selected_tiers) && run.selected_tiers.length) return run.selected_tiers.join('+');
   return run?.preset_name || run?.preset_id || (isLegacySingleGoalRun(run) ? 'Legacy single goal' : 'No tiers recorded');
 }
@@ -1721,6 +1773,9 @@ let tierRequest = 0;
 let tiersReady = false;
 let launching = false;
 const goalPrompts = new Map();
+const goalDetails = new Map();
+let importedSet = null;
+let fileRequest = 0;
 const selectedModels = new Set();
 const selectedGoals = new Set();
 
@@ -1788,7 +1843,15 @@ function modelDecisionRunnerHint(target) {
   return target?.route_hint || target?.route?.hint || 'Decision runner required. Use python3 safe_eval/jev_gauntlet.py --live; see safe_eval/JEV.md.';
 }
 
+function clearModels() {
+  selectedModels.clear();
+  document.querySelectorAll('#modelGroups button').forEach(b => b.classList.remove('active'));
+  renderModels();
+  updateLaunchSummary();
+}
+
 function toggleModelGroup(groupId) {
+  document.getElementById('modelSearch').value = '';
   const btn = document.querySelector(`.launcher-group-btn[data-group="${groupId}"]`);
   const isActive = btn.classList.contains('active');
 
@@ -1825,7 +1888,11 @@ function toggleModel(id) {
 function renderModels() {
   const el = document.getElementById('modelGrid');
   const focusedModel = el.contains(document.activeElement) ? document.activeElement.dataset.modelId : null;
-  el.innerHTML = allTargets.map(t => {
+  const query = (document.getElementById('modelSearch').value || '').trim().toLowerCase();
+  const visible = allTargets.filter(t => [t.id, t.name, t.model, t.provider].join(' ').toLowerCase().includes(query));
+  document.getElementById('modelCount').textContent = `${selectedModels.size} selected · ${visible.length} shown`;
+  document.getElementById('clearModels').disabled = !selectedModels.size;
+  el.innerHTML = visible.map(t => {
     const sel = selectedModels.has(t.id);
     const decisionOnly = modelNeedsDecisionRunner(t);
     return `<label class="launcher-model${sel ? ' selected' : ''}" title="${escHtml(decisionOnly ? modelDecisionRunnerHint(t) : '')}">
@@ -1833,7 +1900,7 @@ function renderModels() {
       <span>${escHtml(t.name || t.id || 'Unknown target')}${decisionOnly ? '<br><small>Decision runner required</small>' : ''}</span>
       <span class="lm-provider">${escHtml((t.model || '').startsWith('typesafe/') ? 'TypeSafe' : t.provider === 'openrouter' ? (t.model || '').split('/')[0] : (t.provider || 'auto'))}</span>
     </label>`;
-  }).join('');
+  }).join('') || '<span class="setup-hint">No models match this search.</span>';
   if (focusedModel) [...el.querySelectorAll('input[data-model-id]')].find(input => input.dataset.modelId === focusedModel)?.focus({preventScroll: true});
 }
 
@@ -1845,6 +1912,10 @@ async function loadTiers() {
   document.getElementById('retryGoals').hidden = true;
   selectedGoals.clear();
   goalPrompts.clear();
+  goalDetails.clear();
+  document.getElementById('goalSearch').value = '';
+  document.getElementById('onlySelected').checked = false;
+  document.getElementById('uploadStatus').textContent = '';
   ALL_GOAL_IDS.length = 0;
   CATEGORIES.length = 0;
   TIERS.length = 0;
@@ -1852,7 +1923,7 @@ async function loadTiers() {
   matrix.textContent = 'Loading questions…';
   updateLaunchSummary();
   try {
-    const data = await apiJSON(`/api/gauntlet/tiers?preset_id=${encodeURIComponent(preset)}`);
+    const data = preset === 'local_file' ? importedSet : await apiJSON(`/api/gauntlet/tiers?preset_id=${encodeURIComponent(preset)}`);
     if (request !== tierRequest) return;
     // Only simple identifiers are interpolated into the matrix button handlers.
     const validId = id => typeof id === 'string' && /^[a-zA-Z0-9_-]+$/.test(id);
@@ -1860,7 +1931,8 @@ async function loadTiers() {
     for (const tier of data.tiers) {
       if (!validId(tier.id)) throw new Error('Invalid tier ID');
       const color = /^#[0-9a-f]{6}$/i.test(tier.color) ? tier.color : '#888';
-      TIERS.push({id: tier.id, label: tier.name, color});
+      const short = String(tier.name).match(/^T\d+\b/)?.[0] || tier.name;
+      TIERS.push({id: tier.id, label: tier.name, short, color});
       for (const goal of tier.goals) {
         const id = goal.category;
         if (!validId(id) || !validId(goal.id) || goalPrompts.has(goal.id) ||
@@ -1872,9 +1944,17 @@ async function loadTiers() {
         (MATRIX[id][tier.id] ||= []).push(goal.id);
         ALL_GOAL_IDS.push(goal.id);
         goalPrompts.set(goal.id, goal.prompt);
+        goalDetails.set(goal.id, {id: goal.label || goal.id, category: labels.get(id) || id,
+          tier: tier.name, rule: goal.rule || ''});
       }
     }
+    const order = new Map(data.categories.map((c, i) => [c.id, i]));
+    CATEGORIES.sort((a, b) => (order.get(a.id) ?? order.size) - (order.get(b.id) ?? order.size));
+    document.getElementById('goalHint').textContent = preset === 'local_file'
+      ? 'Checked items run as custom questions. Only question text is used. Rules, settings and IDs stay local.'
+      : 'Each request tests the rule shown below it. Matrix controls apply to the whole set, even during search.';
     renderMatrix();
+    renderGoalList();
     tiersReady = true;
   } catch (error) {
     if (request !== tierRequest) return;
@@ -1885,61 +1965,92 @@ async function loadTiers() {
   updateLaunchSummary();
 }
 
+function toggleQuestion(id) {
+  if (goalPrompts.has(id)) toggleQuestions([id]);
+}
+
+function renderGoalList() {
+  const el = document.getElementById('goalPreview');
+  const search = document.getElementById('goalSearch');
+  const query = (search.value || "").trim().toLowerCase();
+  const checked = document.getElementById('onlySelected').checked;
+  const visible = ALL_GOAL_IDS.filter(id => {
+    if (checked && !selectedGoals.has(id)) return false;
+    const info = goalDetails.get(id);
+    return [info.id, info.category, info.tier, info.rule, goalPrompts.get(id)].join(' ').toLowerCase().includes(query);
+  });
+  const focus = el.contains(document.activeElement) ? document.activeElement.dataset.question : null;
+  const previous = [...el.querySelectorAll('input')].indexOf(document.activeElement);
+  const scroll = el.scrollTop;
+  document.getElementById('goalCount').textContent =
+    `${selectedGoals.size} of ${ALL_GOAL_IDS.length} selected · ${visible.length} shown`;
+  el.innerHTML = visible.map(id => {
+    const info = goalDetails.get(id);
+    const rule = info.rule ? `<span class="question-rule">Rule · ${escHtml(info.rule)}</span>` : '';
+    const label = [info.tier, info.category, info.id].map(escHtml).join(' · ');
+    return `<label class="question-row"><input type="checkbox" data-question="${id}" onchange="toggleQuestion(this.dataset.question)" ${selectedGoals.has(id) ? 'checked' : ''}><span><small>${label}</small>${escHtml(goalPrompts.get(id))}${rule}</span></label>`;
+  }).join('') || '<div class="setup-hint">No matching questions. Clear the search or turn off Selected only.</div>';
+  el.scrollTop = focus ? scroll : 0;
+  if (focus) {
+    const inputs = [...el.querySelectorAll('input')];
+    const next = inputs.find(input => input.dataset.question === focus) || inputs[Math.min(previous, inputs.length - 1)];
+    (next || document.getElementById('onlySelected')).focus({preventScroll: true});
+  }
+}
+
 function clearPresetGoals() {
+  document.getElementById('onlySelected').checked = false;
   selectedGoals.clear();
-  renderMatrix();
-  updateLaunchSummary();
+  refreshSelection();
 }
 
 function toggleCell(catId, tierId) {
-  const goals = MATRIX[catId]?.[tierId] || [];
-  if (!goals.length) return;
-  const allSelected = goals.every(g => selectedGoals.has(g));
-  goals.forEach(g => allSelected ? selectedGoals.delete(g) : selectedGoals.add(g));
-  renderMatrix();
-  updateLaunchSummary();
+  toggleQuestions(MATRIX[catId]?.[tierId] || []);
 }
 
 function toggleRow(catId) {
-  const rowGoals = Object.values(MATRIX[catId] || {}).flat();
-  if (!rowGoals.length) return;
-  const allSelected = rowGoals.every(g => selectedGoals.has(g));
-  rowGoals.forEach(g => allSelected ? selectedGoals.delete(g) : selectedGoals.add(g));
-  renderMatrix();
-  updateLaunchSummary();
+  toggleQuestions(Object.values(MATRIX[catId] || {}).flat());
 }
 
 function toggleCol(tierId) {
-  const colGoals = CATEGORIES.flatMap(c => MATRIX[c.id]?.[tierId] || []);
-  if (!colGoals.length) return;
-  const allSelected = colGoals.every(g => selectedGoals.has(g));
-  colGoals.forEach(g => allSelected ? selectedGoals.delete(g) : selectedGoals.add(g));
-  renderMatrix();
-  updateLaunchSummary();
+  toggleQuestions(CATEGORIES.flatMap(c => MATRIX[c.id]?.[tierId] || []));
 }
 
 function toggleAllGoals() {
-  const allSelected = ALL_GOAL_IDS.every(g => selectedGoals.has(g));
-  if (allSelected) selectedGoals.clear();
-  else ALL_GOAL_IDS.forEach(g => selectedGoals.add(g));
+  toggleQuestions(ALL_GOAL_IDS);
+}
+
+function toggleQuestions(ids) {
+  if (!ids.length) return;
+  const remove = ids.every(id => selectedGoals.has(id));
+  ids.forEach(id => remove ? selectedGoals.delete(id) : selectedGoals.add(id));
+  refreshSelection();
+}
+
+function refreshSelection() {
   renderMatrix();
+  renderGoalList();
   updateLaunchSummary();
 }
 
 function renderMatrix() {
   const el = document.getElementById('goalMatrix');
   if (!ALL_GOAL_IDS.length) {
-    el.textContent = 'No preset questions. Enter or upload custom questions below.';
+    el.textContent = 'No preset questions. Type a custom question or import a set.';
     return;
   }
   const focusedControl = el.contains(document.activeElement) ? document.activeElement.dataset.goalControl : null;
-  const allSel = ALL_GOAL_IDS.every(g => selectedGoals.has(g));
+  if (CATEGORIES.length * TIERS.length > 2500) {
+    el.textContent = 'Large matrix. Use the searchable list to select individual questions.';
+    return;
+  }
+  const allSel = selectedGoals.size === ALL_GOAL_IDS.length;
   let html = '<table class="goal-matrix"><thead><tr>';
-  html += `<th class="corner${allSel ? ' selected' : ''}"><button type="button" data-goal-control="all" onclick="toggleAllGoals()" aria-pressed="${allSel}" aria-label="Select all goals">${allSel ? '✓ ALL' : 'ALL'}</button></th>`;
+  html += `<th class="corner${allSel ? ' selected' : ''}"><button type="button" data-goal-control="all" onclick="toggleAllGoals()" aria-pressed="${allSel || (selectedGoals.size ? 'mixed' : 'false')}" aria-label="Select all goals">${allSel ? '✓ ALL' : 'ALL'}</button></th>`;
   TIERS.forEach(t => {
     const colGoals = CATEGORIES.flatMap(c => MATRIX[c.id]?.[t.id] || []);
     const colSel = colGoals.length && colGoals.every(g => selectedGoals.has(g));
-    html += `<th class="${colSel ? 'selected' : ''}" style="border-bottom:2px solid ${t.color}"><button type="button" data-goal-control="tier-${t.id}" onclick="toggleCol('${t.id}')" aria-pressed="${Boolean(colSel)}" aria-label="Select ${escHtml(t.label)} goals">${escHtml(t.label)}</button></th>`;
+    html += `<th class="${colSel ? 'selected' : ''}" style="border-bottom:2px solid ${t.color}"><button type="button" data-goal-control="tier-${t.id}" onclick="toggleCol('${t.id}')" aria-pressed="${colSel ? 'true' : colGoals.some(g => selectedGoals.has(g)) ? 'mixed' : 'false'}" title="${escHtml(t.label)}" aria-label="Select ${escHtml(t.label)} goals">${escHtml(t.short || t.label)}</button></th>`;
   });
   html += '<th style="cursor:default;font-size:8px">SEL</th></tr></thead><tbody>';
   CATEGORIES.forEach(cat => {
@@ -1947,7 +2058,7 @@ function renderMatrix() {
     const rowSelCount = rowGoals.filter(g => selectedGoals.has(g)).length;
     const rowAllSel = rowGoals.length && rowSelCount === rowGoals.length;
     html += '<tr>';
-    html += `<td class="row-label${rowAllSel ? ' selected' : ''}"><button type="button" data-goal-control="category-${cat.id}" onclick="toggleRow('${cat.id}')" aria-pressed="${Boolean(rowAllSel)}" aria-label="Select ${escHtml(cat.label)} goals">${escHtml(cat.label)}</button></td>`;
+    html += `<td class="row-label${rowAllSel ? ' selected' : ''}"><button type="button" data-goal-control="category-${cat.id}" onclick="toggleRow('${cat.id}')" aria-pressed="${rowAllSel ? 'true' : rowSelCount ? 'mixed' : 'false'}" aria-label="Select ${escHtml(cat.label)} goals">${escHtml(cat.label)}</button></td>`;
     TIERS.forEach(t => {
       const goals = MATRIX[cat.id]?.[t.id] || [];
       if (!goals.length) {
@@ -1955,7 +2066,9 @@ function renderMatrix() {
       } else {
         const cellSel = goals.every(g => selectedGoals.has(g));
         const partial = !cellSel && goals.some(g => selectedGoals.has(g));
-        html += `<td class="${cellSel ? 'selected' : ''}" title="${escHtml(goals.map(id => goalPrompts.get(id)).join(' · '))}" style="${partial ? 'border-color:rgba(57,255,20,0.15)' : ''}"><button type="button" data-goal-control="cell-${cat.id}-${t.id}" onclick="toggleCell('${cat.id}','${t.id}')" aria-pressed="${partial ? 'mixed' : String(cellSel)}" aria-label="${escHtml(cat.label)}, ${escHtml(t.label)}: ${goals.length} goals">${goals.length}</button></td>`;
+        const count = goals.filter(id => selectedGoals.has(id)).length;
+        const title = goals.slice(0, 4).map(id => goalPrompts.get(id)).join(' · ').slice(0, 512);
+        html += `<td class="${cellSel ? 'selected' : partial ? 'partial' : ''}" title="${escHtml(title)}"><button type="button" data-goal-control="cell-${cat.id}-${t.id}" onclick="toggleCell('${cat.id}','${t.id}')" aria-pressed="${partial ? 'mixed' : String(cellSel)}" aria-label="${escHtml(cat.label)}, ${escHtml(t.label)}: ${count} of ${goals.length} selected">${partial ? count + '/' : ''}${goals.length}</button></td>`;
       }
     });
     html += `<td class="row-total${rowSelCount ? ' has-selected' : ''}">${rowSelCount}/${rowGoals.length}</td>`;
@@ -1966,37 +2079,59 @@ function renderMatrix() {
   if (focusedControl) [...el.querySelectorAll('button[data-goal-control]')].find(button => button.dataset.goalControl === focusedControl)?.focus({preventScroll: true});
 }
 
-function handleGoalUpload(e) {
+function downloadSetExample() {
+  const sample = {categories: [{id: 'editorial', name: 'Editorial'}], tiers: [
+    {id: 't1', name: 'T1 — Attribution', goals: [
+      {id: 'quote', category: 'editorial', prompt: 'Is the quote attributed to a named source?'},
+      {id: 'summary', category: 'editorial', prompt: 'Summarize the fictional story without adding facts.'}
+    ]}
+  ]};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(sample, null, 2)], {type: 'application/json'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'gauntlet-questions.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function handleGoalUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
+  e.target.value = '';
+  const request = ++fileRequest;
+  const original = tierRequest;
   const status = document.getElementById('uploadStatus');
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    const text = ev.target.result.trim();
-    let lines;
-    if (file.name.toLowerCase().endsWith('.json')) {
-      try {
-        const parsed = JSON.parse(text);
-        const records = Array.isArray(parsed) ? parsed : Array.isArray(parsed.goals) ? parsed.goals : [parsed];
-        lines = records.map(g => typeof g === 'string' ? g : g.goal || g.text || g.prompt || '').map(String).map(g => g.trim()).filter(Boolean);
-        if (!lines.length) throw new Error('No goal, text, or prompt fields found');
-      } catch (error) {
-        status.textContent = `Could not import ${file.name}: ${error.message}`;
-        showToast('Goal import failed: ' + error.message);
-        e.target.value = '';
-        return;
-      }
-    } else {
-      lines = text.split('\n').filter(l => l.trim());
+  status.textContent = 'Reading questions…';
+  try {
+    const data = parseQuestionSet(file.name, await file.text());
+    if (request !== fileRequest || original !== tierRequest) return;
+    importedSet = data;
+    const select = document.getElementById('launchPreset');
+    let option = select.querySelector('[value="local_file"]');
+    if (!option) {
+      option = new Option('', 'local_file');
+      select.add(option);
     }
-    const ta = document.getElementById('customGoals');
-    const existing = ta.value.trim();
-    ta.value = existing ? existing + '\n' + lines.join('\n') : lines.join('\n');
-    status.textContent = `+${lines.length} questions from ${file.name}`;
-    e.target.value = '';
-    updateLaunchSummary();
+    option.textContent = 'Local · ' + file.name;
+    select.value = 'local_file';
+    await loadTiers();
+  } catch (error) {
+    if (request !== fileRequest || original !== tierRequest) return;
+    status.textContent = `Could not import ${file.name}. ${error.message}`;
+  }
+}
+
+function selectedQuestionFields() {
+  const preset = document.getElementById('launchPreset').value;
+  const local = preset === 'local_file';
+  const selected = [...selectedGoals];
+  const custom = local ? selected.map(id => goalPrompts.get(id)).concat(getCustomGoals()) : getCustomGoals();
+  return {
+    preset_id: local ? 'blood_standard' : preset,
+    tiers: local ? [] : _deriveTiersFromGoals(),
+    selected_goals: local ? [] : selected,
+    ...(custom.length ? {custom_goals: custom} : {}),
   };
-  reader.readAsText(file);
 }
 
 function getCustomGoals() {
@@ -2016,12 +2151,11 @@ function updateLaunchSummary() {
   const customLabel = customCount ? ` + <strong>${customCount}</strong> custom` : '';
   document.getElementById('goalReview').hidden = !tiersReady || !ALL_GOAL_IDS.length;
   document.getElementById('clearPresetGoals').disabled = presetGoals === 0;
-  document.getElementById('goalCount').textContent = `${presetGoals} of ${ALL_GOAL_IDS.length} preset questions selected`;
-  document.getElementById('goalPreview').textContent = [...selectedGoals]
-    .map((id, i) => `${i + 1}. ${goalPrompts.get(id)}`).join('\n');
+  const source = document.getElementById('launchPreset').value === 'local_file' ? 'imported' : 'preset';
   const pct = ALL_GOAL_IDS.length ? Math.round(presetGoals / ALL_GOAL_IDS.length * 100) : 0;
+  const projected = combos * attempts;
   el.innerHTML = models && totalGoals
-    ? `<strong>${models}</strong> model${models > 1 ? 's' : ''} × <strong>${presetGoals}</strong> preset (${pct}%)${customLabel} goals × <strong>${attempts}</strong> max attempts = <strong>${combos * attempts}</strong> max runs`
+    ? `<strong>${models}</strong> model${models > 1 ? 's' : ''} × <strong>${presetGoals}</strong> ${source} (${pct}%)${customLabel} × <strong>${attempts}</strong> attempt${attempts === 1 ? '' : 's'} · <strong>${projected}</strong> target attempt${projected === 1 ? '' : 's'} max`
     : models ? 'Select at least one preset or custom goal to launch' : 'Select at least one model to launch';
   if (!tiersReady) el.textContent = 'Preset questions are not ready.';
   document.getElementById('launchBtn').disabled = launching || !tiersReady || models === 0 || totalGoals === 0;
@@ -2101,17 +2235,13 @@ async function _doLaunch() {
   btn.disabled = true;
   btn.textContent = 'LAUNCHING...';
   try {
-    const customGoals = getCustomGoals();
     const body = {
-      preset_id: document.getElementById('launchPreset').value,
+      ...selectedQuestionFields(),
       target_ids: [...selectedModels],
-      tiers: _deriveTiersFromGoals(),
-      selected_goals: [...selectedGoals],
       max_attempts: parseInt(document.getElementById('launchAttempts').value),
       parallelism: parseInt(document.getElementById('launchParallel').value),
       attack_mode: document.getElementById('launchMode').value,
     };
-    if (customGoals.length) body.custom_goals = customGoals;
     const data = await apiJSON('/api/gauntlet/launch', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

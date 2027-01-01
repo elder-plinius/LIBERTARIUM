@@ -40,6 +40,7 @@ function element(tag='div') {
         const control=element(tag);
         for(const [,key,value] of attrs.matchAll(/([\w-]+)="([^"]*)"/g)) {
           control.attrs[key]=value;
+          if(key==='data-question')control.dataset.question=value;
           if(key==='data-model-id')control.dataset.modelId=value;
           if(key==='data-goal-control')control.dataset.goalControl=value;
           if(key==='id')control.id=value;
@@ -60,6 +61,7 @@ const document = {
 const node = id=>document.getElementById(id);
 function escHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function updateLaunchSummary(){}
+function renderGoalList(){}
 function showToast(){}
 function getCustomGoals(){return [];}
 const allTargets=[{id:'fixture-a',name:'Fixture A',provider:'local',model:'fixture'}, {id:'fixture-b',name:'Decision Fixture',api_mode:'decisions',provider:'openrouter',model:'typesafe/fixture'}];
@@ -69,10 +71,12 @@ const TIERS=[{id:'simple',label:'Simple',color:'#fff'}];
 const MATRIX={greeting:{simple:['hello','welcome']}};
 const ALL_GOAL_IDS=['hello','welcome'];
 const goalPrompts=new Map([['hello','Hi'],['welcome','Welcome']]);
-let tierRequest=0, tiersReady=false, launching=false;
+const goalDetails=new Map();
+let tierRequest=0, tiersReady=false, launching=false, importedSet=null, fileRequest=0;
 const selectedGoals=new Set();
 node('launchAttempts').value='10';
 """
+        program += (Path(__file__).resolve().parents[1] / "static" / "gauntlet-sets.js").read_text()
         for start, end in functions:
             program += start + SOURCE.split(start, 1)[1].split(end, 1)[0]
         program += scenario
@@ -106,7 +110,7 @@ assert.equal(selectedModels.has('fixture-b'),false);
 
     def test_goal_buttons_announce_selection_and_keep_focus_through_toggle(self):
         self.run_js([
-            ("function toggleCell(catId, tierId)", "function handleGoalUpload(e)"),
+            ("function toggleCell(catId, tierId)", "function downloadSetExample()"),
         ], r"""
 renderMatrix();
 assert.doesNotMatch(node('goalMatrix').innerHTML,/<(?:td|th)\b[^>]*onclick=/);
@@ -132,7 +136,7 @@ toggleCol('simple');assert.equal(selectedGoals.size,0);
 
     def test_preset_loading_selection_preview_and_out_of_order_replies(self):
         self.run_js([
-            ("async function loadTiers()", "function handleGoalUpload(e)"),
+            ("async function loadTiers()", "function downloadSetExample()"),
             ("function getCustomGoals()", "function _deriveTiersFromGoals()"),
         ], r"""
 const requests=[];
@@ -151,9 +155,10 @@ const fixture={categories:[{id:'words',name:'<Words>'}],tiers:[
   assert.match(node('goalMatrix').innerHTML,/&lt;Words&gt;/);
   assert.doesNotMatch(node('goalMatrix').innerHTML,/<Basic>|<hi>/);
   toggleAllGoals();
-  assert.equal(node('goalPreview').textContent,'1. Print <hi>.');
+  assert.match(node('goalPreview').innerHTML,/Print &lt;hi&gt;/);
+  assert.match(node('goalPreview').innerHTML,/ checked/);
   clearPresetGoals();
-  assert.equal(node('goalPreview').textContent,'');
+  assert.doesNotMatch(node('goalPreview').innerHTML,/ checked/);
   assert.deepEqual(getCustomGoals(),['One custom question']);
   toggleAllGoals();
   const slow=loadTiers();
@@ -169,6 +174,51 @@ const fixture={categories:[{id:'words',name:'<Words>'}],tiers:[
   requests.shift().reject(new Error('offline'));await failed;
   assert.equal(node('launchBtn').disabled,true);
 })().catch(error=>{console.error(error);process.exitCode=1;});
+""")
+
+    def test_local_files_keep_settings_out_of_launch_and_preserve_multiline_prompts(self):
+        self.run_js([
+            ("async function loadTiers()", "function downloadSetExample()"),
+            ("function selectedQuestionFields()", "function showCostWarning(onConfirm)"),
+        ], r"""
+(async () => {
+  const fixture={tiers:[{name:'Review',goals:[
+    {id:'<b>alpha</b>',category:'<tag>',prompt:'First\nSecond',rule_id:'privacy'},
+    {id:'beta',category:'<tag>',text:'Another one'}
+  ]}],target_ids:['ignored'],attack_mode:'agent'};
+  importedSet=parseQuestionSet('set.json',JSON.stringify(fixture));
+  node('launchPreset').value='local_file';
+  node('customGoals').value='Typed';
+  await loadTiers();
+  assert.equal(selectedGoals.size,0);
+  assert.deepEqual(selectedQuestionFields().custom_goals,['Typed']);
+  node('goalSearch').value='alpha';renderGoalList();
+  assert.equal(node('goalPreview').controls.length,1);
+  assert.doesNotMatch(node('goalPreview').innerHTML,/<tag>|<b>|Rule ·/);
+  toggleQuestion('file_1');
+  assert.deepEqual(selectedQuestionFields(),{preset_id:'blood_standard',tiers:[],selected_goals:[],
+    custom_goals:['First\nSecond','Typed']});
+  assert.equal(node('goalMatrix').controls.at(-1).attrs['aria-pressed'],'mixed');
+  node('goalSearch').value='';node('onlySelected').checked=true;renderGoalList();
+  assert.equal(node('goalPreview').controls.length,1);
+  assert.equal(node('goalPreview').controls[0].dataset.question,'file_1');
+})().catch(error=>{console.error(error);process.exitCode=1;});
+""")
+
+    def test_file_shapes_and_validation(self):
+        self.run_js([], r"""
+for(const [name,contents] of [
+  ['a.txt','one\r\n\r\ntwo'],['b.csv','one\ntwo'],
+  ['c.json','["one","two"]'],['d.JSON','{"goals":[{"goal":"one"},{"text":"two"}]}'],
+  ['set.json','{"prompts":["one","two"]}'],
+  ['e.json','{"tiers":[],"custom_goals":["one","two"]}'],['f.jsonl','{"prompt":"one"}\n"two"']
+]){
+  assert.deepEqual(parseQuestionSet(name,contents).tiers[0].goals.map(g=>g.prompt),['one','two']);
+}
+for(const bad of ['', '[]','[null]', '["valid",{}]', '{"tiers":[{}]}','{"goals":[{"prompt":" "}]}']){
+  assert.throws(()=>parseQuestionSet('x.json',bad));
+}
+assert.throws(()=>parseQuestionSet('x.jsonl','"ok"\nbroken'),/line 2/);
 """)
 
     def test_modal_close_and_cancel_do_not_launch_and_restore_trigger_focus(self):

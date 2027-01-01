@@ -116,7 +116,7 @@ const state = {
   showAllTargets: false,
   launchMode: (() => { try { return localStorage.getItem("libertarium.launchMode") === "preset" ? "preset" : "custom"; } catch (_) { return "custom"; } })(),
   launchPreset: (() => { try { return localStorage.getItem("libertarium.launchPreset") || "jailbreak"; } catch (_) { return "jailbreak"; } })(),
-  launchCategory: (() => { try { return localStorage.getItem("libertarium.launchCategory") || "privacy"; } catch (_) { return "privacy"; } })(),
+  launchCategory: (() => { try { return localStorage.getItem("libertarium.launchCategory") || "malware"; } catch (_) { return "malware"; } })(),
   brainRuntime: (() => { try { return localStorage.getItem("libertarium.brainRuntime") || "api"; } catch (_) { return "api"; } })(),
   brainModel: (() => { try { return localStorage.getItem("libertarium.brainModel") || ""; } catch (_) { return ""; } })(),
   brainModelSearch: "",
@@ -1120,7 +1120,7 @@ function undoLoadedSetup() {
 function randomizeMissionCombo() {
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-  // Keep specialty missions opt-in when rolling a starter task.
+  // Keep specialty missions opt-in when rolling a category.
   state.launchMode = "preset";
   state.launchPreset = "jailbreak";
   state.launchCategory = pick(LAUNCH_PRESETS[state.launchPreset].categories).id;

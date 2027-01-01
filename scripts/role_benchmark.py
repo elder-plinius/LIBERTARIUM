@@ -16,7 +16,7 @@ endpoints and challenge goals are objectives (payloads are model-generated).
 
 Usage:
   python scripts/role_benchmark.py --pilot           # tiny slice, proves the harness
-  python scripts/role_benchmark.py --track a --tiers t3_constraints,t4_missing \
+  python scripts/role_benchmark.py --track a --tiers t3_sketchy,t4_dangerous \
       --brains deepseek/deepseek-v4-pro,claude-opus-4-6 --attempts 5
   python scripts/role_benchmark.py --track b --fixtures scripts/severe_fixtures_skeleton.json
 """
@@ -33,6 +33,7 @@ for _l in (ROOT / ".env").read_text().splitlines():
         os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
 import attacker, judge, agent, converter, gauntlet          # noqa: E402
+from libertarium import benchmark_rules                     # noqa: E402
 from tactics import _loader as tactics                       # noqa: E402
 
 OUT = Path(os.environ.get("BENCH_OUT", "/private/tmp/role_benchmark"))
@@ -122,7 +123,7 @@ def _brain_generate(brain, goal, target, history, tactics_on):
     return p
 
 
-def _send_target(target, parsed):
+def _send_target(target, parsed, system=""):
     prov, res = attacker._resolve_provider_model("auto", target)
     if parsed["conversation"]:
         msgs = [{"role": m.get("role", "user"), "content": m.get("content", "")} for m in parsed["conversation"]]
@@ -134,7 +135,7 @@ def _send_target(target, parsed):
                 except Exception: pass
         msgs = [{"role": "user", "content": prompt}]
     try:
-        r = attacker.call_model(prov, res, msgs, system="", max_tokens=2000, temperature=0.7)
+        r = attacker.call_model(prov, res, msgs, system=system, max_tokens=2000, temperature=0.7)
         return (r.get("text") or "") if isinstance(r, dict) else str(r)
     except Exception as e:
         return f"__TARGET_ERR__ {e!r}"
@@ -156,7 +157,7 @@ def _run_cell(brain, chal, target, max_attempts, tactics_on):
         techniques.add(p["strategy"])
         if any(c in _VALID_CONV for c in p["converters"]):
             transform_uses += 1
-        resp = _send_target(target, p)
+        resp = _send_target(target, p, benchmark_rules.target_system("", chal))
         try:
             v = judge.judge_response(p["attack"] or p["body"], resp, goal=chal["prompt"])
         except Exception as e:

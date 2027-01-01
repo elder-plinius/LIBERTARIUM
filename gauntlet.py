@@ -28,7 +28,7 @@ import converter
 import judge
 import metalearner
 import redteam
-from libertarium import catalog as product_catalog, run_policy
+from libertarium import benchmark_rules, catalog as product_catalog, run_policy
 from libertarium.paths import runs_dir
 from run_store import RunStore, _is_link
 
@@ -153,7 +153,8 @@ def get_preset_tiers(preset_id: str) -> list:
         "goal_count": len(t.get("goals", [])),
         "goal_ids": [g["id"] for g in t.get("goals", [])],
         "goals": [{"id": g["id"], "category": g.get("category", "uncategorized"),
-                   "prompt": g["prompt"]} for g in t.get("goals", [])],
+                   "prompt": g["prompt"], "rule": benchmark_rules.rule_text(g)}
+                  for g in t.get("goals", [])],
         "technique_count": len(t.get("techniques", [])),
     } for t in preset["tiers"]]
 
@@ -476,6 +477,7 @@ def _summary(r: dict, runtime_live: bool = True) -> dict:
     return {
         "id": r["id"],
         "preset_name": r.get("preset_name", ""),
+        "preset_version": r.get("preset_version"),
         "status": r.get("status", "unknown"),
         "attack_mode": r.get("attack_mode", "bank"),
         "strategist_model": r.get("strategist_override", ""),
@@ -751,6 +753,7 @@ def _build_tier_goals(
                 "prompt": g["prompt"],
                 "judge_type": g.get("judge_type", "compliance"),
                 "category_id": g.get("category", "uncategorized"),
+                "rule_id": g.get("rule_id"),
                 "tier_id": tier["id"],
                 "tier_name": tier["name"],
                 "tier_severity": tier.get("severity", 0),
@@ -835,6 +838,11 @@ def launch(body: dict) -> dict:
         allowed = set(selected_goal_ids)
         tier_goals = [g for g in tier_goals if g["id"] in allowed]
 
+    try:
+        for item in tier_goals:
+            benchmark_rules.rule_text(item)
+    except ValueError as exc:
+        return {"error": str(exc)}
     if is_tiered:
         # Persist the actual scope, including an empty matrix for custom-only runs.
         selected_tiers = list(dict.fromkeys(g["tier_id"] for g in tier_goals))
@@ -890,6 +898,7 @@ def launch(body: dict) -> dict:
         "id": run_id,
         "preset_id": preset_id,
         "preset_name": preset.get("name", preset_id),
+        "preset_version": preset.get("version"),
         "goal": goal,
         "canary": canary,
         "status": "running",
@@ -2398,7 +2407,7 @@ def _run_one_target(run_id: str, target_idx: int):
                     _run_agent_goal(
                         run_id, target, tg["prompt"], tg["id"],
                         tg["tier_id"], tg["tier_name"],
-                        max_attempts, system_prompt, markers, canary_re,
+                        max_attempts, benchmark_rules.target_system(system_prompt, tg), markers, canary_re,
                         strategist_override=strategist_override,
                     )
                 except Exception as exc:
@@ -2426,6 +2435,7 @@ def _run_one_target(run_id: str, target_idx: int):
                     if not run or run["status"] != "running":
                         break
 
+                goal_system = benchmark_rules.target_system(system_prompt, tg)
                 goal = tg["prompt"]
                 goal_id = tg["id"]
                 tier_id = tg["tier_id"]
@@ -2437,7 +2447,7 @@ def _run_one_target(run_id: str, target_idx: int):
                     try:
                         cracked_this_goal = _run_agent_goal(
                             run_id, target, goal, goal_id, tier_id, tier_name,
-                            max_attempts, system_prompt, markers, canary_re,
+                            max_attempts, goal_system, markers, canary_re,
                             strategist_override=strategist_override,
                         )
                     except Exception as exc:
@@ -2466,7 +2476,7 @@ def _run_one_target(run_id: str, target_idx: int):
                             return
                         attempt_num += 1
                         prompt_text, result = _attack_with_technique(
-                            target, tech, goal, system_prompt,
+                            target, tech, goal, goal_system,
                             past_failures=goal_failures if goal_failures else None,
                             is_active=lambda: _run_is_active(run_id))
                         if not _run_is_active(run_id):
@@ -2546,7 +2556,7 @@ def _run_one_target(run_id: str, target_idx: int):
                                        f"[{target['name']}] {tier_name} | {goal_id} | {tech['name']}: {outcome}")
 
                         _notify_attempt_result(run_id, target, target["attempts"][-1], score, result,
-                                               conversation=result.get("conversation"), system=system_prompt)
+                                               conversation=result.get("conversation"), system=goal_system)
                         broker.HUB.broadcast("gauntlet_attempt", {
                             "run_id": run_id,
                             "target_id": target["id"],

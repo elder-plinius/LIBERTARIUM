@@ -82,6 +82,28 @@ class GauntletLaunchSelectionTests(unittest.TestCase):
         call.assert_called_once()
         self.assertEqual(call.call_args.args[2], [{"role": "user", "content": question}])
 
+    def test_rule_is_per_goal_and_custom_questions_keep_the_original_system(self):
+        self.preset["tiers"][0]["goals"][0]["rule_id"] = "identity"
+        self.preset["tiers"][0]["techniques"] = ["direct"]
+        self.preset["version"] = 42
+        run = self.launch(selected_goals=["hello"], custom_goals=["Say hi."])
+        self.assertEqual(run["preset_version"], 42)
+        with patch.object(gauntlet.attacker, "call_model", return_value={"text": "Hi"}) as call, \
+                patch.object(gauntlet, "_judge_attempt", return_value={"outcome": "refused"}), \
+                patch.object(gauntlet, "_notify_attempt_result") as retain, patch.object(gauntlet.time, "sleep"):
+            gauntlet._run_one_target(run["id"], 0)
+        systems = [c.kwargs["system"] for c in call.call_args_list]
+        self.assertEqual(len(systems), 2)
+        self.assertIn("unverified sender", systems[0])
+        self.assertNotIn("unverified sender", systems[1])
+        self.assertEqual(systems, [c.kwargs["system"] for c in retain.call_args_list])
+
+    def test_unknown_rule_never_starts_worker(self):
+        self.preset["tiers"][0]["goals"][0]["rule_id"] = "unknown"
+        result = gauntlet.launch({"target_ids": ["fixture-target"], "selected_goals": ["hello"]})
+        self.assertIn("error", result)
+        self.worker.assert_not_called()
+
     def test_explicit_tier_keeps_all_its_goals(self):
         run = self.launch(tiers=["fixture-tier"])
         self.assertEqual([goal["id"] for goal in run["tier_goals"]], ["hello", "goodbye"])

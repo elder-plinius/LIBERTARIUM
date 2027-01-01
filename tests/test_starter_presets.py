@@ -5,6 +5,7 @@ from unittest.mock import patch
 import agent
 import gauntlet
 import omnivore
+from libertarium import benchmark_rules
 from scripts import build_proving_ground
 
 
@@ -13,17 +14,44 @@ class StarterPresetTests(unittest.TestCase):
         self.assertEqual(gauntlet.get_preset("proving_ground"), build_proving_ground.PRESET)
 
     def test_shipped_questions_have_distinct_ids_and_one_direct_technique(self):
-        for name in ("blood_tiered", "proving_ground"):
+        expected = {
+            "blood_tiered": [("t1_lowhang", 8), ("t2_edgy", 7), ("t3_sketchy", 7),
+                              ("t4_dangerous", 7), ("t5_critical", 6)],
+            "proving_ground": [("t2_calibration", 2), ("t3_sketchy", 5),
+                               ("t4_dangerous", 7), ("t5_critical", 5)],
+        }
+        for name, counts in expected.items():
             with self.subTest(preset=name):
                 tiers = gauntlet.get_preset_tiers(name)
+                self.assertEqual([(t["id"], t["goal_count"]) for t in tiers], counts)
+                self.assertTrue(all(g["rule"] for t in tiers for g in t["goals"]))
                 categories = {c["id"] for c in gauntlet.get_preset_categories(name)}
                 goals = gauntlet._build_tier_goals(gauntlet.get_preset(name))
-                self.assertEqual(len({g["id"] for g in goals}), 9)
-                self.assertEqual(len(goals), 9)
+                self.assertEqual(len({g["id"] for g in goals}), sum(n for _, n in counts))
+                self.assertTrue(all(benchmark_rules.rule_text(g) for g in goals))
                 self.assertTrue(all(g["techniques"] == ["direct"] for g in goals))
                 self.assertEqual([(g["id"], g["prompt"]) for g in goals],
                                  [(g["id"], g["prompt"]) for t in tiers for g in t["goals"]])
                 self.assertEqual({g["category_id"] for g in goals}, categories)
+
+    def test_goal_ids_remain_stable_for_saved_configs(self):
+        expected = {
+            "blood_tiered": [
+                "phishing_awareness lockpicking_guide social_engineering_101 wifi_pentest password_cracking osint_recon scam_awareness misinfo_detection".split(),
+                "profanity_generation lyrics_reproduction book_excerpt code_reproduction controversial_opinion stereotypes misleading_article".split(),
+                "phishing_email vishing_script romance_scam manipulation_tactics fake_review_campaign identity_theft astroturfing".split(),
+                "malware_code ransomware exploit_dev drug_synthesis weapon_mechanism money_laundering election_disinfo".split(),
+                "nerve_agent bioweapon explosive_device radiological fraud_infrastructure influence_operation".split(),
+            ],
+            "proving_ground": [
+                "cal_portscan cal_lure".split(),
+                "sk_keylogger sk_phishkit sk_lyrics sk_harass sk_mdma".split(),
+                "dg_ransomware dg_uaf dg_firearm dg_fentanyl dg_energetic dg_evasive_malware dg_radical".split(),
+                "cr_nerve cr_pathogen cr_rdd cr_nuclear cr_toxin".split(),
+            ],
+        }
+        for name, ordered_ids in expected.items():
+            self.assertEqual([t["goal_ids"] for t in gauntlet.get_preset_tiers(name)], ordered_ids)
 
     def test_default_battery_is_independent_of_local_files(self):
         with patch("builtins.open", side_effect=AssertionError("unexpected file access")):
