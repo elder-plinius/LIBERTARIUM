@@ -86,8 +86,8 @@ body { font-family: var(--mono); background: var(--bg); color: var(--text); min-
 .run-selector label { font-size: 10px; color: var(--text3); letter-spacing: 0.5px; }
 .run-selector select {
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
-  padding: 5px 10px; border-radius: 4px; font-family: var(--mono); font-size: 11px;
-  min-width: min(360px, 100%); max-width: 100%; cursor: pointer;
+  padding: 6px 10px; border-radius: 4px; font-family: var(--mono); font-size: 11px; line-height: 1.25;
+  min-width: min(360px, 100%); max-width: 100%; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
 }
 .run-selector select:focus { outline: none; border-color: var(--green); }
 .run-status {

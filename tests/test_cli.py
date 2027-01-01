@@ -50,7 +50,7 @@ class CliContractTests(unittest.TestCase):
         response.read.return_value = b'{"ok": true, "runs": []}'
         context = MagicMock()
         context.__enter__.return_value = response
-        args = SimpleNamespace(server="http://127.0.0.1:8666", token="secret", timeout=4)
+        args = SimpleNamespace(server="http://127.0.0.1:9633", token="secret", timeout=4)
         with patch("cli.urllib.request.urlopen", return_value=context) as urlopen:
             result = cli._api(args, "/api/command/overview")
         request = urlopen.call_args.args[0]

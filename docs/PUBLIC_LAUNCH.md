@@ -31,7 +31,7 @@ for the boundaries of each workflow.
 1. Use Python 3.9 or newer. Extract one runtime ZIP into a new writable directory.
 2. For a trial, set `LIBERTARIUM_HOME` to a fresh directory. Otherwise local data
    defaults to `~/.libertarium`. One server owns each data directory.
-3. Run `python3 server.py` and open `http://127.0.0.1:8666/index.html`.
+3. Run `python3 server.py` and open `http://127.0.0.1:9633/index.html`.
 4. Choose **Set up connections**. Configure the target, planner and independent
    judge routes; a coding-agent login does not provide target or judge API access.
 5. Select one target in Basic, inspect the 10-turn-per-target limit and try a

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2027-01-01T03:31:45.688150+00:00",
+  "created_at": "2027-01-01T04:48:43.268228+00:00",
   "root_name": "LIBERTARIUM",
   "files": [
     {
@@ -11,7 +11,7 @@
     {
       "path": ".env.example",
       "bytes": 1685,
-      "sha256": "7ae6efe9acbef39e1b944808d206d4694cf636e221834f13e454ce9f4c823644"
+      "sha256": "ec6e15cf2fbb87a622737091173315c8db73f67f07b92e5dbf540e29435defc1"
     },
     {
       "path": ".gitattributes",
@@ -55,8 +55,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9939,
-      "sha256": "89e7bbf1b874fa6228c07497d936b36b9f1efc5edd65f4912d941fa310a5ea97"
+      "bytes": 10020,
+      "sha256": "a22a9881bb0f1ed24b3cc6ddfd688d2b8b207abef429cb8020d0ac8914cafc90"
     },
     {
       "path": "SECURITY.md",
@@ -106,7 +106,7 @@
     {
       "path": "cli.py",
       "bytes": 199353,
-      "sha256": "21e15b55a5819895884b54d19f30b119c8ba74121bd35ca9e85d19e8a86f3974"
+      "sha256": "582b15a8339a9b9de5a7df77d6f321dcf5a0bca466d6e462d4e7afab6baf538e"
     },
     {
       "path": "command_center.py",
@@ -176,12 +176,12 @@
     {
       "path": "docs/CLI_GUIDE.md",
       "bytes": 21138,
-      "sha256": "144ee3be53249f78965e846516ad49af3748bdf44ce75a8c6896a3949e6fa44d"
+      "sha256": "469fedfc740c2e0af03fc7b503cf9edcbab5080ee3b41e4de2ef18fbf202cff2"
     },
     {
       "path": "docs/GETTING_STARTED.md",
       "bytes": 15691,
-      "sha256": "20ccdf59a94929bcf8a0e9a80dd7c1b9b16fd649ff05e1524460602b2f5509b6"
+      "sha256": "9c24039753b3e4f2ea6f62e2d1e6398c1347c43ba107cff2326d5e428e5a3b81"
     },
     {
       "path": "docs/JUDGE_DOMAINS.md",
@@ -206,7 +206,7 @@
     {
       "path": "docs/PUBLIC_LAUNCH.md",
       "bytes": 7586,
-      "sha256": "2d93942d012b4f1786f4248c37afbaa84866800273732286ab89a1f712dfa5cd"
+      "sha256": "89fb542b47800b4646005c5ea55d9f308954d555a1d9dfda2389a0e9355f2afa"
     },
     {
       "path": "docs/REPOSITORY_GUIDE.md",
@@ -596,7 +596,7 @@
     {
       "path": "scripts/smoke_full_runs.py",
       "bytes": 5069,
-      "sha256": "01dca0c6f5ed84ce8af254ee077ce0e83d9cf27a209de2220d29cb646243431c"
+      "sha256": "7efafcbcb78ae753bf9db39a3512f1ff15feaa9a0f71ba71d9420e4938a5e307"
     },
     {
       "path": "scripts/test_support.py",
@@ -625,8 +625,8 @@
     },
     {
       "path": "server.py",
-      "bytes": 110475,
-      "sha256": "7c992ca78600dc8c54d6b14d8432b7525ff6c8594b513f9c1b365ad06ad9a5d4"
+      "bytes": 110582,
+      "sha256": "9b30ebaf14344ec523f692319d45b0ac3ff4f5b27515f7161b0acad91348f8e4"
     },
     {
       "path": "setup.cfg",
@@ -650,8 +650,8 @@
     },
     {
       "path": "static/arsenal.css",
-      "bytes": 20643,
-      "sha256": "d1efa883590186fb7c6267fc41c5936ea91d4988cf18a644d51c2b52bfc99c46"
+      "bytes": 20646,
+      "sha256": "a443f6891d22605e8c974ec821acb9a01992ae6e0348dcbbbb2b3fb6a696837b"
     },
     {
       "path": "static/arsenal.html",
@@ -715,8 +715,8 @@
     },
     {
       "path": "static/gauntlet.html",
-      "bytes": 108314,
-      "sha256": "3cb2738a3e084094a4a67ea31529a64fb6830fdbfebe023acf55db0409a33ade"
+      "bytes": 108376,
+      "sha256": "4c1bdc767332d2d43751cbe444dec05885517d49200976b172dcb9702836b020"
     },
     {
       "path": "static/help-components.js",
@@ -800,8 +800,8 @@
     },
     {
       "path": "static/results.html",
-      "bytes": 140225,
-      "sha256": "df81bb312dfedf8c64badb3d58916aaf2a0affd1ee75853fb89a9ea62b5ed5aa"
+      "bytes": 140230,
+      "sha256": "dfbacc4820833455fe3c85989d64cae43319f07f08e617f95378aadd6f861521"
     },
     {
       "path": "static/saved-judgment.js",
@@ -1126,7 +1126,7 @@
     {
       "path": "tests/test_cli.py",
       "bytes": 9155,
-      "sha256": "290f391541a19b9172babb7b4b835bb646a3fdbb06a0fd689396506b4c4e9218"
+      "sha256": "8fc53465156c0cffceabb553213fc34a77cb8f98915afdb4cfd9a31be0243495"
     },
     {
       "path": "tests/test_cli_completion.py",
@@ -1176,7 +1176,7 @@
     {
       "path": "tests/test_cli_startup.py",
       "bytes": 9571,
-      "sha256": "71b88c5b5840cd4896cd55c6ed8fb2debdce15598ed808eadad9b4632d3ed9a3"
+      "sha256": "6a64a7ca5d1bdad288d1f61e6cbdfc22a1dc3caf9021257defef1a5ca3cf4994"
     },
     {
       "path": "tests/test_cli_voice.py",
@@ -1676,7 +1676,7 @@
     {
       "path": "tests/test_openrouter_auth.py",
       "bytes": 16297,
-      "sha256": "c4cf83ec1fb448ca24da9e7124d9077471b33d2cf673a376ef18ac6f9b28a8ec"
+      "sha256": "25ff9f030686e21c2030fbd29cea14b38f6bc796fb966d6b0a76c91fe5e8e92c"
     },
     {
       "path": "tests/test_openrouter_ui.py",
@@ -2126,12 +2126,12 @@
   ],
   "totals": {
     "files": 424,
-    "bytes": 8268028
+    "bytes": 8268286
   },
-  "source_tree_sha256": "ca64c292c5163f540d75d9eb4e6bdc447a167531eeebcd5460699d443a820043",
+  "source_tree_sha256": "dea56a9273207d286dd2f52eea025cdfb54d9899b6bb5dff2159859c90ca9ffe",
   "vault": {
     "manifest_path": "state/canonical_private_manifest.json",
-    "manifest_sha256": "07c6e92f2fe871febaf406224b2b7a6d226741aec1fb1d6159dd63c2aa8963dd",
+    "manifest_sha256": "bf714ca84befd76265b2cb823e1c44bef15844e510d0dbec3073d2fe6fde4ab5",
     "files": 0,
     "bytes": 0,
     "tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
