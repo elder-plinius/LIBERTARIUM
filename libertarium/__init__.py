@@ -6,5 +6,6 @@ CLI, server, and engines do not maintain competing copies.
 """
 
 __version__ = "1.0.0"
+DEFAULT_PORT = 9633
 
-__all__ = ["__version__", "catalog"]
+__all__ = ["DEFAULT_PORT", "__version__", "catalog"]
